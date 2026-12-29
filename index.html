@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kurudhu POS PRO MAX — Cinnamon Center Management</title>
+  <title>KURUDHU POS PRO MAX ULTIMATE — Data Safe Premium Edition</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -126,6 +126,22 @@
 
     .glass-panel { background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(14px); }
     .dark .glass-panel { background: rgba(26, 21, 18, 0.82); backdrop-filter: blur(14px); }
+
+    /* PRO MAX ULTIMATE premium layer */
+    :root { color-scheme: light; }
+    .premium-panel { background: linear-gradient(145deg,rgba(255,255,255,.98),rgba(255,250,245,.94)); border:1px solid rgba(184,98,40,.14); box-shadow:0 14px 38px rgba(80,45,20,.07); }
+    .dark .premium-panel { background:linear-gradient(145deg,rgba(36,29,25,.98),rgba(26,21,18,.96)); border-color:rgba(214,137,78,.18); }
+    .premium-heading { letter-spacing:-.025em; }
+    .premium-panel { border-radius:1.15rem; }
+    .premium-action { transition:transform .18s ease,box-shadow .18s ease,filter .18s ease; }
+    button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible { outline:3px solid rgba(184,98,40,.35); outline-offset:2px; }
+    table th { white-space:nowrap; }
+    .overflow-x-auto { scrollbar-width:thin; }
+    @media (max-width:640px) { .premium-panel { padding:1rem; } }
+    .premium-action:hover { transform:translateY(-1px); filter:brightness(1.03); box-shadow:0 10px 22px rgba(120,70,30,.16); }
+    input:focus,select:focus,textarea:focus { outline:none; border-color:#b86228!important; box-shadow:0 0 0 3px rgba(184,98,40,.12); }
+    @media print { .no-print, #sidebar, #main-header { display:none!important; } body { background:#fff!important; } }
   </style>
 </head>
 <body class="bg-gradient-to-br from-[#FFF4E6] via-[#FDF2F8] to-[#ECFDF5] dark:from-[#120F0D] dark:via-[#191310] dark:to-[#0F1715] text-stone-800 dark:text-stone-100 antialiased transition-colors duration-200 min-h-screen">
@@ -853,6 +869,34 @@
               <button id="adv-print-btn" class="rounded-xl p-3 text-sm font-bold bg-gradient-to-r from-stone-700 to-stone-900 text-white shadow-sm hover:opacity-95">Print Business Summary</button>
             </div>
           </div>
+          <div class="premium-panel rounded-2xl p-5 space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div><div class="text-[10px] font-extrabold tracking-[.18em] text-amber-700 dark:text-amber-400">ULTIMATE OPERATIONS</div><h3 class="premium-heading text-xl font-extrabold mt-1">Smart Stock & Cash Control</h3><p class="text-xs text-stone-500 mt-1">තොග වෙනස්කම්, දෛනික මුදල් ගලායාම සහ ණය අයකරගැනීම් එකම තැනකින්.</p></div>
+              <span class="rounded-full px-3 py-1.5 text-[10px] font-extrabold bg-emerald-100 text-emerald-800">LIVE DATA</span>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+              <div class="rounded-xl border border-amber-200 dark:border-espresso-700 p-4"><div class="text-xs font-bold text-stone-500">අද ලැබුණු මුදල්</div><div id="ult-cash-in" class="text-2xl font-extrabold text-emerald-600 mt-2">රු. 0</div><div class="text-[10px] text-stone-400 mt-1">විකුණුම් සහ ණය අයකරගැනීම්</div></div>
+              <div class="rounded-xl border border-amber-200 dark:border-espresso-700 p-4"><div class="text-xs font-bold text-stone-500">අද ගෙවූ මුදල්</div><div id="ult-cash-out" class="text-2xl font-extrabold text-rose-600 mt-2">රු. 0</div><div class="text-[10px] text-stone-400 mt-1">මිලදී ගැනීම් සහ වියදම්</div></div>
+              <div class="rounded-xl border border-amber-200 dark:border-espresso-700 p-4"><div class="text-xs font-bold text-stone-500">අද ශුද්ධ මුදල් ගලායාම</div><div id="ult-net-cash" class="text-2xl font-extrabold text-stone-800 dark:text-white mt-2">රු. 0</div><div class="text-[10px] text-stone-400 mt-1">ලැබීම් − ගෙවීම්</div></div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div class="rounded-xl border border-stone-200 dark:border-espresso-700 p-4 space-y-3">
+                <div><h4 class="font-extrabold">Stock Adjustment</h4><p class="text-[11px] text-stone-500">හානි, අමතර ලැබීම් හෝ ගණන් නිවැරදි කිරීම් සටහන් කරන්න.</p></div>
+                <button type="button" onclick="openStockAdjustmentModal()" class="premium-action w-full rounded-xl py-3 text-xs font-extrabold text-white bg-gradient-to-r from-amber-600 to-orange-500">＋ තොග වෙනස්කමක් සටහන් කරන්න</button>
+                <div id="ult-stock-movements" class="space-y-2 text-xs"></div>
+              </div>
+              <div class="rounded-xl border border-stone-200 dark:border-espresso-700 p-4 space-y-3">
+                <div><h4 class="font-extrabold">Credit Collection Center</h4><p class="text-[11px] text-stone-500">වැඩිම හිඟ ශේෂ ඇති කඩ සහ ඉක්මන් අයකරගැනීම්.</p></div>
+                <div id="ult-credit-watch" class="space-y-2 text-xs"></div>
+                <button type="button" onclick="switchTab('credits')" class="w-full rounded-xl border border-amber-300 text-amber-800 dark:text-amber-300 py-2.5 text-xs font-bold">සියලු ණය බලන්න →</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 no-print">
+              <button type="button" onclick="exportCashbookCSV()" class="premium-action rounded-xl px-4 py-2.5 text-xs font-bold bg-emerald-600 text-white">Cash Book CSV</button>
+              <button type="button" onclick="exportStockMovementsCSV()" class="premium-action rounded-xl px-4 py-2.5 text-xs font-bold bg-amber-600 text-white">Stock History CSV</button>
+              <button type="button" onclick="printUltimateSummary()" class="premium-action rounded-xl px-4 py-2.5 text-xs font-bold bg-stone-800 text-white">Print Daily Summary</button>
+            </div>
+          </div>
         </section>
       </main>
     </div>
@@ -989,6 +1033,17 @@
     };
 
     const STORAGE_KEY = 'kurudhu_pos_state_v1';
+    // DATA-SAFE UPGRADE: preserve the user's existing browser data before loading.
+    // This never clears or replaces the current state. The backup is created once.
+    const DATA_SAFETY_BACKUP_KEY = STORAGE_KEY + '_before_ultimate_upgrade';
+    try {
+      const existingSavedData = localStorage.getItem(STORAGE_KEY);
+      if (existingSavedData && !localStorage.getItem(DATA_SAFETY_BACKUP_KEY)) {
+        localStorage.setItem(DATA_SAFETY_BACKUP_KEY, existingSavedData);
+      }
+    } catch (backupError) {
+      console.warn('Could not create the optional pre-upgrade backup:', backupError);
+    }
 
     function createDefaultData() {
       const today = new Date();
@@ -1051,10 +1106,20 @@
       return createDefaultData();
     }
     if (!Array.isArray(state.expenses)) state.expenses = [];
+    if (!Array.isArray(state.stockMovements)) state.stockMovements = [];
     if (!state.shop || typeof state.shop !== 'object') {
       state.shop = { name: 'Kurudhu Center', nameSi: 'කුරුඳු මධ්‍යස්ථානය', address: 'Galle Road, Panadura', phone: '038 224 5678', footer: 'ස්තූතියි! / Thank you for your business!' };
     }
-    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+    function saveState() {
+      try {
+        const previous = localStorage.getItem(STORAGE_KEY);
+        if (previous) localStorage.setItem(STORAGE_KEY + '_last_saved_backup', previous);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Could not save POS data. Check browser storage space and permissions.', e);
+        if (typeof toast === 'function') toast('දත්ත සුරැකීමට නොහැකි විය. Backup එකක් ලබාගෙන නැවත උත්සාහ කරන්න.', 'error');
+      }
+    }
     const t = (key) => (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
     const fmtRs = (n) => (state.lang === 'si' ? 'රු. ' : 'Rs. ') + Math.round(Number(n) || 0).toLocaleString('en-US');
     const fmtNum = (n, decimals = 1) => { const val = Number(n) || 0; return Number.isInteger(val) ? val.toLocaleString('en-US') : val.toFixed(decimals); };
@@ -1219,7 +1284,7 @@
 
       const creditList = document.getElementById('dashboard-credit-list');
       const owingShops = state.customers.filter(c => c.balance > 0).sort((a, b) => b.balance - a.balance);
-      creditList.innerHTML = owingShops.length ? owingShops.slice(0, 5).map(c => `<div class="px-5 py-3.5 flex items-center justify-between gap-3"><div class="min-w-0"><div class="font-bold text-xs text-stone-900 dark:text-white truncate">${c.name}</div><div class="text-[11px] text-stone-500 truncate">${c.town} • ${c.phone}</div></div><div class="flex items-center gap-2 shrink-0"><div class="text-right"><div class="text-xs font-extrabold text-rose-600 tabular-nums">${fmtRs(c.balance)}</div></div><button onclick="sendWaReminder('${c.id}')" class="p-1.5 rounded-xl bg-green-500 text-white"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i></button><button onclick="openSettleModal('customer', '${c.id}')" class="btn-vivid-emerald px-3 py-1.5 rounded-xl text-[11px] font-bold">${t('settleBtn')}</button></div></div>`).join('') : `<div class="p-6 text-center text-xs text-stone-400">${t('noDueMsg')}</div>`;
+      creditList.innerHTML = owingShops.length ? owingShops.slice(0, 5).map(c => `<div class="px-5 py-3.5 flex items-center justify-between gap-3"><div class="min-w-0"><div class="font-bold text-xs text-stone-900 dark:text-white truncate">${c.name}</div><div class="text-[11px] text-stone-500 truncate">${c.town} • ${c.phone}</div></div><div class="flex items-center gap-2 shrink-0"><div class="text-right"><div class="text-xs font-extrabold text-rose-600 tabular-nums">${fmtRs(c.balance)}</div></div><button onclick="sendWaReminder('${c.id}')" class="p-1.5 rounded-xl bg-green-500 text-white"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i></button><button onclick="openSettleModal('customer', '${c.id}')" class="btn-vivid-emerald px-3 py-1.5 rounded-xl text-[11px] font-bold">${'මුදල් අයකරන්න'}</button></div></div>`).join('') : `<div class="p-6 text-center text-xs text-stone-400">${t('noDueMsg')}</div>`;
 
       const recentList = document.getElementById('dashboard-recent-list');
       const recents = [...state.transactions].reverse().slice(0, 5);
@@ -1335,15 +1400,17 @@
       showReceiptModal({ tx, customer, items: validItems, subtotal, discount, total, paid, due });
       posCart = []; renderPOS(); updateSidebarSummary(); toast('විකුණුම සාර්ථකයි!');
     }
-    function showReceiptModal({ tx, customer, supplier, items, subtotal, discount = 0, total, paid, due, isPurchase = false }) {
+    function showReceiptModal({ tx, customer, supplier, items, subtotal, discount = 0, total, paid, due, isPurchase = false, isCollection = false }) {
       document.getElementById('rec-brand').textContent = state.lang === 'si' ? (state.shop.nameSi || state.shop.name) : state.shop.name;
+      document.getElementById('rec-sub').textContent = isCollection ? 'ණය මුදල් අයකරගැනීමේ රිසිට්පත / CREDIT COLLECTION RECEIPT' : (isPurchase ? 'මිලදී ගැනීමේ බිල්පත' : 'තොග විකුණුම් බිල්පත');
+      document.getElementById('rec-party-label').textContent = isCollection ? 'කඩය / මුදල් ගෙවූ අය:' : (isPurchase ? 'සැපයුම්කරු / ගොවියා:' : 'කඩය / ගනුදෙනුකරු:');
       document.getElementById('rec-meta').textContent = `${tx.id} • ${tx.date}`;
       document.getElementById('rec-shop').textContent = (isPurchase ? supplier : customer)?.name || tx.partyName || '-';
       document.getElementById('rec-mode').textContent = (tx.mode || 'CASH').toUpperCase();
       document.getElementById('rec-items').innerHTML = items.map(i => `<div class="flex justify-between"><span>${i.name}</span><span class="font-semibold tabular-nums">${fmtRs(i.amount !== undefined ? i.amount : i.qty * i.rate)}</span></div>`).join('');
       document.getElementById('rec-subtotal').textContent = fmtRs(subtotal); document.getElementById('rec-discount').textContent = fmtRs(discount);
       document.getElementById('rec-total').textContent = fmtRs(total); document.getElementById('rec-paid').textContent = fmtRs(paid); document.getElementById('rec-due').textContent = fmtRs(due);
-      lastReceiptData = { tx, party: isPurchase ? supplier : customer, total, paid, due, isPurchase };
+      lastReceiptData = { tx, party: isPurchase ? supplier : customer, total, paid, due, isPurchase, isCollection };
       document.getElementById('receipt-overlay').classList.remove('hidden');
     }
     window.printTransactionBill = function(txId) { const tx = state.transactions.find(x => x.id === txId); if (tx) showReceiptModal({ tx, items: [{ name: tx.details, amount: tx.total }], subtotal: tx.total, total: tx.total, paid: tx.paid, due: tx.due, isPurchase: tx.type === 'purchase' }); };
@@ -1397,14 +1464,23 @@
       const isCust = kind === 'customer', party = isCust ? state.customers.find(x => x.id === id) : state.suppliers.find(x => x.id === id);
       if (!party || party.balance <= 0) return;
       openModal(party.name, `<form id="settle-form" class="space-y-3 text-xs"><div class="flex justify-between font-bold"><span>හිඟය</span><span class="text-rose-600">${fmtRs(party.balance)}</span></div><input id="settle-amt" type="number" min="1" max="${party.balance}" value="${Math.round(party.balance)}" required class="w-full px-3 py-2 rounded-xl border font-bold" /><div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border">Cancel</button><button type="submit" class="btn-vivid-emerald px-4 py-2 rounded-xl font-bold">Confirm</button></div></form>`);
-      document.getElementById('settle-form').addEventListener('submit', e => { e.preventDefault(); const amt = Math.min(party.balance, Math.max(1, Number(document.getElementById('settle-amt').value) || 0)); party.balance -= amt; party.totalPaid += amt; state.transactions.push({ id: (isCust ? 'IN-' : 'OUT-') + (100 + state.transactions.length + 1), date: todayISO(), type: isCust ? 'payment_in' : 'payment_out', partyId: party.id, partyName: party.name, details: 'Settled', total: amt, paid: amt, due: 0, status: 'paid' }); saveState(); closeModal(); renderCurrentView(); toast('සාර්ථකයි!'); });
+      document.getElementById('settle-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const amt = Math.min(party.balance, Math.max(1, Number(document.getElementById('settle-amt').value) || 0));
+        party.balance = Math.max(0, Number(party.balance) - amt);
+        party.totalPaid = (Number(party.totalPaid) || 0) + amt;
+        const tx = { id: (isCust ? 'COL-' : 'OUT-') + (100 + state.transactions.length + 1), date: todayISO(), type: isCust ? 'payment_in' : 'payment_out', partyId: party.id, partyName: party.name, details: isCust ? 'ණය මුදල් අයකරගැනීම' : 'සැපයුම්කරුට ගෙවීම', total: amt, paid: amt, due: 0, mode: 'CASH', status: 'paid' };
+        state.transactions.push(tx); saveState(); closeModal(); renderCurrentView();
+        if (isCust) showReceiptModal({ tx, customer: party, items: [{ name: 'අද අයකරගත් ණය මුදල', amount: amt }], subtotal: amt, discount: 0, total: amt, paid: amt, due: party.balance, isCollection: true });
+        toast(isCust ? 'මුදල් අයකරගැනීම සාර්ථකයි!' : 'ගෙවීම සාර්ථකයි!');
+      });
     };
     function renderCreditsView() {
       const m = computeMetrics();
       document.getElementById('credit-page-receivable').textContent = fmtRs(m.unpaidShopCredit); document.getElementById('credit-page-payable').textContent = fmtRs(m.pendingSupplierPay);
       const owingShops = state.customers.filter(c => c.balance > 0), owingSups = state.suppliers.filter(s => s.balance > 0);
       document.getElementById('credits-table-head').innerHTML = creditSubTab === 'shops' ? '<tr><th class="px-4 py-3">Shop</th><th class="px-4 py-3">Town</th><th class="px-4 py-3 text-right">Due</th><th class="px-4 py-3 text-right">Action</th></tr>' : '<tr><th class="px-4 py-3">Supplier</th><th class="px-4 py-3">Area</th><th class="px-4 py-3 text-right">Pending</th><th class="px-4 py-3 text-right">Action</th></tr>';
-      document.getElementById('credits-table-body').innerHTML = (creditSubTab === 'shops' ? owingShops : owingSups).map(x => `<tr><td class="px-4 py-3 font-bold">${escapeHTML(x.name)}</td><td class="px-4 py-3">${escapeHTML(x.town || x.area)}</td><td class="px-4 py-3 text-right font-extrabold text-rose-600 tabular-nums">${fmtRs(x.balance)}</td><td class="px-4 py-3 text-right"><button onclick="openSettleModal('${creditSubTab === 'shops' ? 'customer' : 'supplier'}', '${x.id}')" class="btn-vivid-emerald px-3 py-1 rounded-lg text-[11px] font-bold">Pay</button></td></tr>`).join('') || `<tr><td colspan="4" class="px-4 py-8 text-center text-stone-400">${t('noDueMsg')}</td></tr>`;
+      document.getElementById('credits-table-body').innerHTML = (creditSubTab === 'shops' ? owingShops : owingSups).map(x => `<tr><td class="px-4 py-3 font-bold">${escapeHTML(x.name)}</td><td class="px-4 py-3">${escapeHTML(x.town || x.area)}</td><td class="px-4 py-3 text-right font-extrabold text-rose-600 tabular-nums">${fmtRs(x.balance)}</td><td class="px-4 py-3 text-right"><button onclick="openSettleModal('${creditSubTab === 'shops' ? 'customer' : 'supplier'}', '${x.id}')" class="btn-vivid-emerald px-3 py-1 rounded-lg text-[11px] font-bold">${creditSubTab === 'shops' ? 'මුදල් අයකරන්න' : 'Pay'}</button></td></tr>`).join('') || `<tr><td colspan="4" class="px-4 py-8 text-center text-stone-400">${t('noDueMsg')}</td></tr>`;
     }
     function renderSuppliersView() {
       const q = (document.getElementById('supplier-search')?.value || '').trim().toLowerCase();
@@ -1436,10 +1512,35 @@
       const m = computeMetrics();
       document.getElementById('adv-sales-paid').textContent = fmtRs(m.receivedShops); document.getElementById('adv-purchase-paid').textContent = fmtRs(m.paidSuppliers);
       document.getElementById('adv-customer-due').textContent = fmtRs(m.unpaidShopCredit); document.getElementById('adv-supplier-due').textContent = fmtRs(m.pendingSupplierPay);
+      renderUltimateTools();
     }
+    function renderUltimateTools() {
+      const today = todayISO();
+      const txs = (state.transactions || []).filter(tx => tx.date === today);
+      const cashIn = txs.filter(tx => ['sale','payment_in'].includes(tx.type)).reduce((n,tx)=>n+(Number(tx.paid)||0),0);
+      const cashOut = txs.filter(tx => ['purchase','payment_out'].includes(tx.type)).reduce((n,tx)=>n+(Number(tx.paid)||0),0) + (state.expenses||[]).filter(e=>e.date===today).reduce((n,e)=>n+(Number(e.amount)||0),0);
+      const elIn=document.getElementById('ult-cash-in'), elOut=document.getElementById('ult-cash-out'), elNet=document.getElementById('ult-net-cash');
+      if(elIn)elIn.textContent=fmtRs(cashIn); if(elOut)elOut.textContent=fmtRs(cashOut); if(elNet){elNet.textContent=fmtRs(cashIn-cashOut);elNet.className='text-2xl font-extrabold mt-2 '+(cashIn-cashOut>=0?'text-emerald-600':'text-rose-600');}
+      const mv=document.getElementById('ult-stock-movements');
+      if(mv){const list=(state.stockMovements||[]).slice(-4).reverse();mv.innerHTML=list.length?list.map(x=>`<div class="flex items-center justify-between gap-2 rounded-lg bg-stone-50 dark:bg-espresso-800 px-3 py-2"><span class="min-w-0 truncate">${escapeHTML(x.productName)} · ${escapeHTML(x.reason||'Adjustment')}<small class="block text-stone-400">${escapeHTML(x.date)}</small></span><b class="shrink-0 ${x.change>=0?'text-emerald-600':'text-rose-600'}">${x.change>=0?'+':''}${fmtNum(x.change)} ${escapeHTML(x.unit)}</b></div>`).join(''):'<p class="text-stone-400">තව තොග වෙනස්කම් සටහන් කර නැත.</p>';}
+      const cw=document.getElementById('ult-credit-watch');
+      if(cw){const owing=(state.customers||[]).filter(c=>(Number(c.balance)||0)>0).sort((a,b)=>b.balance-a.balance).slice(0,5);cw.innerHTML=owing.length?owing.map(c=>`<div class="flex items-center justify-between gap-2 rounded-lg bg-stone-50 dark:bg-espresso-800 px-3 py-2"><span class="min-w-0 truncate"><b>${escapeHTML(c.name)}</b><small class="block text-stone-400">${escapeHTML(c.phone||c.town||'')}</small></span><span class="flex items-center gap-2"><b class="text-rose-600">${fmtRs(c.balance)}</b><button onclick="openSettleModal('customer','${c.id}')" class="rounded-lg bg-emerald-600 text-white px-2 py-1 text-[10px] font-bold">Collect</button></span></div>`).join(''):'<p class="text-stone-400">හිඟ ණය නොමැත.</p>';}
+    }
+    window.openStockAdjustmentModal = function() {
+      const options=(state.products||[]).map(p=>`<option value="${p.id}">${escapeHTML(prodName(p))} (${fmtNum(p.stock)} ${escapeHTML(p.unit)})</option>`).join('');
+      openModal('Stock Adjustment / තොග වෙනස්කම',`<form id="ult-stock-form" class="space-y-3 text-xs"><label class="block font-bold">භාණ්ඩය<select id="ult-stock-product" required class="mt-1 w-full rounded-xl border p-3">${options}</select></label><label class="block font-bold">වෙනස් කරන ප්‍රමාණය<input id="ult-stock-qty" type="number" min="0.001" step="0.001" required placeholder="ප්‍රමාණය" class="mt-1 w-full rounded-xl border p-3"></label><label class="block font-bold">වර්ගය<select id="ult-stock-direction" class="mt-1 w-full rounded-xl border p-3"><option value="add">තොගයට එකතු කරන්න (+)</option><option value="remove">තොගයෙන් අඩු කරන්න (−)</option></select></label><label class="block font-bold">හේතුව<input id="ult-stock-reason" maxlength="100" required placeholder="උදා: හානි / ගණන් නිවැරදි කිරීම" class="mt-1 w-full rounded-xl border p-3"></label><div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="rounded-xl border px-4 py-2">අවලංගු</button><button type="submit" class="rounded-xl bg-emerald-600 text-white px-4 py-2 font-bold">සුරකින්න</button></div></form>`);
+      document.getElementById('ult-stock-form').addEventListener('submit',e=>{e.preventDefault();const p=state.products.find(x=>x.id===document.getElementById('ult-stock-product').value);const q=Number(document.getElementById('ult-stock-qty').value);const dir=document.getElementById('ult-stock-direction').value;const reason=document.getElementById('ult-stock-reason').value.trim();if(!p||!Number.isFinite(q)||q<=0||!reason)return toast('නිවැරදි තොරතුරු ඇතුළත් කරන්න.','error');const change=dir==='add'?q:-q;if(p.stock+change<0)return toast('තොගය සෘණ අගයක් විය නොහැක.','error');p.stock=Number((p.stock+change).toFixed(3));state.stockMovements=state.stockMovements||[];state.stockMovements.push({id:'SM-'+Date.now(),date:todayISO(),productId:p.id,productName:prodName(p),unit:p.unit,change,reason});saveState();closeModal();renderCurrentView();toast('තොග වෙනස්කම සුරැකුවා.');});
+    };
+    window.exportStockMovementsCSV = function(){const rows=[['Date','Product','Change','Unit','Reason']];(state.stockMovements||[]).forEach(x=>rows.push([x.date,x.productName,x.change,x.unit,x.reason]));downloadTextFile(`kurudhu-stock-history-${todayISO()}.csv`,rows.map(r=>r.map(csvCell).join(',')).join('\n'));};
+    window.exportCashbookCSV = function(){const rows=[['Date','Type','Party','Details','Cash In','Cash Out']];(state.transactions||[]).forEach(tx=>{const incoming=['sale','payment_in'].includes(tx.type);rows.push([tx.date,tx.type,tx.partyName,tx.details,incoming?(Number(tx.paid)||0):0,incoming?0:(Number(tx.paid)||0)]);});(state.expenses||[]).forEach(e=>rows.push([e.date,'expense','',e.category+' '+(e.note||''),0,Number(e.amount)||0]));downloadTextFile(`kurudhu-cashbook-${todayISO()}.csv`,rows.map(r=>r.map(csvCell).join(',')).join('\n'));};
+    window.printUltimateSummary = function(){const m=computeMetrics();const today=todayISO();const todayTx=(state.transactions||[]).filter(tx=>tx.date===today);const incoming=todayTx.filter(tx=>['sale','payment_in'].includes(tx.type)).reduce((n,tx)=>n+(Number(tx.paid)||0),0);const outgoing=todayTx.filter(tx=>['purchase','payment_out'].includes(tx.type)).reduce((n,tx)=>n+(Number(tx.paid)||0),0)+(state.expenses||[]).filter(e=>e.date===today).reduce((n,e)=>n+(Number(e.amount)||0),0);const w=window.open('','_blank','width=850,height=700');if(!w)return toast('Print window අවහිර වී ඇත.','warning');w.document.write(`<!doctype html><html lang="si"><meta charset="utf-8"><title>Daily Business Summary</title><style>body{font-family:Arial,sans-serif;padding:32px;color:#222}h1{margin:0 0 4px}small{color:#666}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}.box{border:1px solid #ddd;border-radius:10px;padding:16px}.v{font-size:22px;font-weight:bold;margin-top:8px}.foot{margin-top:30px;border-top:1px solid #ddd;padding-top:12px}</style><h1>${escapeHTML(state.shop.nameSi||state.shop.name||'කුරුඳු මධ්‍යස්ථානය')}</h1><small>Daily Summary · ${today}</small><div class="grid"><div class="box">අද ලැබීම්<div class="v">${fmtRs(incoming)}</div></div><div class="box">අද ගෙවීම්<div class="v">${fmtRs(outgoing)}</div></div><div class="box">අද ශුද්ධ මුදල්<div class="v">${fmtRs(incoming-outgoing)}</div></div><div class="box">දැනට අයකරගත යුතු ණය<div class="v">${fmtRs(m.unpaidShopCredit)}</div></div><div class="box">දැනට සැපයුම්කරු හිඟය<div class="v">${fmtRs(m.pendingSupplierPay)}</div></div><div class="box">තොග වටිනාකම<div class="v">${fmtRs(m.stockValue)}</div></div></div><p>ගනුදෙනු ගණන: ${todayTx.length}</p><div class="foot">${escapeHTML(state.shop.footer||'ස්තූතියි!')}</div><script>window.onload=()=>window.print()<\/script></html>`);w.document.close();};
+
     function openResetConfirmModal() {
-      openModal(t('resetDemo'), `<div class="space-y-4 text-xs"><p>නියැදි දත්ත යළි සකසන්නද?</p><div class="flex justify-end gap-2"><button onclick="closeModal()" class="px-4 py-2 rounded-xl border">Cancel</button><button id="confirm-reset-btn" class="btn-vivid-rose px-4 py-2 rounded-xl font-bold">Reset</button></div></div>`);
-      document.getElementById('confirm-reset-btn').addEventListener('click', () => { state = createDefaultData(); posCart = []; saveState(); applyTheme(); applyLanguage(); closeModal(); renderCurrentView(); toast('යළි සකසන ලදී!'); });
+      openModal(t('resetDemo'), `<div class="space-y-4 text-xs"><div class="rounded-xl border border-rose-200 bg-rose-50 p-3 text-rose-800"><b>අවවාදයයි:</b> මෙය දැනට තිබෙන Customer, Supplier, Stock සහ Transaction දත්ත වෙනුවට නියැදි දත්ත යොදනු ඇත. මෙය සාමාන්‍ය Upgrade එකක් නොවේ.</div><p>ඉදිරියට යාමට <b>RESET</b> ලෙස ටයිප් කරන්න.</p><input id="reset-confirm-text" class="w-full rounded-xl border px-3 py-2" placeholder="RESET" autocomplete="off" /><div class="flex justify-end gap-2"><button onclick="closeModal()" class="px-4 py-2 rounded-xl border">Cancel</button><button id="confirm-reset-btn" disabled class="btn-vivid-rose px-4 py-2 rounded-xl font-bold opacity-50">Reset Demo Data</button></div></div>`);
+      const field = document.getElementById('reset-confirm-text');
+      const resetBtn = document.getElementById('confirm-reset-btn');
+      field.addEventListener('input', () => { const ok = field.value.trim() === 'RESET'; resetBtn.disabled = !ok; resetBtn.classList.toggle('opacity-50', !ok); });
+      resetBtn.addEventListener('click', () => { if (field.value.trim() !== 'RESET') return; state = createDefaultData(); posCart = []; saveState(); applyTheme(); applyLanguage(); closeModal(); renderCurrentView(); toast('නියැදි දත්ත යළි සකසන ලදී.'); });
     }
     window.openEditProductModal = function(pid) {
       const p = state.products.find(x => x.id === pid); if (!p) return;
