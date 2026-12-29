@@ -76,6 +76,25 @@
       box-shadow: 0 8px 22px rgba(245, 158, 11, 0.28);
     }
 
+    /* Desktop sidebar collapse / expand */
+    @media (min-width: 1024px) {
+      #sidebar { width: 16rem; transition: width .22s ease, transform .2s ease; }
+      #sidebar.is-collapsed { width: 5.25rem; }
+      #sidebar.is-collapsed .sidebar-brand-copy,
+      #sidebar.is-collapsed .nav-label,
+      #sidebar.is-collapsed .sidebar-footer-copy { display: none !important; }
+      #sidebar.is-collapsed .nav-item { justify-content: center; padding-left: .75rem; padding-right: .75rem; }
+      #sidebar.is-collapsed .nav-item > span:not(.sidebar-credit-badge),
+      #sidebar.is-collapsed .nav-item > span.flex { display: contents; }
+      #sidebar.is-collapsed .nav-item .sidebar-credit-badge { display: none; }
+      #sidebar.is-collapsed .sidebar-brand-head { justify-content: center; padding-left: .5rem; padding-right: .5rem; }
+      #sidebar.is-collapsed .sidebar-footer-actions { grid-template-columns: 1fr; }
+      #sidebar.is-collapsed .sidebar-footer-actions button { justify-content: center; }
+      #sidebar.is-collapsed .sidebar-home-label { display: none; }
+    }
+    .sidebar-home-btn { background: linear-gradient(135deg, rgba(16,185,129,.12), rgba(20,184,166,.12)); border: 1px solid rgba(16,185,129,.25); }
+    .sidebar-home-btn:hover { background: linear-gradient(135deg, rgba(16,185,129,.2), rgba(20,184,166,.2)); }
+
     .kpi-card {
       position: relative;
       overflow: hidden;
@@ -188,27 +207,19 @@
           </div>
           <form id="login-form" class="space-y-4">
             <div>
-              <label for="login-username" class="mb-2 block text-sm font-bold text-stone-700">Username</label>
-              <input id="login-username" autocomplete="username" required class="w-full rounded-xl border border-amber-200 bg-white px-4 py-3 text-sm text-stone-900 outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100" placeholder="Enter username" />
-            </div>
-            <div>
-              <label for="login-password" class="mb-2 block text-sm font-bold text-stone-700">Password</label>
-              <div class="relative">
-                <input id="login-password" type="password" autocomplete="current-password" required minlength="4" class="w-full rounded-xl border border-amber-200 bg-white px-4 py-3 pr-12 text-sm text-stone-900 outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100" placeholder="Enter password" />
-                <button id="login-toggle-password" type="button" class="absolute inset-y-0 right-3 text-xs font-bold text-cinnamon-600 hover:text-cinnamon-800">Show</button>
-              </div>
+              <label for="login-pin" class="mb-2 block text-sm font-bold text-stone-700">Enter your PIN</label>
+              <input id="login-pin" type="password" inputmode="numeric" autocomplete="one-time-code" required minlength="4" maxlength="8" pattern="[0-9]{4,8}" class="w-full rounded-xl border border-amber-200 bg-white px-4 py-4 text-center text-2xl tracking-[.55em] font-extrabold text-stone-900 outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100" placeholder="••••" />
+              <p class="mt-2 text-xs text-stone-500">Username එකක් අවශ්‍ය නැහැ. ඔබට ලබාදුන් PIN එක ඇතුළත් කරන්න.</p>
             </div>
             <p id="login-error" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 text-sm font-semibold text-rose-700"></p>
-            <button id="login-submit" type="submit" class="w-full rounded-xl bg-gradient-to-r from-amber-600 via-orange-600 to-emerald-600 px-4 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-orange-900/20 transition hover:-translate-y-0.5 hover:opacity-95">Sign In</button>
+            <button id="login-submit" type="submit" class="w-full rounded-xl bg-gradient-to-r from-amber-600 via-orange-600 to-emerald-600 px-4 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-orange-900/20 transition hover:-translate-y-0.5 hover:opacity-95">PIN මගින් ඇතුළු වන්න</button>
           </form>
+          <button id="manage-pins-btn" type="button" class="mt-4 w-full rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs font-extrabold text-stone-700 hover:bg-amber-100">Admin – වෙනත් අයගේ PIN සකසන්න</button>
           <div class="mt-6 flex items-center justify-between text-xs text-stone-400">
             <span>© <span id="login-year"></span> Kurudhu POS</span>
             <span>Local device access</span>
           </div>
-          <div class="mt-4 flex items-center justify-between rounded-xl border border-amber-200/80 bg-amber-50/70 px-3 py-2 text-[11px] text-stone-600">
-            <span>Default credentials: <strong class="text-stone-900">admin</strong> / <strong class="text-stone-900">3006</strong></span>
-            <button id="login-reset-creds-btn" type="button" class="font-bold text-cinnamon-700 hover:underline">Reset</button>
-          </div>
+
         </div>
       </div>
     </div>
@@ -224,7 +235,7 @@
   <div id="app-shell" class="hidden flex min-h-screen">
     <!-- Sidebar Navigation -->
     <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-64 glass-panel border-r border-amber-200/70 dark:border-espresso-700/80 flex flex-col transition-transform duration-200 -translate-x-full lg:translate-x-0 shrink-0 shadow-xl lg:shadow-none">
-      <div class="px-5 py-5 border-b border-amber-200/60 dark:border-espresso-800 bg-gradient-to-r from-amber-100/90 via-orange-50/80 to-teal-50/60 dark:from-cinnamon-950/60 dark:via-espresso-900 dark:to-espresso-900 flex items-center justify-between">
+      <div class="sidebar-brand-head px-5 py-5 border-b border-amber-200/60 dark:border-espresso-800 bg-gradient-to-r from-amber-100/90 via-orange-50/80 to-teal-50/60 dark:from-cinnamon-950/60 dark:via-espresso-900 dark:to-espresso-900 flex items-center justify-between">
         <div class="flex items-center gap-3 min-w-0">
           <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 via-orange-500 to-cinnamon-700 flex items-center justify-center shadow-lg shadow-orange-500/30 text-white shrink-0">
             <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -234,7 +245,7 @@
               <path d="M18 12c0 4-2.5 7-6 9"/>
             </svg>
           </div>
-          <div class="min-w-0">
+          <div class="sidebar-brand-copy min-w-0">
             <div class="font-extrabold text-base leading-tight text-stone-900 dark:text-white truncate" data-i18n="brandName">Kurudhu POS</div>
             <div class="text-[11px] font-bold text-transparent bg-clip-text bg-gradient-to-r from-cinnamon-600 to-teal-600 dark:from-amber-300 dark:to-teal-300 truncate" data-i18n="brandSub">PRO MAX Center</div>
           </div>
@@ -244,49 +255,53 @@
         </button>
       </div>
 
-      <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1">
+      <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1" aria-label="Main navigation">
+        <button id="sidebar-home-btn" data-tab="dashboard" title="Home / Dashboard" class="nav-item sidebar-home-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-extrabold text-emerald-800 dark:text-emerald-300 mb-2">
+          <i data-lucide="house" class="w-4 h-4 shrink-0"></i>
+          <span class="nav-label sidebar-home-label">Home</span>
+        </button>
         <button data-tab="dashboard" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-600 dark:text-stone-300 hover:bg-amber-100/60 dark:hover:bg-espresso-800 transition-all">
           <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
-          <span data-i18n="navDashboard">Dashboard</span>
+          <span class="nav-label" data-i18n="navDashboard">Dashboard</span>
         </button>
         <button data-tab="pos" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-600 dark:text-stone-300 hover:bg-emerald-100/60 dark:hover:bg-espresso-800 transition-all">
           <i data-lucide="shopping-cart" class="w-4 h-4 shrink-0"></i>
-          <span data-i18n="navPOS">POS Terminal</span>
+          <span class="nav-label" data-i18n="navPOS">POS Terminal</span>
         </button>
         <button data-tab="purchase" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-600 dark:text-stone-300 hover:bg-blue-100/60 dark:hover:bg-espresso-800 transition-all">
           <i data-lucide="package-plus" class="w-4 h-4 shrink-0"></i>
-          <span data-i18n="navPurchase">Buy Cinnamon</span>
+          <span class="nav-label" data-i18n="navPurchase">Buy Cinnamon</span>
         </button>
         <button data-tab="stock" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-600 dark:text-stone-300 hover:bg-orange-100/60 dark:hover:bg-espresso-800 transition-all">
           <i data-lucide="boxes" class="w-4 h-4 shrink-0"></i>
-          <span data-i18n="navStock">Stock (KG & Pkt)</span>
+          <span class="nav-label" data-i18n="navStock">Stock (KG & Pkt)</span>
         </button>
         <button data-tab="credits" class="nav-item w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-600 dark:text-stone-300 hover:bg-rose-100/60 dark:hover:bg-espresso-800 transition-all">
           <span class="flex items-center gap-3">
             <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
-            <span data-i18n="navCredits">Credit Book</span>
+            <span class="nav-label" data-i18n="navCredits">Credit Book</span>
           </span>
           <span id="sidebar-credit-badge" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300 tabular-nums">0</span>
         </button>
         <button data-tab="suppliers" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-600 dark:text-stone-300 hover:bg-indigo-100/60 dark:hover:bg-espresso-800 transition-all">
           <i data-lucide="truck" class="w-4 h-4 shrink-0"></i>
-          <span data-i18n="navSuppliers">Suppliers</span>
+          <span class="nav-label" data-i18n="navSuppliers">Suppliers</span>
         </button>
         <button data-tab="customers" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-600 dark:text-stone-300 hover:bg-teal-100/60 dark:hover:bg-espresso-800 transition-all">
           <i data-lucide="store" class="w-4 h-4 shrink-0"></i>
-          <span data-i18n="navCustomers">Wholesale Shops</span>
+          <span class="nav-label" data-i18n="navCustomers">Wholesale Shops</span>
         </button>
         <button data-tab="expenses" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-600 dark:text-stone-300 hover:bg-purple-100/60 dark:hover:bg-espresso-800 transition-all">
           <i data-lucide="wallet" class="w-4 h-4 shrink-0"></i>
-          <span data-i18n="navExpenses">Expenses</span>
+          <span class="nav-label" data-i18n="navExpenses">Expenses</span>
         </button>
         <button data-tab="reports" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-600 dark:text-stone-300 hover:bg-amber-100/60 dark:hover:bg-espresso-800 transition-all">
           <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i>
-          <span data-i18n="navReports">Reports & P&L</span>
+          <span class="nav-label" data-i18n="navReports">Reports & P&L</span>
         </button>
         <button data-tab="advanced" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-600 dark:text-stone-300 hover:bg-violet-100/60 dark:hover:bg-espresso-800 transition-all">
           <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i>
-          <span>PRO Insights & Tools</span>
+          <span class="nav-label">PRO Insights & Tools</span>
         </button>
       </nav>
 
@@ -302,7 +317,7 @@
             <span id="sidebar-stock-pkt">0 pkt</span>
           </div>
         </div>
-        <div class="grid grid-cols-2 gap-1.5">
+        <div class="sidebar-footer-actions grid grid-cols-2 gap-1.5">
           <button id="backup-export-btn" class="flex items-center justify-center gap-1 px-2 py-2 rounded-lg bg-gradient-to-r from-indigo-50 to-blue-50 dark:from-indigo-950/50 dark:to-blue-950/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 text-[11px] font-bold hover:opacity-90">
             <i data-lucide="download" class="w-3 h-3"></i> Backup
           </button>
@@ -329,6 +344,9 @@
           <div class="flex items-center gap-3 min-w-0">
             <button id="open-sidebar-btn" class="lg:hidden p-2 rounded-xl bg-white dark:bg-espresso-800 border border-amber-200 dark:border-espresso-700 text-stone-700 dark:text-stone-200 shadow-xs" aria-label="Open Menu">
               <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+            <button id="desktop-sidebar-toggle-btn" class="hidden lg:inline-flex p-2 rounded-xl bg-white dark:bg-espresso-800 border border-amber-200 dark:border-espresso-700 text-stone-700 dark:text-stone-200 shadow-xs hover:bg-amber-50 dark:hover:bg-espresso-700" aria-label="Collapse or expand sidebar" title="Collapse / Expand Sidebar">
+              <i id="desktop-sidebar-toggle-icon" data-lucide="panel-left-close" class="w-5 h-5"></i>
             </button>
             <div class="min-w-0">
               <h1 id="page-title" class="text-lg lg:text-xl font-extrabold text-stone-900 dark:text-white truncate">Dashboard</h1>
@@ -1401,7 +1419,11 @@
     }
     if (!Array.isArray(state.expenses)) state.expenses = [];
     if (typeof state.ownerPin !== 'string') state.ownerPin = '';
-    if (typeof state.pinLocked !== 'boolean') state.pinLocked = false;
+    // Disable the separate Owner PIN prompt; the main admin login is sufficient.
+    state.pinLocked = false;
+    state.ownerPin = '';
+    const ownerPinButton = document.getElementById('pin-lock-toggle-btn');
+    if (ownerPinButton) ownerPinButton.classList.add('hidden');
     if (!state.shop || typeof state.shop !== 'object') {
       state.shop = { name: 'Kurudhu Center', nameSi: 'කුරුඳු මධ්‍යස්ථානය', address: 'Galle Road, Panadura', phone: '038 224 5678', footer: 'Thank you for your business! / ස්තූතියි!' };
     }
@@ -2850,9 +2872,23 @@
 
     // ======================== EVENT WIRING ========================
     document.addEventListener('DOMContentLoaded', () => {
-      document.querySelectorAll('.nav-item').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        const label = btn.querySelector('.nav-label');
+        if (label) btn.title = label.textContent.trim();
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
       document.querySelectorAll('[data-goto]').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.goto)));
       document.getElementById('open-sidebar-btn').addEventListener('click', () => { document.getElementById('sidebar').classList.remove('-translate-x-full'); document.getElementById('sidebar-backdrop').classList.remove('hidden'); });
+      const desktopSidebar = document.getElementById('sidebar');
+      const desktopSidebarToggle = document.getElementById('desktop-sidebar-toggle-btn');
+      desktopSidebarToggle.addEventListener('click', () => {
+        const collapsed = desktopSidebar.classList.toggle('is-collapsed');
+        const icon = document.getElementById('desktop-sidebar-toggle-icon');
+        icon.setAttribute('data-lucide', collapsed ? 'panel-left-open' : 'panel-left-close');
+        desktopSidebarToggle.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
+        desktopSidebarToggle.title = collapsed ? 'Expand Sidebar' : 'Collapse Sidebar';
+        if (window.lucide) window.lucide.createIcons();
+      });
       const closeDrawer = () => { document.getElementById('sidebar').classList.add('-translate-x-full'); document.getElementById('sidebar-backdrop').classList.add('hidden'); };
       document.getElementById('close-sidebar-btn').addEventListener('click', closeDrawer);
       document.getElementById('sidebar-backdrop').addEventListener('click', closeDrawer);
@@ -3001,152 +3037,59 @@
       applyTheme(); applyLanguage(); updatePinIcon(); renderCurrentView();
     });
 
-    // ======================== LOGIN GATE ========================
+    // ======================== PIN LOGIN GATE ========================
     (() => {
-      const ACCOUNT_KEY = 'kurudhu_pos_admin_account_v1';
+      const USERS_KEY = 'kurudhu_pos_pin_users_v2';
       const SESSION_KEY = 'kurudhu_logged_in';
-      const DEFAULT_USER = 'admin';
-      const DEFAULT_PASS = '3006';
+      const ADMIN_PIN = '3006';
       const screen = document.getElementById('login-screen');
       const shell = document.getElementById('app-shell');
       const form = document.getElementById('login-form');
-      const userEl = document.getElementById('login-username');
-      const passEl = document.getElementById('login-password');
+      const pinEl = document.getElementById('login-pin');
       const errEl = document.getElementById('login-error');
-      const toggleEl = document.getElementById('login-toggle-password');
-      const resetCredsBtn = document.getElementById('login-reset-creds-btn');
+      const manageBtn = document.getElementById('manage-pins-btn');
       document.getElementById('login-year').textContent = new Date().getFullYear();
 
-      // Synchronous, deterministic hash that works reliably on file:// and sandboxed iframes
-      function syncHash(password, salt) {
-        const str = `${salt}:${password}`;
-        let h1 = 0xdeadbeef ^ str.length;
-        let h2 = 0x41c6ce57 ^ str.length;
-        for (let i = 0; i < str.length; i++) {
-          const ch = str.charCodeAt(i);
-          h1 = Math.imul(h1 ^ ch, 2654435761);
-          h2 = Math.imul(h2 ^ ch, 1597334677);
-        }
-        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
-        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-        return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+      function hashPin(pin, salt) {
+        const str = `${salt}:${pin}`; let h1 = 0xdeadbeef ^ str.length, h2 = 0x41c6ce57 ^ str.length;
+        for (let i=0;i<str.length;i++){const ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}
+        h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+        h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+        return (4294967296*(2097151&h2)+(h1>>>0)).toString(16);
       }
-
-      function readAccount() {
-        try {
-          const parsed = JSON.parse(localStorage.getItem(ACCOUNT_KEY) || 'null');
-          if (parsed && typeof parsed.username === 'string' && typeof parsed.salt === 'string' && typeof parsed.syncHash === 'string') {
-            return parsed;
-          }
-          return null;
-        } catch (e) {
-          return null;
-        }
+      function readUsers(){try{const v=JSON.parse(localStorage.getItem(USERS_KEY)||'null');if(Array.isArray(v))return v;}catch(e){} return [{name:'Admin',salt:'kurudhu-admin-v2',hash:hashPin(ADMIN_PIN,'kurudhu-admin-v2'),role:'admin'}];}
+      function saveUsers(users){try{localStorage.setItem(USERS_KEY,JSON.stringify(users));return true;}catch(e){return false;}}
+      function showError(msg){errEl.textContent=msg;errEl.classList.remove('hidden');}
+      function unlockApp(user){errEl.classList.add('hidden');try{sessionStorage.setItem(SESSION_KEY,JSON.stringify({name:user.name,role:user.role}));}catch(e){}
+        screen.classList.add('hidden');screen.style.setProperty('display','none','important');shell.classList.remove('hidden');shell.style.setProperty('display','flex','important');
+        try{if(typeof applyTheme==='function')applyTheme();if(typeof applyLanguage==='function')applyLanguage();if(typeof switchTab==='function')switchTab('dashboard');else if(typeof renderCurrentView==='function')renderCurrentView();}catch(e){}
+        if(window.lucide)window.lucide.createIcons();
       }
-
-      function ensureDefaultAccount(forceReset = false) {
-        const existing = readAccount();
-        if (existing && !forceReset) return existing;
-        const salt = 'kurudhu-default-salt-v2';
-        const account = {
-          username: DEFAULT_USER,
-          salt,
-          syncHash: syncHash(DEFAULT_PASS, salt),
-          isDefault: true
-        };
-        try { localStorage.setItem(ACCOUNT_KEY, JSON.stringify(account)); } catch (e) {}
-        return account;
+      function openPinManager(){
+        const adminPin=window.prompt('Admin PIN එක ඇතුළත් කරන්න');
+        if(adminPin===null)return;
+        if(adminPin!==ADMIN_PIN){window.alert('වැරදි Admin PIN එකක්.');return;}
+        const users=readUsers();
+        const list=users.filter(u=>u.role!=='admin').map(u=>`${u.name} — PIN: ••••`).join('\n')||'තව PIN එකක් සාදා නැත.';
+        const name=window.prompt('දැනට ඇති සාමාජිකයන්:\n'+list+'\n\nඅලුත් සේවකයාගේ නම ඇතුළත් කරන්න (ඉවත් කිරීමට නම ඉදිරියේ - යොදන්න).');
+        if(name===null||!name.trim())return;
+        if(name.trim().startsWith('-')){const target=name.trim().slice(1).trim().toLowerCase();const next=users.filter(u=>u.role==='admin'||u.name.toLowerCase()!==target);saveUsers(next);window.alert('එම පරිශීලකයා ඉවත් කළා.');return;}
+        const pin=window.prompt(name.trim()+' සඳහා අලුත් PIN එකක් (අංක 4–8) ඇතුළත් කරන්න.');
+        if(pin===null)return;
+        if(!/^[0-9]{4,8}$/.test(pin)){window.alert('PIN එක අංක 4–8 අතර විය යුතුයි.');return;}
+        if(pin===ADMIN_PIN||users.some(u=>u.hash===hashPin(pin,u.salt))){window.alert('මෙම PIN එක දැනටමත් භාවිතා වෙනවා. වෙනත් PIN එකක් දෙන්න.');return;}
+        const salt='kurudhu-user-'+Date.now()+'-'+Math.random().toString(36).slice(2);
+        users.push({name:name.trim(),salt,hash:hashPin(pin,salt),role:'staff'});
+        if(saveUsers(users))window.alert(name.trim()+' සඳහා PIN එක සාර්ථකව සකස් කළා.');else window.alert('PIN සුරැකීමට නොහැකි වුණා.');
       }
-
-      function showError(msg) {
-        errEl.textContent = msg;
-        errEl.classList.remove('hidden');
-      }
-
-      function unlockApp() {
-        errEl.classList.add('hidden');
-        try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) {}
-        if (screen) {
-          screen.classList.add('hidden');
-          screen.style.setProperty('display', 'none', 'important');
-        }
-        if (shell) {
-          shell.classList.remove('hidden');
-          shell.style.setProperty('display', 'flex', 'important');
-        }
-        try {
-          if (typeof applyTheme === 'function') applyTheme();
-          if (typeof applyLanguage === 'function') applyLanguage();
-          if (typeof switchTab === 'function') {
-            switchTab('dashboard');
-          } else if (typeof renderCurrentView === 'function') {
-            renderCurrentView();
-          }
-        } catch (err) {
-          try { if (typeof renderCurrentView === 'function') renderCurrentView(); } catch (e) {}
-        }
-        try {
-          if (window.lucide && typeof window.lucide.createIcons === 'function') {
-            window.lucide.createIcons();
-          }
-        } catch (e) {}
-      }
-
-      function updateMode() {
-        const account = ensureDefaultAccount(false);
-        if (!userEl.value) userEl.value = account.username || DEFAULT_USER;
-        document.getElementById('login-eyebrow').textContent = 'Secure Access';
-        document.getElementById('login-title').textContent = 'Welcome back';
-        document.getElementById('login-description').textContent = 'Sign in with your administrator credentials to continue.';
-        document.getElementById('login-submit').textContent = 'Sign In';
-      }
-
-      toggleEl.addEventListener('click', () => {
-        const show = passEl.type === 'password';
-        passEl.type = show ? 'text' : 'password';
-        toggleEl.textContent = show ? 'Hide' : 'Show';
+      manageBtn.addEventListener('click',openPinManager);
+      form.addEventListener('submit',e=>{e.preventDefault();errEl.classList.add('hidden');const pin=pinEl.value.trim();if(!/^[0-9]{4,8}$/.test(pin))return showError('අංක 4–8 අතර PIN එකක් ඇතුළත් කරන්න.');
+        const users=readUsers();let found=null;
+        if(pin===ADMIN_PIN)found=users.find(u=>u.role==='admin')||{name:'Admin',role:'admin'};
+        else found=users.find(u=>u.role!=='admin'&&u.hash===hashPin(pin,u.salt));
+        if(!found)return showError('PIN එක වැරදියි. නැවත උත්සාහ කරන්න.');unlockApp(found);
       });
-
-      resetCredsBtn.addEventListener('click', () => {
-        errEl.classList.add('hidden');
-        ensureDefaultAccount(true);
-        userEl.value = DEFAULT_USER;
-        passEl.value = DEFAULT_PASS;
-        toast('Credentials reset to admin / 3006');
-      });
-
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        errEl.classList.add('hidden');
-        const username = userEl.value.trim();
-        const password = passEl.value;
-        if (username.length < 3) return showError('Username must be at least 3 characters.');
-        if (password.length < 4) return showError('Password must be at least 4 characters.');
-
-        const saved = ensureDefaultAccount(false);
-        const computed = syncHash(password, saved.salt);
-        const matchesSaved = username.toLowerCase() === saved.username.toLowerCase() && computed === saved.syncHash;
-        const matchesDefault = username.toLowerCase() === DEFAULT_USER && password === DEFAULT_PASS && saved.isDefault;
-
-        if (!matchesSaved && !matchesDefault) {
-          return showError('Invalid username or password. Default: admin / 3006');
-        }
-        unlockApp();
-      });
-
-      // Restore active session on reload so user stays logged in until Logout is clicked
-      updateMode();
-      try {
-        if (sessionStorage.getItem(SESSION_KEY) === '1') {
-          unlockApp();
-        } else {
-          screen.style.display = 'flex';
-          shell.style.display = 'none';
-        }
-      } catch (e) {
-        screen.style.display = 'flex';
-        shell.style.display = 'none';
-      }
+      try{const session=JSON.parse(sessionStorage.getItem(SESSION_KEY)||'null');if(session&&session.name){unlockApp(session);}else{screen.style.display='flex';shell.style.display='none';}}catch(e){screen.style.display='flex';shell.style.display='none';}
     })();
   </script>
 </body>
