@@ -1,1 +1,83 @@
+/* Kurudhu POS PRO MAX — Custom Styles & Print Theme */
+    html, body {
+      font-family: 'Inter', 'Noto Sans Sinhala', system-ui, sans-serif;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    /* Smooth custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(154, 74, 28, 0.25); border-radius: 999px; }
+    .dark ::-webkit-scrollbar-thumb { background: rgba(214, 137, 78, 0.3); }
+    @media print {
+      body * { visibility: hidden; }
+      #receipt-print-area, #receipt-print-area * { visibility: visible; }
+      #receipt-print-area {
+        position: fixed; left: 0; top: 0; width: 100%;
+        background: #fff !important; color: #000 !important;
+        box-shadow: none !important; padding: 24px !important;
+      }
+      .no-print { display: none !important; }
+    }
+    .nav-item.active {
+      background: linear-gradient(135deg, #9A4A1C 0%, #D97706 55%, #EA580C 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.3);
+    }
+    .dark .nav-item.active {
+      background: linear-gradient(135deg, #D97706 0%, #F59E0B 100%);
+      color: #120F0D;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.25);
+    }
+    .kpi-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+    }
+    .kpi-amber::before { background: linear-gradient(90deg, #F59E0B, #EA580C); }
+    .kpi-emerald::before { background: linear-gradient(90deg, #10B981, #0D9488); }
+    .kpi-blue::before { background: linear-gradient(90deg, #3B82F6, #6366F1); }
+    .kpi-teal::before { background: linear-gradient(90deg, #14B8A6, #06B6D4); }
+    .kpi-rose::before { background: linear-gradient(90deg, #F43F5E, #EC4899); }
+    button {
+      transition: transform 0.14s ease, box-shadow 0.18s ease, background-color 0.18s ease, opacity 0.18s ease;
+    }
+    button:not(:disabled):active {
+      transform: scale(0.97);
+    }
+    .btn-vivid-amber {
+      background: linear-gradient(135deg, #D97706 0%, #EA580C 100%);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.28);
+    }
+    .btn-vivid-amber:hover {
+      background: linear-gradient(135deg, #B45309 0%, #C2410C 100%);
+      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.36);
+      transform: translateY(-1px);
+    }
+    .btn-vivid-blue {
+      background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+    }
+    .btn-vivid-blue:hover {
+      background: linear-gradient(135deg, #1D4ED8 0%, #4338CA 100%);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.36);
+      transform: translateY(-1px);
+    }
+    .btn-vivid-emerald {
+      background: linear-gradient(135deg, #059669 0%, #0D9488 100%);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.28);
+    }
+    .btn-vivid-emerald:hover {
+      background: linear-gradient(135deg, #047857 0%, #0F766E 100%);
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.36);
+      transform: translateY(-1px);
+    }
 
