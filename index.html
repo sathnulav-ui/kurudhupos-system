@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KURUDHU POS PRO MAX ULTIMATE — Data Safe Premium Edition</title>
+  <title>KURUDHU POS PRO MAX ULTIMATE — Clean Reset Edition</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -127,7 +127,6 @@
     .glass-panel { background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(14px); }
     .dark .glass-panel { background: rgba(26, 21, 18, 0.82); backdrop-filter: blur(14px); }
 
-    /* PRO MAX ULTIMATE premium layer */
     :root { color-scheme: light; }
     .premium-panel { background: linear-gradient(145deg,rgba(255,255,255,.98),rgba(255,250,245,.94)); border:1px solid rgba(184,98,40,.14); box-shadow:0 14px 38px rgba(80,45,20,.07); }
     .dark .premium-panel { background:linear-gradient(145deg,rgba(36,29,25,.98),rgba(26,21,18,.96)); border-color:rgba(214,137,78,.18); }
@@ -309,7 +308,7 @@
         <input id="backup-file-input" type="file" accept=".json,application/json" class="hidden" />
         <button id="reset-demo-btn" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-stone-500 dark:text-stone-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors">
           <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-          <span class="nav-label" data-i18n="resetDemo">නියැදි දත්ත යළි සකසන්න</span>
+          <span class="nav-label" data-i18n="resetDemo">දත්ත සියල්ල හිස් කරන්න</span>
         </button>
         <button id="logout-btn" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-bold text-rose-600 dark:text-rose-400 bg-rose-50/80 dark:bg-rose-950/30 hover:bg-rose-100 dark:hover:bg-rose-950/50 border border-rose-200/70 dark:border-rose-900/50 transition-colors">
           <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
@@ -955,7 +954,7 @@
         heroTitle: 'Click any KPI card below for its full breakdown!', navDashboard: 'Dashboard', navPOS: 'POS Terminal',
         navPurchase: 'Buy Cinnamon', navStock: 'Stock (KG & Pkt)', navCredits: 'Credit Book', navSuppliers: 'Suppliers',
         navCustomers: 'Wholesale Shops', navExpenses: 'Expenses', navReports: 'Reports & P&L', quickStockTitle: 'Live Stock',
-        resetDemo: 'Reset Sample Data', logoutBtn: 'Logout', newSaleBtn: 'New Sale', backToDash: 'Back', posFullTitle: 'POS Terminal',
+        resetDemo: 'Clear All Data', logoutBtn: 'Logout', newSaleBtn: 'New Sale', backToDash: 'Back', posFullTitle: 'POS Terminal',
         kpiStock: 'Total Stock', kpiProfit: 'Profit / Loss', kpiPaidSuppliers: 'Paid to Suppliers', kpiReceivedShops: 'Received from Shops',
         kpiUnpaidCredit: 'Unpaid Shop Credit', chartPnLTitle: 'Cashflow & Profit Overview', chartPnLSub: 'Shop sales income vs supplier purchases',
         legendIncome: 'Shop Sales', legendExpense: 'Purchases', legendProfit: 'Net Profit', chartStockTitle: 'Stock Mix (KG & Packets)',
@@ -995,7 +994,7 @@
         heroTitle: 'සම්පූර්ණ විස්තර බැලීමට පහත ඕනෑම Card එකක් Click කරන්න!', navDashboard: 'මුල් පුවරුව', navPOS: 'විකුණුම් (POS)',
         navPurchase: 'කුරුඳු මිලදී ගැනීම', navStock: 'තොග (KG / පැකට්)', navCredits: 'ණය පොත', navSuppliers: 'සැපයුම්කරුවන්',
         navCustomers: 'කඩවල් / ගනුදෙනු', navExpenses: 'වියදම් පොත', navReports: 'වාර්තා සහ ලාභ', quickStockTitle: 'දැනට ඇති තොගය',
-        resetDemo: 'නියැදි දත්ත යළි සකසන්න', logoutBtn: 'ඉවත් වන්න', newSaleBtn: 'නව විකුණුමක්', backToDash: 'ආපසු යන්න', posFullTitle: 'විකුණුම් පද්ධතිය (POS)',
+        resetDemo: 'දත්ත සියල්ල හිස් කරන්න', logoutBtn: 'ඉවත් වන්න', newSaleBtn: 'නව විකුණුමක්', backToDash: 'ආපසු යන්න', posFullTitle: 'විකුණුම් පද්ධතිය (POS)',
         kpiStock: 'මුළු තොගය', kpiProfit: 'ලාභය / අලාභය', kpiPaidSuppliers: 'සැපයුම්කරුවන්ට දුන් මුදල්', kpiReceivedShops: 'කඩවල් වලින් ලැබුණු මුදල්',
         kpiUnpaidCredit: 'ගෙවන්න තියෙන ණය', chartPnLTitle: 'ආදායම් හා ලාභ විශ්ලේෂණය', chartPnLSub: 'කඩවල් විකුණුම් සහ මිලදී ගැනීම්',
         legendIncome: 'විකුණුම් ආදායම', legendExpense: 'මිලදී ගැනීම්', legendProfit: 'ශුද්ධ ලාභය', chartStockTitle: 'තොග බෙදීයාම (KG / පැකට්)',
@@ -1032,62 +1031,25 @@
       }
     };
 
-    const STORAGE_KEY = 'kurudhu_pos_state_v1';
-    // DATA-SAFE UPGRADE: preserve the user's existing browser data before loading.
-    // This never clears or replaces the current state. The backup is created once.
-    const DATA_SAFETY_BACKUP_KEY = STORAGE_KEY + '_before_ultimate_upgrade';
-    try {
-      const existingSavedData = localStorage.getItem(STORAGE_KEY);
-      if (existingSavedData && !localStorage.getItem(DATA_SAFETY_BACKUP_KEY)) {
-        localStorage.setItem(DATA_SAFETY_BACKUP_KEY, existingSavedData);
-      }
-    } catch (backupError) {
-      console.warn('Could not create the optional pre-upgrade backup:', backupError);
-    }
+    const STORAGE_KEY = 'kurudhu_pos_state_clean_v1';
 
     function createDefaultData() {
-      const today = new Date();
-      const d = (offsetDays) => { const dt = new Date(today); dt.setDate(dt.getDate() - offsetDays); return dt.toISOString().slice(0, 10); };
       return {
-        lang: 'si', theme: 'light',
-        products: [
-          { id: 'p1', name: 'Alba Grade', nameSi: 'ඇල්බා කුරුඳු', unit: 'kg', stock: 68.5, buyRate: 4200, sellRate: 4950, minStock: 15 },
-          { id: 'p2', name: 'C5 Special', nameSi: 'C5 ස්පෙෂල්', unit: 'kg', stock: 142.0, buyRate: 3250, sellRate: 3850, minStock: 25 },
-          { id: 'p3', name: 'C4 Commercial', nameSi: 'C4 වාණිජ', unit: 'kg', stock: 94.0, buyRate: 2800, sellRate: 3350, minStock: 20 },
-          { id: 'p4', name: 'M5 Cinnamon', nameSi: 'M5 කුරුඳු', unit: 'kg', stock: 18.0, buyRate: 2200, sellRate: 2650, minStock: 20 },
-          { id: 'p5', name: 'Cinnamon 100g Packet', nameSi: 'කුරුඳු 100g පැකට්', unit: 'pkt', stock: 340, buyRate: 340, sellRate: 450, minStock: 50 },
-          { id: 'p6', name: 'Cinnamon 250g Packet', nameSi: 'කුරුඳු 250g පැකට්', unit: 'pkt', stock: 195, buyRate: 810, sellRate: 1050, minStock: 40 },
-          { id: 'p7', name: 'Cinnamon Powder 100g', nameSi: 'කුරුඳු කුඩු 100g පැකට්', unit: 'pkt', stock: 150, buyRate: 290, sellRate: 400, minStock: 30 },
-        ],
-        suppliers: [
-          { id: 's1', name: 'Kamal Perera', phone: '077 451 2289', area: 'Elpitiya', totalSupplied: 185, totalPaid: 585000, balance: 25000 },
-          { id: 's2', name: 'Saman Kumara', phone: '071 884 3012', area: 'Karandeniya', totalSupplied: 132, totalPaid: 420000, balance: 0 },
-          { id: 's3', name: 'Nimal Bandara', phone: '076 312 9044', area: 'Meetiyagoda', totalSupplied: 95, totalPaid: 290000, balance: 18000 },
-          { id: 's4', name: 'Anula Jayasinghe', phone: '070 554 7811', area: 'Ambalangoda', totalSupplied: 210, totalPaid: 165000, balance: 0 },
-        ],
-        customers: [
-          { id: 'c1', name: 'Sirisena Stores', owner: 'R. Sirisena', phone: '077 123 4567', town: 'Panadura', totalBought: 495000, totalPaid: 410000, balance: 85000 },
-          { id: 'c2', name: 'Lanka Spice Hub', owner: 'D. Silva', phone: '071 555 2299', town: 'Kalutara', totalBought: 380000, totalPaid: 380000, balance: 0 },
-          { id: 'c3', name: 'Ruhunu Wholesale', owner: 'M. Fernando', phone: '077 908 1122', town: 'Galle', totalBought: 615000, totalPaid: 531500, balance: 83500 },
-          { id: 'c4', name: 'Jayasinghe Mart', owner: 'K. Jayasinghe', phone: '075 441 7788', town: 'Horana', totalBought: 290000, totalPaid: 240000, balance: 50000 },
-        ],
-        transactions: [
-          { id: 'TX-101', date: d(14), type: 'purchase', partyId: 's1', partyName: 'Kamal Perera', details: 'C5 Special × 80 kg', total: 260000, paid: 235000, due: 25000, status: 'partial' },
-          { id: 'TX-102', date: d(12), type: 'sale', partyId: 'c1', partyName: 'Sirisena Stores', details: 'C5 Special × 50 kg, 100g Pkt × 100', total: 237500, paid: 152500, due: 85000, mode: 'credit', status: 'overdue' },
-          { id: 'TX-103', date: d(10), type: 'purchase', partyId: 's2', partyName: 'Saman Kumara', details: 'Alba Grade × 55 kg', total: 231000, paid: 231000, due: 0, status: 'paid' },
-          { id: 'TX-104', date: d(8), type: 'sale', partyId: 'c2', partyName: 'Lanka Spice Hub', details: 'Alba Grade × 40 kg, 250g Pkt × 80', total: 282000, paid: 282000, due: 0, mode: 'bank', status: 'paid' },
-          { id: 'TX-105', date: d(6), type: 'purchase', partyId: 's3', partyName: 'Nimal Bandara', details: 'C4 Commercial × 60 kg', total: 168000, paid: 150000, due: 18000, status: 'partial' },
-          { id: 'TX-106', date: d(5), type: 'sale', partyId: 'c3', partyName: 'Ruhunu Wholesale', details: 'C5 Special × 65 kg, C4 × 40 kg', total: 384250, paid: 300750, due: 83500, mode: 'credit', status: 'overdue' },
-          { id: 'TX-107', date: d(3), type: 'purchase', partyId: 's4', partyName: 'Anula Jayasinghe', details: '100g Pkt × 200, 250g Pkt × 120', total: 165200, paid: 165200, due: 0, status: 'paid' },
-          { id: 'TX-108', date: d(1), type: 'sale', partyId: 'c4', partyName: 'Jayasinghe Mart', details: '100g Pkt × 150, Powder 100g × 80', total: 99500, paid: 49500, due: 50000, mode: 'credit', status: 'partial' },
-          { id: 'TX-109', date: d(0), type: 'sale', partyId: 'c2', partyName: 'Lanka Spice Hub', details: 'C4 Commercial × 30 kg', total: 100500, paid: 100500, due: 0, mode: 'cash', status: 'paid' },
-        ],
-        expenses: [
-          { id: 'EXP-1', date: d(4), category: 'Transport / Fuel', note: 'Wholesale delivery diesel', amount: 8500 },
-          { id: 'EXP-2', date: d(2), category: 'Packing Bags', note: '500g & 100g pouches', amount: 6200 },
-          { id: 'EXP-3', date: d(1), category: 'Labor Wages', note: 'Helper daily wages', amount: 4500 },
-        ],
-        shop: { name: 'Kurudhu Center', nameSi: 'කුරුඳු මධ්‍යස්ථානය', address: 'Galle Road, Panadura', phone: '038 224 5678', footer: 'ස්තූතියි! / Thank you for your business!' }
+        lang: 'si',
+        theme: 'light',
+        products: [],
+        suppliers: [],
+        customers: [],
+        transactions: [],
+        expenses: [],
+        stockMovements: [],
+        shop: {
+          name: 'Kurudhu Center',
+          nameSi: 'කුරුඳු මධ්‍යස්ථානය',
+          address: '',
+          phone: '',
+          footer: 'ස්තූතියි! / Thank you for your business!'
+        }
       };
     }
 
@@ -1102,21 +1064,26 @@
     let lastReceiptData = null;
 
     function loadState() {
-      try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) return JSON.parse(raw); } catch (e) {}
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
       return createDefaultData();
     }
+    if (!Array.isArray(state.products)) state.products = [];
+    if (!Array.isArray(state.suppliers)) state.suppliers = [];
+    if (!Array.isArray(state.customers)) state.customers = [];
+    if (!Array.isArray(state.transactions)) state.transactions = [];
     if (!Array.isArray(state.expenses)) state.expenses = [];
     if (!Array.isArray(state.stockMovements)) state.stockMovements = [];
     if (!state.shop || typeof state.shop !== 'object') {
-      state.shop = { name: 'Kurudhu Center', nameSi: 'කුරුඳු මධ්‍යස්ථානය', address: 'Galle Road, Panadura', phone: '038 224 5678', footer: 'ස්තූතියි! / Thank you for your business!' };
+      state.shop = { name: 'Kurudhu Center', nameSi: 'කුරුඳු මධ්‍යස්ථානය', address: '', phone: '', footer: 'ස්තූතියි! / Thank you for your business!' };
     }
     function saveState() {
       try {
-        const previous = localStorage.getItem(STORAGE_KEY);
-        if (previous) localStorage.setItem(STORAGE_KEY + '_last_saved_backup', previous);
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
-        console.error('Could not save POS data. Check browser storage space and permissions.', e);
+        console.error('Could not save POS data.', e);
         if (typeof toast === 'function') toast('දත්ත සුරැකීමට නොහැකි විය. Backup එකක් ලබාගෙන නැවත උත්සාහ කරන්න.', 'error');
       }
     }
@@ -1271,7 +1238,7 @@
       document.getElementById('kpi-stock-pkt').textContent = `${fmtNum(m.stockPkt, 0)} pkt`;
       document.getElementById('kpi-low-stock-note').textContent = m.lowStockCount > 0 ? `අඩු තොග අයිතම: ${m.lowStockCount}` : 'සියලු තොග සාමාන්‍යයි';
       const profitEl = document.getElementById('kpi-profit-val'), profitWrap = document.getElementById('kpi-profit-icon-wrap');
-      profitEl.textContent = (m.netCashProfit >= 0 ? '+' : '') + fmtRs(m.netCashProfit);
+      profitEl.textContent = (m.netCashProfit > 0 ? '+' : '') + fmtRs(m.netCashProfit);
       profitEl.className = m.netCashProfit >= 0 ? 'text-xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums' : 'text-xl font-extrabold text-rose-600 dark:text-rose-400 tabular-nums';
       profitWrap.className = m.netCashProfit >= 0 ? 'w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-md shadow-emerald-500/30' : 'w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 text-white flex items-center justify-center shadow-md shadow-rose-500/30';
       document.getElementById('kpi-profit-margin').textContent = `ලාභ ප්‍රතිශතය: ${m.margin.toFixed(1)}%`;
@@ -1288,12 +1255,12 @@
 
       const recentList = document.getElementById('dashboard-recent-list');
       const recents = [...state.transactions].reverse().slice(0, 5);
-      recentList.innerHTML = recents.map(tx => {
+      recentList.innerHTML = recents.length ? recents.map(tx => {
         const isIn = tx.type === 'sale' || tx.type === 'payment_in';
         return `<div class="px-5 py-3 flex items-center justify-between gap-3"><div class="min-w-0"><div class="flex items-center gap-2"><span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${isIn ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">${tx.type}</span><span class="font-bold text-xs truncate">${tx.partyName}</span></div><div class="text-[11px] text-stone-500 truncate mt-0.5">${tx.date} • ${tx.details}</div></div><div class="text-right shrink-0 tabular-nums font-extrabold ${isIn ? 'text-emerald-600' : 'text-stone-800 dark:text-stone-200'}">${isIn ? '+' : '-'}${fmtRs(tx.paid)}</div></div>`;
-      }).join('');
+      }).join('') : `<div class="p-6 text-center text-xs text-stone-400">තවම ගනුදෙනු සටහන් කර නැත.</div>`;
 
-      document.getElementById('stock-mini-list').innerHTML = state.products.slice(0, 4).map(p => `<div class="flex items-center justify-between"><span class="truncate pr-2">${prodName(p)}</span><span class="font-extrabold tabular-nums ${p.stock <= p.minStock ? 'text-rose-500' : ''}">${fmtNum(p.stock)} ${p.unit}</span></div>`).join('');
+      document.getElementById('stock-mini-list').innerHTML = state.products.length ? state.products.slice(0, 4).map(p => `<div class="flex items-center justify-between"><span class="truncate pr-2">${prodName(p)}</span><span class="font-extrabold tabular-nums ${p.stock <= p.minStock ? 'text-rose-500' : ''}">${fmtNum(p.stock)} ${p.unit}</span></div>`).join('') : `<div class="text-center text-stone-400 py-1">තවම තොග අයිතම නැත.</div>`;
       renderCharts();
     }
 
@@ -1310,8 +1277,8 @@
           if (pnlChartInstance) pnlChartInstance.destroy();
           pnlChartInstance = new Chart(pnlCanvas.getContext('2d'), {
             type: 'bar',
-            data: { labels: dates.map(d => d.slice(5)), datasets: [{ label: t('legendIncome'), data: salesArr, backgroundColor: '#EA580C', borderRadius: 8 }, { label: t('legendExpense'), data: purArr, backgroundColor: '#6366F1', borderRadius: 8 }, { type: 'line', label: t('legendProfit'), data: netArr, borderColor: '#10B981', tension: 0.35, pointRadius: 4, borderWidth: 2.5 }] },
-            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { color: textColor } }, y: { grid: { color: gridColor }, ticks: { color: textColor } } } }
+            data: { labels: dates.length ? dates.map(d => d.slice(5)) : ['No Data'], datasets: [{ label: t('legendIncome'), data: salesArr.length ? salesArr : [0], backgroundColor: '#EA580C', borderRadius: 8 }, { label: t('legendExpense'), data: purArr.length ? purArr : [0], backgroundColor: '#6366F1', borderRadius: 8 }, { type: 'line', label: t('legendProfit'), data: netArr.length ? netArr : [0], borderColor: '#10B981', tension: 0.35, pointRadius: 4, borderWidth: 2.5 }] },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { color: textColor } }, y: { grid: { color: gridColor }, ticks: { color: textColor }, beginAtZero: true } } }
           });
         }
         const stockCanvas = document.getElementById('stockChart');
@@ -1319,7 +1286,7 @@
           if (stockChartInstance) stockChartInstance.destroy();
           stockChartInstance = new Chart(stockCanvas.getContext('2d'), {
             type: 'doughnut',
-            data: { labels: state.products.map(p => prodName(p)), datasets: [{ data: state.products.map(p => p.stock * p.buyRate), backgroundColor: ['#F59E0B', '#EA580C', '#10B981', '#06B6D4', '#6366F1', '#EC4899', '#8B5CF6'], borderWidth: 0 }] },
+            data: { labels: state.products.length ? state.products.map(p => prodName(p)) : ['Empty'], datasets: [{ data: state.products.length ? state.products.map(p => p.stock * p.buyRate) : [1], backgroundColor: state.products.length ? ['#F59E0B', '#EA580C', '#10B981', '#06B6D4', '#6366F1', '#EC4899', '#8B5CF6'] : [isDark ? '#322923' : '#e7e5e4'], borderWidth: 0 }] },
             options: { responsive: true, maintainAspectRatio: false, cutout: '65%', plugins: { legend: { display: false } } }
           });
         }
@@ -1338,14 +1305,14 @@
     ];
     function renderPOS() {
       const sel = document.getElementById('pos-customer-select'), prevVal = sel.value;
-      sel.innerHTML = state.customers.map(c => `<option value="${c.id}">${c.name} (${c.town})${c.balance > 0 ? ' — Due: ' + fmtRs(c.balance) : ''}</option>`).join('');
+      sel.innerHTML = state.customers.length ? state.customers.map(c => `<option value="${c.id}">${c.name} (${c.town})${c.balance > 0 ? ' — Due: ' + fmtRs(c.balance) : ''}</option>`).join('') : `<option value="">-- කඩයක් එක් කරන්න --</option>`;
       if (prevVal && state.customers.some(c => c.id === prevVal)) sel.value = prevVal;
       const q = document.getElementById('pos-search-input').value.trim().toLowerCase();
       const filtered = state.products.filter(p => (posFilter === 'all' || p.unit === posFilter) && (!q || p.name.toLowerCase().includes(q) || (p.nameSi || '').toLowerCase().includes(q)));
-      document.getElementById('pos-product-grid').innerHTML = filtered.map((p, idx) => {
+      document.getElementById('pos-product-grid').innerHTML = filtered.length ? filtered.map((p, idx) => {
         const pal = CARD_PALETTES[idx % CARD_PALETTES.length];
         return `<button onclick="addToCart('${p.id}')" ${p.stock <= 0 ? 'disabled' : ''} class="group text-left ${pal.bg} rounded-xl border ${pal.ring} overflow-hidden flex flex-col justify-between disabled:opacity-40"><div class="h-1.5 w-full bg-gradient-to-r ${pal.bar}"></div><div class="p-2.5 space-y-2 w-full"><div class="flex justify-between text-[10px] font-bold"><span>${p.unit.toUpperCase()}</span><span>${fmtNum(p.stock)} ${p.unit}</span></div><div class="font-bold text-xs truncate">${prodName(p)}</div><div class="text-xs font-extrabold ${pal.price} tabular-nums">${fmtRs(p.sellRate)}</div></div></button>`;
-      }).join('');
+      }).join('') : `<div class="col-span-full py-10 text-center text-xs text-stone-400 border border-dashed rounded-xl">තවම කුරුඳු වර්ග එක් කර නැත.</div>`;
       renderCart();
     }
     window.addToCart = function(productId) {
@@ -1387,7 +1354,7 @@
     }
     function completePOSSale() {
       const validItems = posCart.filter(i => i.qty > 0); if (!validItems.length) return toast('ප්‍රමාණයක් ඇතුළත් කරන්න', 'error');
-      const customer = state.customers.find(c => c.id === document.getElementById('pos-customer-select').value); if (!customer) return;
+      const customer = state.customers.find(c => c.id === document.getElementById('pos-customer-select').value); if (!customer) return toast('කරුණාකර කඩයක් තෝරන්න හෝ එක් කරන්න.', 'error');
       const subtotal = validItems.reduce((s, i) => s + (i.qty * i.rate), 0);
       const rawDisc = Math.max(0, Number(document.getElementById('pos-discount-input').value) || 0);
       const discMode = document.getElementById('pos-discount-mode').value;
@@ -1416,8 +1383,8 @@
     window.printTransactionBill = function(txId) { const tx = state.transactions.find(x => x.id === txId); if (tx) showReceiptModal({ tx, items: [{ name: tx.details, amount: tx.total }], subtotal: tx.total, total: tx.total, paid: tx.paid, due: tx.due, isPurchase: tx.type === 'purchase' }); };
 
     function renderPurchaseForm() {
-      document.getElementById('pur-supplier').innerHTML = state.suppliers.map(s => `<option value="${s.id}">${s.name} (${s.area})</option>`).join('');
-      document.getElementById('pur-product').innerHTML = state.products.map(p => `<option value="${p.id}">${prodName(p)} — [${p.unit.toUpperCase()}]</option>`).join('');
+      document.getElementById('pur-supplier').innerHTML = state.suppliers.length ? state.suppliers.map(s => `<option value="${s.id}">${s.name} (${s.area})</option>`).join('') : `<option value="">-- සැපයුම්කරුවෙක් එක් කරන්න --</option>`;
+      document.getElementById('pur-product').innerHTML = state.products.length ? state.products.map(p => `<option value="${p.id}">${prodName(p)} — [${p.unit.toUpperCase()}]</option>`).join('') : `<option value="">-- කුරුඳු වර්ගයක් එක් කරන්න --</option>`;
       syncPurchaseRate();
     }
     function getPurchaseQty() {
@@ -1445,7 +1412,7 @@
     function renderStockTable() {
       const m = computeMetrics();
       document.getElementById('stock-summary-kg').textContent = `${fmtNum(m.stockKg)} kg`; document.getElementById('stock-summary-pkt').textContent = `${fmtNum(m.stockPkt, 0)} pkt`;
-      document.getElementById('stock-table-body').innerHTML = state.products.map(p => `<tr class="hover:bg-amber-50/40 dark:hover:bg-espresso-800/40"><td class="px-4 py-3 font-bold">${prodName(p)}</td><td class="px-4 py-3 uppercase">${p.unit}</td><td class="px-4 py-3 text-right font-extrabold tabular-nums">${fmtNum(p.stock)} ${p.unit}</td><td class="px-4 py-3 text-right tabular-nums">${fmtRs(p.buyRate)}</td><td class="px-4 py-3 text-right tabular-nums">${fmtRs(p.sellRate)}</td><td class="px-4 py-3 text-right tabular-nums">${fmtRs(p.stock * p.buyRate)}</td><td class="px-4 py-3 text-right space-x-1"><button onclick="openEditProductModal('${p.id}')" class="px-2.5 py-1 rounded-lg bg-amber-100 font-bold text-[11px]">Edit</button><button onclick="deleteProduct('${p.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 font-bold text-[11px]">Del</button></td></tr>`).join('');
+      document.getElementById('stock-table-body').innerHTML = state.products.length ? state.products.map(p => `<tr class="hover:bg-amber-50/40 dark:hover:bg-espresso-800/40"><td class="px-4 py-3 font-bold">${prodName(p)}</td><td class="px-4 py-3 uppercase">${p.unit}</td><td class="px-4 py-3 text-right font-extrabold tabular-nums">${fmtNum(p.stock)} ${p.unit}</td><td class="px-4 py-3 text-right tabular-nums">${fmtRs(p.buyRate)}</td><td class="px-4 py-3 text-right tabular-nums">${fmtRs(p.sellRate)}</td><td class="px-4 py-3 text-right tabular-nums">${fmtRs(p.stock * p.buyRate)}</td><td class="px-4 py-3 text-right space-x-1"><button onclick="openEditProductModal('${p.id}')" class="px-2.5 py-1 rounded-lg bg-amber-100 font-bold text-[11px]">Edit</button><button onclick="deleteProduct('${p.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 font-bold text-[11px]">Del</button></td></tr>`).join('') : `<tr><td colspan="7" class="px-4 py-8 text-center text-stone-400">තවම තොග අයිතම එක් කර නැත. ඉහත බොත්තමෙන් එක් කරන්න.</td></tr>`;
     }
     window.deleteProduct = function(pid) { state.products = state.products.filter(x => x.id !== pid); saveState(); renderCurrentView(); toast('මකා දැමුවා.'); };
     function openAddSupplierModal() {
@@ -1484,18 +1451,21 @@
     }
     function renderSuppliersView() {
       const q = (document.getElementById('supplier-search')?.value || '').trim().toLowerCase();
-      document.getElementById('suppliers-grid').innerHTML = state.suppliers.filter(s => !q || s.name.toLowerCase().includes(q)).map(s => `<div class="glass-panel rounded-2xl p-4 border space-y-2"><div class="font-extrabold text-sm">${escapeHTML(s.name)}</div><div class="text-xs text-stone-500">${escapeHTML(s.area)} • ${escapeHTML(s.phone)}</div><div class="text-xs font-bold text-amber-600 tabular-nums">Balance: ${fmtRs(s.balance)}</div></div>`).join('');
+      const filtered = state.suppliers.filter(s => !q || s.name.toLowerCase().includes(q));
+      document.getElementById('suppliers-grid').innerHTML = filtered.length ? filtered.map(s => `<div class="glass-panel rounded-2xl p-4 border space-y-2"><div class="font-extrabold text-sm">${escapeHTML(s.name)}</div><div class="text-xs text-stone-500">${escapeHTML(s.area)} • ${escapeHTML(s.phone)}</div><div class="text-xs font-bold text-amber-600 tabular-nums">Balance: ${fmtRs(s.balance)}</div></div>`).join('') : `<div class="col-span-full py-10 text-center text-xs text-stone-400 glass-panel rounded-2xl border border-dashed">තවම සැපයුම්කරුවන් එක් කර නැත.</div>`;
     }
     function renderCustomersView() {
       const q = (document.getElementById('customer-search')?.value || '').trim().toLowerCase();
-      document.getElementById('customers-grid').innerHTML = state.customers.filter(c => !q || c.name.toLowerCase().includes(q)).map(c => `<div class="glass-panel rounded-2xl p-4 border space-y-2"><div class="font-extrabold text-sm">${escapeHTML(c.name)}</div><div class="text-xs text-stone-500">${escapeHTML(c.town)} • ${escapeHTML(c.phone)}</div><div class="text-xs font-bold text-rose-600 tabular-nums">Due: ${fmtRs(c.balance)}</div></div>`).join('');
+      const filtered = state.customers.filter(c => !q || c.name.toLowerCase().includes(q));
+      document.getElementById('customers-grid').innerHTML = filtered.length ? filtered.map(c => `<div class="glass-panel rounded-2xl p-4 border space-y-2"><div class="font-extrabold text-sm">${escapeHTML(c.name)}</div><div class="text-xs text-stone-500">${escapeHTML(c.town)} • ${escapeHTML(c.phone)}</div><div class="text-xs font-bold text-rose-600 tabular-nums">Due: ${fmtRs(c.balance)}</div></div>`).join('') : `<div class="col-span-full py-10 text-center text-xs text-stone-400 glass-panel rounded-2xl border border-dashed">තවම කඩවල් එක් කර නැත.</div>`;
     }
     function renderReportsView() {
       const m = computeMetrics();
       document.getElementById('rep-total-sales').textContent = fmtRs(m.totalSalesBilled); document.getElementById('rep-total-purchases').textContent = fmtRs(m.totalPurchasesBilled);
       document.getElementById('rep-net-profit').textContent = fmtRs(m.netCashProfit); document.getElementById('rep-stock-value').textContent = fmtRs(m.stockValue);
       const df = document.getElementById('rep-date-filter').value, tf = document.getElementById('rep-type-filter').value;
-      document.getElementById('reports-table-body').innerHTML = [...state.transactions].reverse().filter(tx => isWithinDateFilter(tx.date, df) && (tf === 'all' || tx.type === tf)).map(tx => `<tr><td class="px-4 py-3">${tx.date}</td><td class="px-4 py-3">${tx.type}</td><td class="px-4 py-3 font-bold">${escapeHTML(tx.partyName)}</td><td class="px-4 py-3">${escapeHTML(tx.details)}</td><td class="px-4 py-3 text-right tabular-nums">${fmtRs(tx.total)}</td><td class="px-4 py-3 text-right text-emerald-600 tabular-nums">${fmtRs(tx.paid)}</td><td class="px-4 py-3 text-right text-rose-600 tabular-nums">${fmtRs(tx.due)}</td><td class="px-4 py-3 text-right"><button onclick="printTransactionBill('${tx.id}')" class="px-2 py-1 rounded bg-amber-100 text-[10px] font-bold">Bill</button></td></tr>`).join('');
+      const rows = [...state.transactions].reverse().filter(tx => isWithinDateFilter(tx.date, df) && (tf === 'all' || tx.type === tf));
+      document.getElementById('reports-table-body').innerHTML = rows.length ? rows.map(tx => `<tr><td class="px-4 py-3">${tx.date}</td><td class="px-4 py-3">${tx.type}</td><td class="px-4 py-3 font-bold">${escapeHTML(tx.partyName)}</td><td class="px-4 py-3">${escapeHTML(tx.details)}</td><td class="px-4 py-3 text-right tabular-nums">${fmtRs(tx.total)}</td><td class="px-4 py-3 text-right text-emerald-600 tabular-nums">${fmtRs(tx.paid)}</td><td class="px-4 py-3 text-right text-rose-600 tabular-nums">${fmtRs(tx.due)}</td><td class="px-4 py-3 text-right"><button onclick="printTransactionBill('${tx.id}')" class="px-2 py-1 rounded bg-amber-100 text-[10px] font-bold">Bill</button></td></tr>`).join('') : `<tr><td colspan="8" class="px-4 py-8 text-center text-stone-400">තවම ගනුදෙනු වාර්තා නැත.</td></tr>`;
     }
     function exportCSV() {
       const rows = [['ID', 'Date', 'Type', 'Party', 'Details', 'Total', 'Paid', 'Due'].join(',')];
@@ -1506,7 +1476,7 @@
       const df = document.getElementById('exp-date-filter').value, filtered = (state.expenses || []).filter(e => isWithinDateFilter(e.date, df));
       document.getElementById('exp-total-display').textContent = fmtRs(filtered.reduce((s, e) => s + (Number(e.amount) || 0), 0));
       document.getElementById('exp-count-display').textContent = `${filtered.length} entries`;
-      document.getElementById('expenses-table-body').innerHTML = [...filtered].reverse().map(e => `<tr><td class="px-4 py-3">${e.date}</td><td class="px-4 py-3">${escapeHTML(e.category)}</td><td class="px-4 py-3">${escapeHTML(e.note || '-')}</td><td class="px-4 py-3 text-right text-rose-600 font-bold tabular-nums">-${fmtRs(e.amount)}</td><td class="px-4 py-3 text-right"><button onclick="deleteExpense('${e.id}')" class="px-2 py-1 rounded bg-rose-50 text-rose-600 text-[10px] font-bold">Del</button></td></tr>`).join('');
+      document.getElementById('expenses-table-body').innerHTML = filtered.length ? [...filtered].reverse().map(e => `<tr><td class="px-4 py-3">${e.date}</td><td class="px-4 py-3">${escapeHTML(e.category)}</td><td class="px-4 py-3">${escapeHTML(e.note || '-')}</td><td class="px-4 py-3 text-right text-rose-600 font-bold tabular-nums">-${fmtRs(e.amount)}</td><td class="px-4 py-3 text-right"><button onclick="deleteExpense('${e.id}')" class="px-2 py-1 rounded bg-rose-50 text-rose-600 text-[10px] font-bold">Del</button></td></tr>`).join('') : `<tr><td colspan="5" class="px-4 py-8 text-center text-stone-400">තවම වියදම් සටහන් කර නැත.</td></tr>`;
     }
     function renderAdvancedView() {
       const m = computeMetrics();
@@ -1527,6 +1497,7 @@
       if(cw){const owing=(state.customers||[]).filter(c=>(Number(c.balance)||0)>0).sort((a,b)=>b.balance-a.balance).slice(0,5);cw.innerHTML=owing.length?owing.map(c=>`<div class="flex items-center justify-between gap-2 rounded-lg bg-stone-50 dark:bg-espresso-800 px-3 py-2"><span class="min-w-0 truncate"><b>${escapeHTML(c.name)}</b><small class="block text-stone-400">${escapeHTML(c.phone||c.town||'')}</small></span><span class="flex items-center gap-2"><b class="text-rose-600">${fmtRs(c.balance)}</b><button onclick="openSettleModal('customer','${c.id}')" class="rounded-lg bg-emerald-600 text-white px-2 py-1 text-[10px] font-bold">Collect</button></span></div>`).join(''):'<p class="text-stone-400">හිඟ ණය නොමැත.</p>';}
     }
     window.openStockAdjustmentModal = function() {
+      if (!state.products.length) return toast('පළමුව Stock කොටසින් කුරුඳු වර්ගයක් එක් කරන්න.', 'warning');
       const options=(state.products||[]).map(p=>`<option value="${p.id}">${escapeHTML(prodName(p))} (${fmtNum(p.stock)} ${escapeHTML(p.unit)})</option>`).join('');
       openModal('Stock Adjustment / තොග වෙනස්කම',`<form id="ult-stock-form" class="space-y-3 text-xs"><label class="block font-bold">භාණ්ඩය<select id="ult-stock-product" required class="mt-1 w-full rounded-xl border p-3">${options}</select></label><label class="block font-bold">වෙනස් කරන ප්‍රමාණය<input id="ult-stock-qty" type="number" min="0.001" step="0.001" required placeholder="ප්‍රමාණය" class="mt-1 w-full rounded-xl border p-3"></label><label class="block font-bold">වර්ගය<select id="ult-stock-direction" class="mt-1 w-full rounded-xl border p-3"><option value="add">තොගයට එකතු කරන්න (+)</option><option value="remove">තොගයෙන් අඩු කරන්න (−)</option></select></label><label class="block font-bold">හේතුව<input id="ult-stock-reason" maxlength="100" required placeholder="උදා: හානි / ගණන් නිවැරදි කිරීම" class="mt-1 w-full rounded-xl border p-3"></label><div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="rounded-xl border px-4 py-2">අවලංගු</button><button type="submit" class="rounded-xl bg-emerald-600 text-white px-4 py-2 font-bold">සුරකින්න</button></div></form>`);
       document.getElementById('ult-stock-form').addEventListener('submit',e=>{e.preventDefault();const p=state.products.find(x=>x.id===document.getElementById('ult-stock-product').value);const q=Number(document.getElementById('ult-stock-qty').value);const dir=document.getElementById('ult-stock-direction').value;const reason=document.getElementById('ult-stock-reason').value.trim();if(!p||!Number.isFinite(q)||q<=0||!reason)return toast('නිවැරදි තොරතුරු ඇතුළත් කරන්න.','error');const change=dir==='add'?q:-q;if(p.stock+change<0)return toast('තොගය සෘණ අගයක් විය නොහැක.','error');p.stock=Number((p.stock+change).toFixed(3));state.stockMovements=state.stockMovements||[];state.stockMovements.push({id:'SM-'+Date.now(),date:todayISO(),productId:p.id,productName:prodName(p),unit:p.unit,change,reason});saveState();closeModal();renderCurrentView();toast('තොග වෙනස්කම සුරැකුවා.');});
@@ -1536,11 +1507,11 @@
     window.printUltimateSummary = function(){const m=computeMetrics();const today=todayISO();const todayTx=(state.transactions||[]).filter(tx=>tx.date===today);const incoming=todayTx.filter(tx=>['sale','payment_in'].includes(tx.type)).reduce((n,tx)=>n+(Number(tx.paid)||0),0);const outgoing=todayTx.filter(tx=>['purchase','payment_out'].includes(tx.type)).reduce((n,tx)=>n+(Number(tx.paid)||0),0)+(state.expenses||[]).filter(e=>e.date===today).reduce((n,e)=>n+(Number(e.amount)||0),0);const w=window.open('','_blank','width=850,height=700');if(!w)return toast('Print window අවහිර වී ඇත.','warning');w.document.write(`<!doctype html><html lang="si"><meta charset="utf-8"><title>Daily Business Summary</title><style>body{font-family:Arial,sans-serif;padding:32px;color:#222}h1{margin:0 0 4px}small{color:#666}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}.box{border:1px solid #ddd;border-radius:10px;padding:16px}.v{font-size:22px;font-weight:bold;margin-top:8px}.foot{margin-top:30px;border-top:1px solid #ddd;padding-top:12px}</style><h1>${escapeHTML(state.shop.nameSi||state.shop.name||'කුරුඳු මධ්‍යස්ථානය')}</h1><small>Daily Summary · ${today}</small><div class="grid"><div class="box">අද ලැබීම්<div class="v">${fmtRs(incoming)}</div></div><div class="box">අද ගෙවීම්<div class="v">${fmtRs(outgoing)}</div></div><div class="box">අද ශුද්ධ මුදල්<div class="v">${fmtRs(incoming-outgoing)}</div></div><div class="box">දැනට අයකරගත යුතු ණය<div class="v">${fmtRs(m.unpaidShopCredit)}</div></div><div class="box">දැනට සැපයුම්කරු හිඟය<div class="v">${fmtRs(m.pendingSupplierPay)}</div></div><div class="box">තොග වටිනාකම<div class="v">${fmtRs(m.stockValue)}</div></div></div><p>ගනුදෙනු ගණන: ${todayTx.length}</p><div class="foot">${escapeHTML(state.shop.footer||'ස්තූතියි!')}</div><script>window.onload=()=>window.print()<\/script></html>`);w.document.close();};
 
     function openResetConfirmModal() {
-      openModal(t('resetDemo'), `<div class="space-y-4 text-xs"><div class="rounded-xl border border-rose-200 bg-rose-50 p-3 text-rose-800"><b>අවවාදයයි:</b> මෙය දැනට තිබෙන Customer, Supplier, Stock සහ Transaction දත්ත වෙනුවට නියැදි දත්ත යොදනු ඇත. මෙය සාමාන්‍ය Upgrade එකක් නොවේ.</div><p>ඉදිරියට යාමට <b>RESET</b> ලෙස ටයිප් කරන්න.</p><input id="reset-confirm-text" class="w-full rounded-xl border px-3 py-2" placeholder="RESET" autocomplete="off" /><div class="flex justify-end gap-2"><button onclick="closeModal()" class="px-4 py-2 rounded-xl border">Cancel</button><button id="confirm-reset-btn" disabled class="btn-vivid-rose px-4 py-2 rounded-xl font-bold opacity-50">Reset Demo Data</button></div></div>`);
+      openModal(t('resetDemo'), `<div class="space-y-4 text-xs"><div class="rounded-xl border border-rose-200 bg-rose-50 p-3 text-rose-800"><b>අවවාදයයි:</b> මෙය දැනට තිබෙන සියලුම Customer, Supplier, Stock, Expenses සහ Transaction දත්ත මකා 0 බවට පත් කරනු ඇත.</div><p>ඉදිරියට යාමට <b>RESET</b> ලෙස ටයිප් කරන්න.</p><input id="reset-confirm-text" class="w-full rounded-xl border px-3 py-2" placeholder="RESET" autocomplete="off" /><div class="flex justify-end gap-2"><button onclick="closeModal()" class="px-4 py-2 rounded-xl border">Cancel</button><button id="confirm-reset-btn" disabled class="btn-vivid-rose px-4 py-2 rounded-xl font-bold opacity-50">Clear All Data</button></div></div>`);
       const field = document.getElementById('reset-confirm-text');
       const resetBtn = document.getElementById('confirm-reset-btn');
       field.addEventListener('input', () => { const ok = field.value.trim() === 'RESET'; resetBtn.disabled = !ok; resetBtn.classList.toggle('opacity-50', !ok); });
-      resetBtn.addEventListener('click', () => { if (field.value.trim() !== 'RESET') return; state = createDefaultData(); posCart = []; saveState(); applyTheme(); applyLanguage(); closeModal(); renderCurrentView(); toast('නියැදි දත්ත යළි සකසන ලදී.'); });
+      resetBtn.addEventListener('click', () => { if (field.value.trim() !== 'RESET') return; state = createDefaultData(); posCart = []; saveState(); applyTheme(); applyLanguage(); closeModal(); renderCurrentView(); toast('සියලුම දත්ත සාර්ථකව හිස් කරන ලදී.'); });
     }
     window.openEditProductModal = function(pid) {
       const p = state.products.find(x => x.id === pid); if (!p) return;
@@ -1548,8 +1519,8 @@
       document.getElementById('edit-prod-form').addEventListener('submit', e => { e.preventDefault(); p.stock = Number(document.getElementById('ep-stock').value) || 0; p.buyRate = Number(document.getElementById('ep-buy').value) || 0; p.sellRate = Number(document.getElementById('ep-sell').value) || 0; saveState(); closeModal(); renderCurrentView(); toast('Update කළා!'); });
     };
     function openShopSettingsModal() {
-      openModal('Shop Settings', `<form id="shop-settings-form" class="space-y-3 text-xs"><input id="set-shop-name" value="${state.shop.name || ''}" class="w-full px-3 py-2 rounded-xl border" /><input id="set-shop-name-si" value="${state.shop.nameSi || ''}" class="w-full px-3 py-2 rounded-xl border" /><div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border">Cancel</button><button type="submit" class="btn-vivid-amber px-4 py-2 rounded-xl font-bold">Save</button></div></form>`);
-      document.getElementById('shop-settings-form').addEventListener('submit', e => { e.preventDefault(); state.shop.name = document.getElementById('set-shop-name').value.trim(); state.shop.nameSi = document.getElementById('set-shop-name-si').value.trim(); saveState(); closeModal(); toast('සුරැකුවා!'); });
+      openModal('Shop Settings', `<form id="shop-settings-form" class="space-y-3 text-xs"><input id="set-shop-name" value="${state.shop.name || ''}" placeholder="Shop Name (EN)" class="w-full px-3 py-2 rounded-xl border" /><input id="set-shop-name-si" value="${state.shop.nameSi || ''}" placeholder="කඩයේ නම (සිංහල)" class="w-full px-3 py-2 rounded-xl border" /><input id="set-shop-address" value="${state.shop.address || ''}" placeholder="Address" class="w-full px-3 py-2 rounded-xl border" /><input id="set-shop-phone" value="${state.shop.phone || ''}" placeholder="Phone" class="w-full px-3 py-2 rounded-xl border" /><div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border">Cancel</button><button type="submit" class="btn-vivid-amber px-4 py-2 rounded-xl font-bold">Save</button></div></form>`);
+      document.getElementById('shop-settings-form').addEventListener('submit', e => { e.preventDefault(); state.shop.name = document.getElementById('set-shop-name').value.trim(); state.shop.nameSi = document.getElementById('set-shop-name-si').value.trim(); state.shop.address = document.getElementById('set-shop-address').value.trim(); state.shop.phone = document.getElementById('set-shop-phone').value.trim(); saveState(); closeModal(); toast('සුරැකුවා!'); });
     }
     function openDayClosingModal() { const m = computeMetrics(); openModal('දින අවසාන ගණනය', `<div class="space-y-2 text-xs"><div class="flex justify-between"><span>Sales</span><b>${fmtRs(m.totalSalesBilled)}</b></div><div class="flex justify-between"><span>Expenses</span><b>${fmtRs(m.totalExpenses)}</b></div><div class="flex justify-between"><span>Net Cash</span><b>${fmtRs(m.netCashProfit)}</b></div></div>`); }
 
@@ -1584,7 +1555,7 @@
       document.getElementById('purchase-form').addEventListener('submit', e => {
         e.preventDefault();
         const sup = state.suppliers.find(s => s.id === document.getElementById('pur-supplier').value), p = state.products.find(x => x.id === document.getElementById('pur-product').value);
-        if (!sup || !p) return;
+        if (!sup || !p) return toast('කරුණාකර සැපයුම්කරුවෙක් සහ කුරුඳු වර්ගයක් තෝරන්න.', 'error');
         const { net } = getPurchaseWeights(), rate = Number(document.getElementById('pur-rate').value) || 0, total = net * rate, paid = Math.min(total, Number(document.getElementById('pur-paid').value) || 0), due = Math.max(0, total - paid);
         p.stock = Number((p.stock + net).toFixed(3)); sup.totalPaid += paid; sup.balance += due;
         const tx = { id: 'PUR-' + (100 + state.transactions.length + 1), date: todayISO(), type: 'purchase', partyId: sup.id, partyName: sup.name, details: `${prodName(p)} × ${fmtWeight(net, p.unit)}`, total, paid, due, status: due > 0 ? 'partial' : 'paid' };
@@ -1633,9 +1604,9 @@
       const SECURITY_KEY = 'kurudhu_pos_login_security_v1';
       const ADMIN_PIN = '3006';
 
-      const ATTEMPT_COOLDOWN_MS = 5000;      // 5 seconds between attempts
-      const MAX_FAILED_ATTEMPTS = 5;         // Lock after 5 wrong PIN attempts
-      const LOCKOUT_DURATION_MS = 5 * 60 * 1000; // 5 minutes lockout after 5 wrong PINs
+      const ATTEMPT_COOLDOWN_MS = 5000;
+      const MAX_FAILED_ATTEMPTS = 5;
+      const LOCKOUT_DURATION_MS = 5 * 60 * 1000;
 
       const screen = document.getElementById('login-screen');
       const shell = document.getElementById('app-shell');
@@ -1757,7 +1728,6 @@
           return showError(`සෑම තත්පර 5කට වරක් පමණක් PIN උත්සාහ කළ හැක. තව තත්පර ${s}ක් රැඳී සිටින්න.`);
         }
 
-        // Record this attempt timestamp (enforces 5s rate limit even on valid/invalid)
         sec.lastAttemptAt = now;
 
         const pin=pinEl.value.trim();
