@@ -62,8 +62,12 @@
         background: #fff !important; color: #000 !important;
         box-shadow: none !important; padding: 24px !important;
       }
+      #receipt-print-area.thermal-80 { width: 80mm !important; padding: 8px !important; font-size: 11px !important; }
+      #receipt-print-area.thermal-58 { width: 58mm !important; padding: 6px !important; font-size: 10px !important; }
       .no-print { display: none !important; }
     }
+    #receipt-print-area.thermal-80 { max-width: 302px; margin: 0 auto; font-size: 11px; padding: 14px; }
+    #receipt-print-area.thermal-58 { max-width: 224px; margin: 0 auto; font-size: 10px; padding: 10px; }
 
     .nav-item.active {
       background: linear-gradient(135deg, #9A4A1C 0%, #D97706 50%, #EA580C 100%);
@@ -440,6 +444,17 @@
             </div>
           </div>
 
+          <div id="backup-reminder-banner" class="hidden rounded-2xl px-4 py-3 bg-gradient-to-r from-indigo-50 via-blue-50 to-cyan-50 dark:from-indigo-950/40 dark:via-espresso-900 dark:to-cyan-950/30 border border-indigo-200/80 dark:border-indigo-800/60 shadow-xs flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2 text-indigo-900 dark:text-indigo-200 font-semibold">
+              <span>🛡️</span>
+              <span id="backup-reminder-text">ඔබගේ දත්ත ආරක්ෂිතව තබා ගැනීමට සතියකට වරක් JSON Backup එකක් බාගන්න.</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" id="backup-reminder-now-btn" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-bold text-[11px] hover:opacity-95">Backup Now</button>
+              <button type="button" id="backup-reminder-dismiss-btn" class="px-2.5 py-1.5 rounded-lg border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 font-bold text-[11px]">Dismiss</button>
+            </div>
+          </div>
+
           <div id="dashboard-quickstart" class="hidden rounded-2xl p-4 sm:p-5 bg-white/90 dark:bg-espresso-900/90 border-2 border-dashed border-amber-300 dark:border-cinnamon-700/70 shadow-sm">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -734,10 +749,20 @@
                     <div class="flex justify-between text-emerald-700 dark:text-emerald-300 font-extrabold text-sm pt-1 border-t border-emerald-200/70 dark:border-emerald-900/50"><span>ශුද්ධ බර:</span><span id="pur-net-preview" class="tabular-nums">0 kg</span></div>
                   </div>
                 </div>
-                <div>
-                  <label class="text-xs font-bold text-stone-600 dark:text-stone-300 block mb-1" data-i18n="noteLabel">සටහන (අත්‍යවශ්‍ය නැත)</label>
-                  <input id="pur-note" type="text" placeholder="උදා: උදෑසන වියළූ තොගය" class="w-full px-3 py-2 text-sm rounded-xl border border-stone-200 dark:border-espresso-700 bg-stone-50 dark:bg-espresso-800" />
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
+                  <div>
+                    <label class="text-xs font-bold text-stone-600 dark:text-stone-300 block mb-1">දිනය (Date)</label>
+                    <input id="pur-date" type="date" class="w-full px-3 py-2 text-sm font-semibold rounded-xl border border-stone-200 dark:border-espresso-700 bg-stone-50 dark:bg-espresso-800" />
+                  </div>
+                  <div>
+                    <label class="text-xs font-bold text-stone-600 dark:text-stone-300 block mb-1" data-i18n="noteLabel">සටහන (අත්‍යවශ්‍ය නැත)</label>
+                    <input id="pur-note" type="text" placeholder="උදා: උදෑසන වියළූ තොගය" class="w-full px-3 py-2 text-sm rounded-xl border border-stone-200 dark:border-espresso-700 bg-stone-50 dark:bg-espresso-800" />
+                  </div>
                 </div>
+                <label class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-900/50 text-xs font-semibold text-blue-900 dark:text-blue-200 cursor-pointer select-none">
+                  <input id="pur-update-buyrate" type="checkbox" checked class="w-4 h-4 rounded accent-blue-600" />
+                  <span>තොගයේ ගන්නා මිල (Buy Rate) Weighted Average ලෙස auto update කරන්න</span>
+                </label>
                 <div class="bg-gradient-to-r from-indigo-50 via-blue-50 to-cyan-50 dark:from-indigo-950/30 dark:to-espresso-800 border border-blue-200/60 dark:border-espresso-700 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
                   <div><div class="text-xs font-semibold text-indigo-700 dark:text-indigo-300" data-i18n="totalCostLabel">මුළු මිලදී ගැනීමේ වටිනාකම</div><div id="pur-total-preview" class="text-2xl font-extrabold text-stone-900 dark:text-white tabular-nums">රු. 0</div></div>
                   <div class="text-right"><div class="text-xs font-semibold text-amber-700 dark:text-amber-300" data-i18n="balanceToSupplierLabel">ගෙවීමට ඉතිරි මුදල</div><div id="pur-balance-preview" class="text-lg font-extrabold text-amber-600 dark:text-amber-400 tabular-nums">රු. 0</div></div>
@@ -869,6 +894,10 @@
                 <div>
                   <label class="font-bold text-stone-600 dark:text-stone-300 block mb-1">මුදල (රු.)</label>
                   <input id="exp-amount" type="number" min="1" required placeholder="4500" class="w-full px-3 py-2.5 text-sm font-bold rounded-xl border border-stone-200 dark:border-espresso-700 bg-stone-50 dark:bg-espresso-800 tabular-nums" />
+                </div>
+                <div>
+                  <label class="font-bold text-stone-600 dark:text-stone-300 block mb-1">දිනය (Date)</label>
+                  <input id="exp-date" type="date" class="w-full px-3 py-2 rounded-xl border border-stone-200 dark:border-espresso-700 bg-stone-50 dark:bg-espresso-800 font-semibold" />
                 </div>
                 <div>
                   <label class="font-bold text-stone-600 dark:text-stone-300 block mb-1">සටහන</label>
@@ -1047,7 +1076,15 @@
         </div>
         <div id="rec-footer" class="text-center text-[11px] text-stone-400 pt-2">ස්තූතියි! / Thank you for your business!</div>
       </div>
-      <div class="px-5 py-3 bg-stone-50 border-t border-stone-200 flex gap-2 no-print">
+      <div class="px-5 pt-2.5 pb-1 bg-stone-50 border-t border-stone-200 flex items-center justify-between gap-2 no-print">
+        <span class="text-[10px] font-bold text-stone-500 uppercase tracking-wide">Print Size:</span>
+        <div class="inline-flex rounded-lg border border-stone-300 bg-white p-0.5 text-[10px] font-bold" id="rec-size-toggle">
+          <button type="button" data-rsize="standard" class="px-2 py-1 rounded-md bg-amber-600 text-white">A4</button>
+          <button type="button" data-rsize="thermal-80" class="px-2 py-1 rounded-md text-stone-600">80mm</button>
+          <button type="button" data-rsize="thermal-58" class="px-2 py-1 rounded-md text-stone-600">58mm</button>
+        </div>
+      </div>
+      <div class="px-5 py-3 bg-stone-50 flex gap-2 no-print">
         <button id="rec-close-btn" class="flex-1 py-2 rounded-xl border border-stone-300 text-xs font-semibold hover:bg-stone-100">වසන්න</button>
         <button id="rec-wa-btn" class="flex-1 py-2 rounded-xl bg-gradient-to-r from-green-500 to-emerald-600 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp</button>
         <button id="rec-print-btn" class="flex-1 py-2 rounded-xl btn-vivid-amber text-xs font-bold flex items-center justify-center gap-1.5"><i data-lucide="printer" class="w-3.5 h-3.5"></i> මුද්‍රණය</button>
@@ -1388,6 +1425,22 @@
       const qs = document.getElementById('dashboard-quickstart');
       const isClean = !state.products.length && !state.customers.length && !state.suppliers.length && !state.transactions.length;
       if (qs) qs.classList.toggle('hidden', !isClean);
+
+      const br = document.getElementById('backup-reminder-banner');
+      if (br) {
+        let dismissed = false;
+        try { dismissed = sessionStorage.getItem('kurudhu_backup_banner_dismissed') === '1'; } catch (e) {}
+        const last = Number(state.lastBackupAt) || 0;
+        const daysSince = last ? Math.floor((Date.now() - last) / (1000 * 60 * 60 * 24)) : 999;
+        const showReminder = !isClean && !dismissed && daysSince >= 7;
+        br.classList.toggle('hidden', !showReminder);
+        const brTxt = document.getElementById('backup-reminder-text');
+        if (brTxt && showReminder) {
+          brTxt.textContent = last
+            ? `අවසන් Backup එක දින ${daysSince}කට පෙරයි — දත්ත ආරක්ෂාවට අද JSON Backup එකක් බාගන්න.`
+            : 'තවම JSON Backup එකක් බාගෙන නැත — දත්ත නැති නොවෙන්න Backup එකක් සුරකින්න.';
+        }
+      }
 
       const profitEl = document.getElementById('kpi-profit-val'), profitWrap = document.getElementById('kpi-profit-icon-wrap');
       animateValue(profitEl, m.netCashProfit, v => (v > 0 ? '+' : '') + fmtRs(v));
@@ -1737,6 +1790,8 @@
     function renderPurchaseForm() {
       document.getElementById('pur-supplier').innerHTML = state.suppliers.length ? state.suppliers.map(s => `<option value="${s.id}">${s.name} (${s.area})</option>`).join('') : `<option value="">-- සැපයුම්කරුවෙක් එක් කරන්න --</option>`;
       document.getElementById('pur-product').innerHTML = state.products.length ? state.products.map(p => `<option value="${p.id}">${prodName(p)} — [${p.unit.toUpperCase()}]</option>`).join('') : `<option value="">-- කුරුඳු වර්ගයක් එක් කරන්න --</option>`;
+      const pd = document.getElementById('pur-date');
+      if (pd && !pd.value) pd.value = todayISO();
       syncPurchaseRate();
     }
     function getPurchaseQty() {
@@ -1822,12 +1877,42 @@
         celebrate('normal'); toast(isCust ? '🎉 මුදල් අයකරගැනීම සාර්ථකයි!' : 'ගෙවීම සාර්ථකයි!');
       });
     };
+    function getDebtAgeBadge(partyId, txType) {
+      const unpaidTxs = state.transactions.filter(tx => tx.partyId === partyId && tx.type === txType && tx.status !== 'void' && (Number(tx.due) || 0) > 0);
+      if (!unpaidTxs.length) return `<span class="px-2 py-0.5 rounded-full bg-stone-100 text-stone-500 text-[10px] font-bold">—</span>`;
+      const oldest = unpaidTxs.map(tx => new Date(tx.date + 'T00:00:00').getTime()).filter(t => !isNaN(t)).sort((a, b) => a - b)[0];
+      if (!oldest) return `<span class="px-2 py-0.5 rounded-full bg-stone-100 text-stone-500 text-[10px] font-bold">—</span>`;
+      const days = Math.max(0, Math.floor((Date.now() - oldest) / (1000 * 60 * 60 * 24)));
+      if (days >= 30) return `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-extrabold pulse-soft">${days}d+ overdue</span>`;
+      if (days >= 14) return `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">${days}d old</span>`;
+      if (days >= 7) return `<span class="px-2 py-0.5 rounded-full bg-yellow-100 text-yellow-800 text-[10px] font-bold">${days}d</span>`;
+      return `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">${days === 0 ? 'Today' : days + 'd'}</span>`;
+    }
     function renderCreditsView() {
       const m = computeMetrics();
-      document.getElementById('credit-page-receivable').textContent = fmtRs(m.unpaidShopCredit); document.getElementById('credit-page-payable').textContent = fmtRs(m.pendingSupplierPay);
-      const owingShops = state.customers.filter(c => c.balance > 0), owingSups = state.suppliers.filter(s => s.balance > 0);
-      document.getElementById('credits-table-head').innerHTML = creditSubTab === 'shops' ? '<tr><th class="px-4 py-3">Shop</th><th class="px-4 py-3">Town</th><th class="px-4 py-3 text-right">Due</th><th class="px-4 py-3 text-right">Action</th></tr>' : '<tr><th class="px-4 py-3">Supplier</th><th class="px-4 py-3">Area</th><th class="px-4 py-3 text-right">Pending</th><th class="px-4 py-3 text-right">Action</th></tr>';
-      document.getElementById('credits-table-body').innerHTML = (creditSubTab === 'shops' ? owingShops : owingSups).map(x => `<tr><td class="px-4 py-3 font-bold">${escapeHTML(x.name)}</td><td class="px-4 py-3">${escapeHTML(x.town || x.area)}</td><td class="px-4 py-3 text-right font-extrabold text-rose-600 tabular-nums">${fmtRs(x.balance)}</td><td class="px-4 py-3 text-right"><button onclick="openSettleModal('${creditSubTab === 'shops' ? 'customer' : 'supplier'}', '${x.id}')" class="btn-vivid-emerald px-3 py-1 rounded-lg text-[11px] font-bold">${creditSubTab === 'shops' ? 'මුදල් අයකරන්න' : 'Pay'}</button></td></tr>`).join('') || `<tr><td colspan="4" class="px-4 py-8 text-center text-stone-400">${t('noDueMsg')}</td></tr>`;
+      document.getElementById('credit-page-receivable').textContent = fmtRs(m.unpaidShopCredit);
+      document.getElementById('credit-page-payable').textContent = fmtRs(m.pendingSupplierPay);
+      const owingShops = state.customers.filter(c => c.balance > 0).sort((a, b) => b.balance - a.balance);
+      const owingSups = state.suppliers.filter(s => s.balance > 0).sort((a, b) => b.balance - a.balance);
+      const shopCountEl = document.getElementById('credit-page-shop-count');
+      const supCountEl = document.getElementById('credit-page-sup-count');
+      if (shopCountEl) shopCountEl.textContent = `${owingShops.length} shops owe money`;
+      if (supCountEl) supCountEl.textContent = `${owingSups.length} pending suppliers`;
+      document.getElementById('credits-table-head').innerHTML = creditSubTab === 'shops'
+        ? '<tr><th class="px-4 py-3">Shop</th><th class="px-4 py-3">Town</th><th class="px-4 py-3">Age</th><th class="px-4 py-3 text-right">Due</th><th class="px-4 py-3 text-right">Action</th></tr>'
+        : '<tr><th class="px-4 py-3">Supplier</th><th class="px-4 py-3">Area</th><th class="px-4 py-3">Age</th><th class="px-4 py-3 text-right">Pending</th><th class="px-4 py-3 text-right">Action</th></tr>';
+      const list = creditSubTab === 'shops' ? owingShops : owingSups;
+      const txType = creditSubTab === 'shops' ? 'sale' : 'purchase';
+      document.getElementById('credits-table-body').innerHTML = list.map(x => `<tr class="hover:bg-rose-50/30 dark:hover:bg-espresso-800/40">
+        <td class="px-4 py-3 font-bold">${escapeHTML(x.name)}</td>
+        <td class="px-4 py-3">${escapeHTML(x.town || x.area)}</td>
+        <td class="px-4 py-3">${getDebtAgeBadge(x.id, txType)}</td>
+        <td class="px-4 py-3 text-right font-extrabold text-rose-600 tabular-nums">${fmtRs(x.balance)}</td>
+        <td class="px-4 py-3 text-right space-x-1 whitespace-nowrap">
+          ${creditSubTab === 'shops' ? `<button type="button" onclick="sendWaReminder('${x.id}')" class="p-1.5 rounded-lg bg-green-500 text-white align-middle" title="WhatsApp"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i></button>` : ''}
+          <button type="button" onclick="openSettleModal('${creditSubTab === 'shops' ? 'customer' : 'supplier'}', '${x.id}')" class="btn-vivid-emerald px-3 py-1 rounded-lg text-[11px] font-bold">${creditSubTab === 'shops' ? 'මුදල් අයකරන්න' : 'Pay'}</button>
+        </td>
+      </tr>`).join('') || `<tr><td colspan="5" class="px-4 py-8 text-center text-stone-400">${t('noDueMsg')}</td></tr>`;
     }
     function renderSuppliersView() {
       const q = (document.getElementById('supplier-search')?.value || '').trim().toLowerCase();
@@ -2069,6 +2154,8 @@
       downloadTextFile(`kurudhu-transactions-${todayISO()}.csv`, rows.join('\n'));
     }
     function renderExpensesView() {
+      const ed = document.getElementById('exp-date');
+      if (ed && !ed.value) ed.value = todayISO();
       const df = document.getElementById('exp-date-filter').value, filtered = (state.expenses || []).filter(e => isWithinDateFilter(e.date, df));
       document.getElementById('exp-total-display').textContent = fmtRs(filtered.reduce((s, e) => s + (Number(e.amount) || 0), 0));
       document.getElementById('exp-count-display').textContent = `${filtered.length} entries`;
@@ -2204,26 +2291,36 @@
         else toast('PIN සුරැකීමට නොහැකි වුණා.', 'error');
       });
     }
-    function openDayClosingModal() {
-      const today = todayISO();
-      const todayTx = state.transactions.filter(tx => tx.date === today);
-      const cashIn = todayTx.filter(tx => ['sale','payment_in'].includes(tx.type)).reduce((s, tx) => s + (Number(tx.paid) || 0), 0);
-      const cashOut = todayTx.filter(tx => ['purchase','payment_out'].includes(tx.type)).reduce((s, tx) => s + (Number(tx.paid) || 0), 0);
-      const todayExp = (state.expenses || []).filter(e => e.date === today).reduce((s, e) => s + (Number(e.amount) || 0), 0);
-      const net = cashIn - cashOut - todayExp;
-      openModal('🧾 දින අවසාන ගණනය (Today Z-Report)', `<div class="space-y-3 text-xs">
-        <div class="text-center p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/70"><div class="text-stone-500">දිනය</div><div class="text-sm font-extrabold">${today} • ගනුදෙනු ${todayTx.length}</div></div>
-        <div class="space-y-2 p-3 rounded-xl bg-stone-50 dark:bg-espresso-800">
-          <div class="flex justify-between"><span>අද මුදල් ලැබීම්</span><b class="text-emerald-600 tabular-nums">+${fmtRs(cashIn)}</b></div>
-          <div class="flex justify-between"><span>අද සැපයුම් ගෙවීම්</span><b class="text-indigo-600 tabular-nums">-${fmtRs(cashOut)}</b></div>
-          <div class="flex justify-between"><span>අද වියදම්</span><b class="text-rose-600 tabular-nums">-${fmtRs(todayExp)}</b></div>
-          <div class="flex justify-between pt-2 border-t text-sm font-extrabold"><span>ශුද්ධ අද මුදල්</span><span class="${net >= 0 ? 'text-emerald-600' : 'text-rose-600'} tabular-nums">${fmtRs(net)}</span></div>
+    function openDayClosingModal(selectedDate) {
+      const target = selectedDate || todayISO();
+      openModal('🧾 දින අවසාන ගණනය (Z-Report)', `<div class="space-y-3 text-xs">
+        <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/70">
+          <label class="font-bold text-amber-900 dark:text-amber-300">දිනය තෝරන්න:</label>
+          <input id="zreport-date" type="date" value="${target}" class="px-2.5 py-1.5 rounded-lg border border-amber-300 bg-white dark:bg-espresso-900 font-bold" />
         </div>
+        <div id="zreport-content" class="space-y-2 p-3 rounded-xl bg-stone-50 dark:bg-espresso-800"></div>
         <div class="flex gap-2">
           <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-xl border font-bold">වසන්න</button>
-          <button type="button" onclick="closeModal();printUltimateSummary()" class="flex-1 py-2.5 rounded-xl btn-vivid-emerald font-bold">🖨️ Print Z-Report</button>
+          <button type="button" onclick="closeModal();printUltimateSummary()" class="flex-1 py-2.5 rounded-xl btn-vivid-emerald font-bold">🖨️ Print Summary</button>
         </div>
       </div>`);
+      const renderZ = () => {
+        const dt = document.getElementById('zreport-date').value || todayISO();
+        const dayTx = state.transactions.filter(tx => tx.date === dt && tx.status !== 'void');
+        const cashIn = dayTx.filter(tx => ['sale','payment_in'].includes(tx.type)).reduce((s, tx) => s + (Number(tx.paid) || 0), 0);
+        const cashOut = dayTx.filter(tx => ['purchase','payment_out'].includes(tx.type)).reduce((s, tx) => s + (Number(tx.paid) || 0), 0);
+        const dayExp = (state.expenses || []).filter(e => e.date === dt).reduce((s, e) => s + (Number(e.amount) || 0), 0);
+        const net = cashIn - cashOut - dayExp;
+        document.getElementById('zreport-content').innerHTML = `
+          <div class="flex justify-between text-[11px] text-stone-500 pb-1 border-b border-stone-200 dark:border-espresso-700"><span>දිනය: <b>${dt}</b></span><span>ගනුදෙනු: <b>${dayTx.length}</b></span></div>
+          <div class="flex justify-between"><span>මුදල් ලැබීම්</span><b class="text-emerald-600 tabular-nums">+${fmtRs(cashIn)}</b></div>
+          <div class="flex justify-between"><span>සැපයුම් ගෙවීම්</span><b class="text-indigo-600 tabular-nums">-${fmtRs(cashOut)}</b></div>
+          <div class="flex justify-between"><span>වියදම්</span><b class="text-rose-600 tabular-nums">-${fmtRs(dayExp)}</b></div>
+          <div class="flex justify-between pt-2 border-t text-sm font-extrabold"><span>ශුද්ධ දෛනික මුදල්</span><span class="${net >= 0 ? 'text-emerald-600' : 'text-rose-600'} tabular-nums">${fmtRs(net)}</span></div>
+        `;
+      };
+      document.getElementById('zreport-date').addEventListener('change', renderZ);
+      renderZ();
     }
 
     window.openQuickSearchModal = function() {
@@ -2383,8 +2480,15 @@
         const sup = state.suppliers.find(s => s.id === document.getElementById('pur-supplier').value), p = state.products.find(x => x.id === document.getElementById('pur-product').value);
         if (!sup || !p) return toast('කරුණාකර සැපයුම්කරුවෙක් සහ කුරුඳු වර්ගයක් තෝරන්න.', 'error');
         const { net } = getPurchaseWeights(), rate = Number(document.getElementById('pur-rate').value) || 0, total = net * rate, paid = Math.min(total, Number(document.getElementById('pur-paid').value) || 0), due = Math.max(0, total - paid);
+        const purDate = document.getElementById('pur-date')?.value || todayISO();
+        const shouldUpdateRate = document.getElementById('pur-update-buyrate')?.checked;
+        if (shouldUpdateRate && net > 0 && rate > 0) {
+          const oldStock = Math.max(0, Number(p.stock) || 0);
+          const oldRate = Number(p.buyRate) || rate;
+          p.buyRate = Math.round(((oldStock * oldRate) + (net * rate)) / (oldStock + net));
+        }
         p.stock = Number((p.stock + net).toFixed(3)); sup.totalSupplied = (Number(sup.totalSupplied) || 0) + total; sup.totalPaid += paid; sup.balance += due;
-        const tx = { id: 'PUR-' + (100 + state.transactions.length + 1), date: todayISO(), type: 'purchase', partyId: sup.id, partyName: sup.name, items: [{ productId: p.id, name: prodName(p), unit: p.unit, qty: net, rate }], details: `${prodName(p)} × ${fmtWeight(net, p.unit)}`, total, paid, due, status: due > 0 ? 'partial' : 'paid' };
+        const tx = { id: 'PUR-' + (100 + state.transactions.length + 1), date: purDate, type: 'purchase', partyId: sup.id, partyName: sup.name, items: [{ productId: p.id, name: prodName(p), unit: p.unit, qty: net, rate }], details: `${prodName(p)} × ${fmtWeight(net, p.unit)}`, total, paid, due, status: due > 0 ? 'partial' : 'paid' };
         state.transactions.push(tx); saveState(); showReceiptModal({ tx, supplier: sup, items: [{ name: `${prodName(p)} × ${fmtWeight(net, p.unit)}`, amount: total }], subtotal: total, total, paid, due, isPurchase: true });
         updateSidebarSummary(); toast('තොගයට එකතු කළා!');
       });
@@ -2406,7 +2510,7 @@
       document.getElementById('export-csv-btn').addEventListener('click', exportCSV);
       document.getElementById('day-closing-btn').addEventListener('click', openDayClosingModal);
       document.getElementById('shop-settings-btn').addEventListener('click', openShopSettingsModal);
-      document.getElementById('expense-form').addEventListener('submit', e => { e.preventDefault(); state.expenses.push({ id: 'EXP-' + Date.now(), date: todayISO(), category: document.getElementById('exp-cat').value, note: document.getElementById('exp-note').value.trim(), amount: Number(document.getElementById('exp-amount').value) || 0 }); saveState(); document.getElementById('exp-amount').value = ''; document.getElementById('exp-note').value = ''; renderExpensesView(); toast('වියදම සුරැකුවා!'); });
+      document.getElementById('expense-form').addEventListener('submit', e => { e.preventDefault(); const expDate = document.getElementById('exp-date')?.value || todayISO(); state.expenses.push({ id: 'EXP-' + Date.now(), date: expDate, category: document.getElementById('exp-cat').value, note: document.getElementById('exp-note').value.trim(), amount: Number(document.getElementById('exp-amount').value) || 0 }); saveState(); document.getElementById('exp-amount').value = ''; document.getElementById('exp-note').value = ''; renderExpensesView(); toast('වියදම සුරැකුවා!'); });
       document.querySelectorAll('.credit-subtab').forEach(btn => btn.addEventListener('click', () => {
         creditSubTab = btn.dataset.creditTab;
         document.querySelectorAll('.credit-subtab').forEach(b => {
@@ -2449,7 +2553,21 @@
         const waPhone = formatWaPhone(party?.phone || '');
         openExternalSafe(`https://wa.me/${waPhone}?text=${encodeURIComponent(lines)}`, 'WhatsApp බිල්පත', lines);
       });
-      const doBackup = () => { downloadTextFile(`kurudhu-pos-backup-${todayISO()}.json`, JSON.stringify(state, null, 2), 'application/json'); toast('Backup බාගත්තා!'); };
+      const doBackup = () => { state.lastBackupAt = Date.now(); saveState(); downloadTextFile(`kurudhu-pos-backup-${todayISO()}.json`, JSON.stringify(state, null, 2), 'application/json'); const br = document.getElementById('backup-reminder-banner'); if (br) br.classList.add('hidden'); toast('🛡️ Backup බාගත්තා!'); };
+      document.getElementById('backup-reminder-now-btn')?.addEventListener('click', doBackup);
+      document.getElementById('backup-reminder-dismiss-btn')?.addEventListener('click', () => { try { sessionStorage.setItem('kurudhu_backup_banner_dismissed', '1'); } catch (e) {} document.getElementById('backup-reminder-banner')?.classList.add('hidden'); });
+      document.querySelectorAll('#rec-size-toggle button').forEach(btn => btn.addEventListener('click', () => {
+        const size = btn.dataset.rsize;
+        const area = document.getElementById('receipt-print-area');
+        if (area) {
+          area.classList.remove('thermal-80', 'thermal-58');
+          if (size !== 'standard') area.classList.add(size);
+        }
+        document.querySelectorAll('#rec-size-toggle button').forEach(b => {
+          const active = b.dataset.rsize === size;
+          b.className = active ? 'px-2 py-1 rounded-md bg-amber-600 text-white' : 'px-2 py-1 rounded-md text-stone-600';
+        });
+      }));
       document.getElementById('backup-export-btn').addEventListener('click', doBackup); document.getElementById('adv-backup-btn').addEventListener('click', doBackup);
       document.getElementById('backup-import-btn').addEventListener('click', () => document.getElementById('backup-file-input').click());
       document.getElementById('backup-file-input').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const d = JSON.parse(r.result); if (d && Array.isArray(d.products)) { state = d; saveState(); applyTheme(); applyLanguage(); renderCurrentView(); toast('Restore සාර්ථකයි!'); } } catch (err) { toast('Invalid file', 'error'); } }; r.readAsText(f); e.target.value = ''; });
