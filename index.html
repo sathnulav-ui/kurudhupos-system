@@ -737,7 +737,8 @@
               <p class="text-[10px] text-rose-600">ආරක්ෂක සටහන: HTML/Browser එකේ තබන API Key එක සම්පූර්ණයෙන් ආරක්ෂිත නොවේ. මේ HTML එක වෙනත් අයට share නොකරන්න. කලින් මෙහි එවූ key එක භාවිතා නොකර අලුත් key එකක් සාදන්න.</p>
             </div>
             <div id="kurudhu-ai-chat" class="min-h-64 max-h-[55vh] overflow-y-auto rounded-xl border border-stone-200 dark:border-espresso-700 bg-stone-50/70 dark:bg-espresso-950 p-4 space-y-3"><div class="rounded-xl bg-white dark:bg-espresso-800 p-3 text-sm">ආයුබෝවන්! ඔබේ විකුණුම්, තොග, ලාභ සහ ණය ගැන මගෙන් අහන්න. 😊</div></div>
-            <form id="kurudhu-ai-form" class="flex flex-col sm:flex-row gap-2"><input id="kurudhu-ai-question" required placeholder="උදා: මගේ ව්‍යාපාරයේ තත්ත්වය විශ්ලේෂණය කරන්න..." class="flex-1 min-w-0 px-4 py-3 rounded-xl border border-stone-200 dark:border-espresso-700 bg-white dark:bg-espresso-800 text-sm"/><button id="kurudhu-ai-send" class="rounded-xl px-5 py-3 bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white text-sm font-extrabold">යවන්න ➤</button></form>
+            <form id="kurudhu-ai-form" class="flex flex-col sm:flex-row gap-2"><input id="kurudhu-ai-question" required placeholder="උදා: මගේ ව්‍යාපාරයේ තත්ත්වය විශ්ලේෂණය කරන්න..." class="flex-1 min-w-0 px-4 py-3 rounded-xl border border-stone-200 dark:border-espresso-700 bg-white dark:bg-espresso-800 text-sm"/><button id="kurudhu-ai-mic" type="button" class="rounded-xl px-4 py-3 border border-violet-300 text-violet-700 dark:text-violet-300 text-sm font-bold" title="සිංහලෙන් කතා කරන්න">🎤 කතා කරන්න</button><button id="kurudhu-ai-send" class="rounded-xl px-5 py-3 bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white text-sm font-extrabold">යවන්න ➤</button></form>
+            <div class="flex flex-wrap items-center gap-3"><label class="inline-flex items-center gap-2 text-xs font-semibold"><input id="kurudhu-ai-speak-toggle" type="checkbox" checked class="accent-violet-600"/> AI පිළිතුරු හඬින් කියවන්න</label><button id="kurudhu-ai-speak-last" type="button" class="rounded-lg px-3 py-2 border text-xs font-bold">🔊 අවසන් පිළිතුර අහන්න</button><button id="kurudhu-ai-stop-speech" type="button" class="rounded-lg px-3 py-2 border text-xs font-bold">⏹ හඬ නවත්වන්න</button><span id="kurudhu-ai-voice-status" class="text-[11px] text-stone-500" aria-live="polite">මයික්‍රොෆෝනය සූදානම්.</span></div>
           </div>
         </section>
       </main>
@@ -2127,21 +2128,67 @@
       const box = document.getElementById('kurudhu-ai-chat'); if (!box) return;
       const el = document.createElement('div'); el.className = role === 'user' ? 'ml-auto max-w-[90%] rounded-xl bg-violet-600 text-white p-3 text-sm whitespace-pre-wrap' : 'mr-auto max-w-[95%] rounded-xl bg-white dark:bg-espresso-800 border border-stone-200 dark:border-espresso-700 p-3 text-sm whitespace-pre-wrap'; el.textContent = message; box.appendChild(el); box.scrollTop = box.scrollHeight;
     }
+    let kurudhuAiLastAnswer = '';
+    let kurudhuAiRecognition = null;
+    function kurudhuAiSpeak(message) {
+      if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) { showToast('මෙම browser එකේ හඬ කියවීම සහාය නොදක්වයි. Chrome භාවිතා කරන්න.'); return; }
+      const clean = String(message || '').trim(); if (!clean) return;
+      const synth = window.speechSynthesis;
+      synth.cancel();
+      const utterance = new SpeechSynthesisUtterance(clean);
+      // Sinhala locale is explicitly selected; never intentionally switch to an English voice.
+      utterance.lang = 'si-LK'; utterance.rate = 0.88; utterance.pitch = 1.04; utterance.volume = 1;
+      const voices = synth.getVoices();
+      const sinhalaVoice = voices.find(v => /^si([-_]|$)/i.test(v.lang) || /sinhala/i.test(v.name));
+      if (sinhalaVoice) utterance.voice = sinhalaVoice;
+      const status = document.getElementById('kurudhu-ai-voice-status');
+      utterance.onstart = () => { if (status) status.textContent = sinhalaVoice ? 'සිංහල හඬින් කියවමින්...' : 'සිංහල භාෂාව තෝරා කියවීමට උත්සාහ කරමින්...'; };
+      utterance.onend = () => { if (status) status.textContent = 'සිංහල හඬ කියවීම අවසන්.'; };
+      utterance.onerror = () => { if (status) status.textContent = 'සිංහල හඬ ලබාගත නොහැක. උපාංගයේ Sinhala voice එක සක්‍රිය කරන්න.'; };
+      synth.speak(utterance);
+      if (!sinhalaVoice && status) status.textContent = 'si-LK තෝරා ඇත. සිංහල හඬ නොමැති නම් Chrome/උපාංගයේ Sinhala voice එක සක්‍රිය කරන්න.';
+    }
     function initKurudhuAI() {
       const keyInput = document.getElementById('kurudhu-ai-key'); if (!keyInput) return;
       keyInput.value = localStorage.getItem('kurudhu_gemini_api_key') || '';
+      const questionInput = document.getElementById('kurudhu-ai-question');
+      const micButton = document.getElementById('kurudhu-ai-mic');
+      const voiceStatus = document.getElementById('kurudhu-ai-voice-status');
+      const speakToggle = document.getElementById('kurudhu-ai-speak-toggle');
       document.getElementById('kurudhu-ai-save-key').addEventListener('click', () => { const k = keyInput.value.trim(); if (!k) return showToast('API Key එක ඇතුළත් කරන්න'); localStorage.setItem('kurudhu_gemini_api_key', k); showToast('API Key එක මේ browser එකේ සුරැකිණි'); });
       document.getElementById('kurudhu-ai-clear-key').addEventListener('click', () => { localStorage.removeItem('kurudhu_gemini_api_key'); keyInput.value = ''; showToast('API Key එක ඉවත් කළා'); });
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SpeechRecognition) {
+        kurudhuAiRecognition = new SpeechRecognition();
+        kurudhuAiRecognition.lang = 'si-LK'; kurudhuAiRecognition.continuous = false; kurudhuAiRecognition.interimResults = true; kurudhuAiRecognition.maxAlternatives = 1;
+        kurudhuAiRecognition.onstart = () => { micButton.textContent = '⏹ නවත්වන්න'; micButton.classList.add('bg-rose-50','text-rose-700'); voiceStatus.textContent = 'ඔබ කියන දේ අසමින්...'; };
+        kurudhuAiRecognition.onresult = (event) => { let text = ''; for (let i = event.resultIndex; i < event.results.length; i++) text += event.results[i][0].transcript; questionInput.value = text; };
+        kurudhuAiRecognition.onerror = (event) => { voiceStatus.textContent = event.error === 'not-allowed' ? 'මයික්‍රොෆෝන් අවසරය ලබා දෙන්න.' : 'හඬ හඳුනාගැනීමේ දෝෂයක්: ' + event.error; };
+        kurudhuAiRecognition.onend = () => { micButton.textContent = '🎤 කතා කරන්න'; micButton.classList.remove('bg-rose-50','text-rose-700'); if (questionInput.value.trim()) voiceStatus.textContent = 'ඔබගේ ප්‍රශ්නය සූදානම්. යවන්න ඔබන්න.'; else voiceStatus.textContent = 'මයික්‍රොෆෝනය සූදානම්.'; };
+        micButton.addEventListener('click', () => { try { if (micButton.textContent.includes('නවත්වන්න')) kurudhuAiRecognition.stop(); else kurudhuAiRecognition.start(); } catch (_) { voiceStatus.textContent = 'මයික්‍රොෆෝනය නැවත උත්සාහ කරන්න.'; } });
+      } else { micButton.disabled = true; micButton.title = 'මෙම browser එකේ Speech Recognition සහාය නැත'; voiceStatus.textContent = 'මෙම browser එකේ මයික්‍රොෆෝන් හඳුනාගැනීම සහාය නොදක්වයි. Chrome භාවිතා කරන්න.'; }
+      document.getElementById('kurudhu-ai-speak-last').addEventListener('click', () => kurudhuAiSpeak(kurudhuAiLastAnswer));
+      document.getElementById('kurudhu-ai-stop-speech').addEventListener('click', () => { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); voiceStatus.textContent = 'හඬ නවත්වන ලදී.'; });
       document.getElementById('kurudhu-ai-form').addEventListener('submit', async (ev) => {
         ev.preventDefault(); const input = document.getElementById('kurudhu-ai-question'); const question = input.value.trim(); if (!question) return;
         const key = localStorage.getItem('kurudhu_gemini_api_key') || keyInput.value.trim(); if (!key) return showToast('පළමුව Gemini API Key එක ඇතුළත් කර සුරකින්න');
         kurudhuAiAppend('user', question); input.value = ''; const btn = document.getElementById('kurudhu-ai-send'); btn.disabled = true; btn.textContent = 'සිතමින්...';
         try {
           const context = kurudhuAiBusinessContext();
-          const prompt = `ඔබ KURUDHU POS PRO MAX හි සිංහල ව්‍යාපාරික AI සහායකයාය. නිවැරදිව, සරල සිංහලෙන් පිළිතුරු දෙන්න. ලබාදී ඇති POS දත්ත මත පමණක් සංඛ්‍යාත්මක නිගමන දෙන්න. දත්ත නොමැති නම් එය පැහැදිලි කරන්න.\n\nPOS දත්ත: ${JSON.stringify(context)}\n\nපරිශීලක ප්‍රශ්නය: ${question}`;
-          const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=' + encodeURIComponent(key), {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.4,maxOutputTokens:1200}})});
+          const prompt = `ඔබ KURUDHU POS PRO MAX හි සිංහල ව්‍යාපාරික AI සහායකයාය. අනිවාර්ය භාෂා නියමය: ඔබගේ සම්පූර්ණ පිළිතුර සිංහල අක්ෂර (අ-෴) භාවිතයෙන් ලියන්න. ඉංග්‍රීසි වාක්‍ය හෝ ඉංග්‍රීසි භාෂාවෙන් පිළිතුරු නොදෙන්න. පරිශීලකයා English හෝ Singlish (ඉංග්‍රීසි අකුරින් සිංහල) භාවිතා කළත්, ඔහුගේ අදහස තේරුම්ගෙන සිංහල අක්ෂරයෙන් පිළිතුරු දෙන්න. අවශ්‍ය නිෂ්පාදන/තාක්ෂණික නාම පමණක් English වලින් තැබිය හැක. හඬින් කියවීමට පහසු කෙටි වාක්‍ය භාවිතා කරන්න. POS දත්ත මත පමණක් සංඛ්‍යාත්මක නිගමන දෙන්න. දත්ත නොමැති නම් එය පැහැදිලි කරන්න.\n\nPOS දත්ත: ${JSON.stringify(context)}\n\nපරිශීලක ප්‍රශ්නය: ${question}`;
+          const requestBody = {systemInstruction:{parts:[{text:'ඔබ සිංහලෙන් පමණක් පිළිතුරු දෙන සහායකයෙකි. සෑම පිළිතුරක්ම සිංහල අක්ෂරයෙන් ලියන්න. English වලින් පිළිතුරු නොදෙන්න.'}]},contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.2,maxOutputTokens:1200}};
+          const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=' + encodeURIComponent(key);
+          const response = await fetch(endpoint, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(requestBody)});
           const data = await response.json(); if (!response.ok) throw new Error(data?.error?.message || 'Gemini API request failed');
-          const answer = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('\n').trim() || 'පිළිතුරක් ලැබුණේ නැහැ.'; kurudhuAiAppend('ai', answer);
+          let answer = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('\n').trim() || 'පිළිතුරක් ලැබුණේ නැහැ.';
+          // If Gemini unexpectedly replies in English, ask it once more to convert the full answer into Sinhala.
+          const sinhalaChars = (answer.match(/[\u0D80-\u0DFF]/g) || []).length;
+          if (sinhalaChars < 8) {
+            const fixResponse = await fetch(endpoint, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({systemInstruction:{parts:[{text:'ඔබගේ කාර්යය වන්නේ දී ඇති පිළිතුරේ සියලු අදහස් රැකගෙන ස්වාභාවික සිංහල අක්ෂරයෙන් පමණක් නැවත ලිවීමයි. English වාක්‍ය නොතබන්න.'}]},contents:[{parts:[{text:'පහත පිළිතුර සම්පූර්ණයෙන් සිංහලට පරිවර්තනය කරන්න. වෙනත් කිසිවක් නොලියන්න:\n'+answer}]}],generationConfig:{temperature:0.1,maxOutputTokens:1200}})});
+            const fixData = await fixResponse.json();
+            if (fixResponse.ok) { const fixed = fixData?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('\n').trim(); if (fixed && (fixed.match(/[\u0D80-\u0DFF]/g) || []).length >= 8) answer = fixed; }
+          }
+          kurudhuAiLastAnswer = answer; kurudhuAiAppend('ai', answer); if (speakToggle.checked) kurudhuAiSpeak(answer);
         } catch (err) { kurudhuAiAppend('ai', 'දෝෂයක් ඇතිවුණා: ' + (err.message || 'නැවත උත්සාහ කරන්න.')); }
         finally { btn.disabled = false; btn.textContent = 'යවන්න ➤'; }
       });
