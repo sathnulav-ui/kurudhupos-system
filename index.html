@@ -594,7 +594,11 @@
                   <span data-i18n="posCartTitle">විකුණුම් බිල්පත</span>
                   <span id="pos-item-count-pill" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/25 tabular-nums">0</span>
                 </h2>
-                <button id="pos-clear-cart-btn" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-rose-500 text-[11px] font-bold transition-colors" data-i18n="clearBtn">හිස් කරන්න</button>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" id="pos-held-bills-btn" class="hidden px-2.5 py-1 rounded-lg bg-amber-900/40 hover:bg-amber-900/60 text-[11px] font-bold transition-colors tabular-nums">Held (0)</button>
+                  <button type="button" id="pos-hold-btn" class="px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-[11px] font-bold transition-colors">⏸ Hold</button>
+                  <button id="pos-clear-cart-btn" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-rose-500 text-[11px] font-bold transition-colors" data-i18n="clearBtn">හිස් කරන්න</button>
+                </div>
               </div>
               <div class="p-4 sm:p-5 space-y-4">
                 <div class="p-3 rounded-xl bg-gradient-to-r from-amber-50 to-orange-50/70 dark:from-espresso-800 dark:to-espresso-800 border border-amber-200/70 dark:border-espresso-700">
@@ -903,7 +907,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div class="kpi-card kpi-teal bg-gradient-to-br from-teal-50 to-white dark:from-teal-950/30 dark:to-espresso-900 rounded-2xl p-4 pt-5 border border-teal-200/70 dark:border-espresso-700"><div class="text-xs font-bold text-teal-700 dark:text-teal-300" data-i18n="repTotalSales">මුළු විකුණුම් වටිනාකම</div><div id="rep-total-sales" class="text-xl font-extrabold text-stone-900 dark:text-white mt-1 tabular-nums">රු. 0</div></div>
             <div class="kpi-card kpi-blue bg-gradient-to-br from-blue-50 to-white dark:from-blue-950/30 dark:to-espresso-900 rounded-2xl p-4 pt-5 border border-blue-200/70 dark:border-espresso-700"><div class="text-xs font-bold text-blue-700 dark:text-blue-300" data-i18n="repTotalPurchases">මුළු මිලදී ගැනීම්</div><div id="rep-total-purchases" class="text-xl font-extrabold text-stone-900 dark:text-white mt-1 tabular-nums">රු. 0</div></div>
-            <div class="kpi-card kpi-emerald bg-gradient-to-br from-emerald-50 to-white dark:from-emerald-950/30 dark:to-espresso-900 rounded-2xl p-4 pt-5 border border-emerald-200/70 dark:border-espresso-700"><div class="text-xs font-bold text-emerald-700 dark:text-emerald-300" data-i18n="repNetProfit">ශුද්ධ මුදල් ලාභය / අලාභය</div><div id="rep-net-profit" class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1 tabular-nums">රු. 0</div></div>
+            <div class="kpi-card kpi-emerald bg-gradient-to-br from-emerald-50 to-white dark:from-emerald-950/30 dark:to-espresso-900 rounded-2xl p-4 pt-5 border border-emerald-200/70 dark:border-espresso-700"><div class="text-xs font-bold text-emerald-700 dark:text-emerald-300" data-i18n="repNetProfit">ශුද්ධ මුදල් ලාභය / අලාභය</div><div id="rep-net-profit" class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1 tabular-nums">රු. 0</div><div id="rep-cogs-profit" class="text-[11px] font-semibold text-teal-700 dark:text-teal-300 mt-1 tabular-nums">සැබෑ ලාභය (COGS): රු. 0</div></div>
             <div class="kpi-card kpi-amber bg-gradient-to-br from-amber-50 to-white dark:from-amber-950/30 dark:to-espresso-900 rounded-2xl p-4 pt-5 border border-amber-200/70 dark:border-espresso-700"><div class="text-xs font-bold text-amber-700 dark:text-amber-300" data-i18n="repStockValue">වත්මන් තොග වටිනාකම</div><div id="rep-stock-value" class="text-xl font-extrabold text-cinnamon-600 dark:text-amber-300 mt-1 tabular-nums">රු. 0</div></div>
           </div>
           <div class="glass-panel rounded-2xl border border-amber-200/70 dark:border-espresso-700/70 shadow-sm overflow-hidden">
@@ -1020,8 +1024,10 @@
       <div id="receipt-print-area" class="p-6 space-y-4">
         <div class="text-center border-b border-dashed border-stone-300 pb-3">
           <div class="font-extrabold text-lg" id="rec-brand">කුරුඳු මධ්‍යස්ථානය</div>
-          <div class="text-xs text-stone-500" id="rec-sub">තොග විකුණුම් බිල්පත</div>
-          <div class="text-[11px] text-stone-500 mt-1" id="rec-meta">INV-001 • Date</div>
+          <div class="text-[11px] text-stone-500" id="rec-address"></div>
+          <div class="text-[11px] text-stone-500" id="rec-phone"></div>
+          <div class="text-xs font-semibold text-stone-600 mt-1" id="rec-sub">තොග විකුණුම් බිල්පත</div>
+          <div class="text-[11px] text-stone-500 mt-0.5" id="rec-meta">INV-001 • Date</div>
         </div>
         <div class="text-xs space-y-1">
           <div class="flex justify-between"><span class="text-stone-500" id="rec-party-label">කඩය / ගනුදෙනුකරු:</span><span class="font-semibold" id="rec-shop">-</span></div>
@@ -1039,7 +1045,7 @@
           <div class="border-t border-stone-300 pt-1">සැපයුම්කරු / ගොවියා</div>
           <div class="border-t border-stone-300 pt-1">මධ්‍යස්ථානය</div>
         </div>
-        <div class="text-center text-[11px] text-stone-400 pt-2">ස්තූතියි! / Thank you for your business!</div>
+        <div id="rec-footer" class="text-center text-[11px] text-stone-400 pt-2">ස්තූතියි! / Thank you for your business!</div>
       </div>
       <div class="px-5 py-3 bg-stone-50 border-t border-stone-200 flex gap-2 no-print">
         <button id="rec-close-btn" class="flex-1 py-2 rounded-xl border border-stone-300 text-xs font-semibold hover:bg-stone-100">වසන්න</button>
@@ -1179,6 +1185,7 @@
     if (!Array.isArray(state.transactions)) state.transactions = [];
     if (!Array.isArray(state.expenses)) state.expenses = [];
     if (!Array.isArray(state.stockMovements)) state.stockMovements = [];
+    if (!Array.isArray(state.heldBills)) state.heldBills = [];
     if (!state.shop || typeof state.shop !== 'object') {
       state.shop = { name: 'Kurudhu Center', nameSi: 'කුරුඳු මධ්‍යස්ථානය', address: '', phone: '', footer: 'ස්තූතියි! / Thank you for your business!' };
     }
@@ -1228,7 +1235,8 @@
     const csvCell = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
     function downloadTextFile(filename, content, mime = 'text/csv;charset=utf-8;') {
       try {
-        const blob = new Blob([content], { type: mime });
+        const payload = mime.includes('csv') && !String(content).startsWith('\uFEFF') ? '\uFEFF' + content : content;
+        const blob = new Blob([payload], { type: mime });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a'); a.href = url; a.download = filename;
         document.body.appendChild(a); a.click(); a.remove();
@@ -1288,17 +1296,25 @@
     function computeMetrics() {
       let stockKg = 0, stockPkt = 0, stockValue = 0, lowStockCount = 0;
       state.products.forEach(p => { if (p.unit === 'kg') stockKg += Number(p.stock) || 0; else stockPkt += Number(p.stock) || 0; stockValue += (Number(p.stock) || 0) * (Number(p.buyRate) || 0); if (p.stock <= p.minStock) lowStockCount++; });
-      const paidSuppliers = state.transactions.filter(tx => tx.type === 'purchase' || tx.type === 'payment_out').reduce((s, tx) => s + (Number(tx.paid) || 0), 0);
-      const receivedShops = state.transactions.filter(tx => tx.type === 'sale' || tx.type === 'payment_in').reduce((s, tx) => s + (Number(tx.paid) || 0), 0);
-      const totalSalesBilled = state.transactions.filter(tx => tx.type === 'sale').reduce((s, tx) => s + (Number(tx.total) || 0), 0);
-      const totalPurchasesBilled = state.transactions.filter(tx => tx.type === 'purchase').reduce((s, tx) => s + (Number(tx.total) || 0), 0);
+      const activeTx = state.transactions.filter(tx => tx.status !== 'void');
+      const paidSuppliers = activeTx.filter(tx => tx.type === 'purchase' || tx.type === 'payment_out').reduce((s, tx) => s + (Number(tx.paid) || 0), 0);
+      const receivedShops = activeTx.filter(tx => tx.type === 'sale' || tx.type === 'payment_in').reduce((s, tx) => s + (Number(tx.paid) || 0), 0);
+      const totalSalesBilled = activeTx.filter(tx => tx.type === 'sale').reduce((s, tx) => s + (Number(tx.total) || 0), 0);
+      const totalPurchasesBilled = activeTx.filter(tx => tx.type === 'purchase').reduce((s, tx) => s + (Number(tx.total) || 0), 0);
       const unpaidShopCredit = state.customers.reduce((s, c) => s + (Number(c.balance) || 0), 0);
       const pendingSupplierPay = state.suppliers.reduce((s, sup) => s + (Number(sup.balance) || 0), 0);
       const shopsWithDue = state.customers.filter(c => c.balance > 0).length;
       const totalExpenses = (state.expenses || []).reduce((s, e) => s + (Number(e.amount) || 0), 0);
       const netCashProfit = receivedShops - paidSuppliers - totalExpenses;
-      const margin = totalSalesBilled > 0 ? ((totalSalesBilled - totalPurchasesBilled) / totalSalesBilled) * 100 : 0;
-      return { stockKg, stockPkt, stockValue, lowStockCount, paidSuppliers, receivedShops, totalSalesBilled, totalPurchasesBilled, unpaidShopCredit, pendingSupplierPay, shopsWithDue, totalExpenses, netCashProfit, margin };
+      const cogsCost = activeTx.filter(tx => tx.type === 'sale').reduce((sum, tx) => {
+        if (Array.isArray(tx.items) && tx.items.length) {
+          return sum + tx.items.reduce((is, it) => is + ((Number(it.buyRate) || 0) * (Number(it.qty) || 0)), 0);
+        }
+        return sum + (Number(tx.total) || 0) * 0.78;
+      }, 0);
+      const trueGrossProfit = totalSalesBilled - cogsCost - totalExpenses;
+      const margin = totalSalesBilled > 0 ? ((totalSalesBilled - cogsCost) / totalSalesBilled) * 100 : 0;
+      return { stockKg, stockPkt, stockValue, lowStockCount, paidSuppliers, receivedShops, totalSalesBilled, totalPurchasesBilled, unpaidShopCredit, pendingSupplierPay, shopsWithDue, totalExpenses, netCashProfit, trueGrossProfit, cogsCost, margin };
     }
     function updateSidebarSummary() {
       const m = computeMetrics();
@@ -1404,9 +1420,10 @@
       try {
         if (typeof Chart === 'undefined') return;
         const isDark = state.theme === 'dark', gridColor = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)', textColor = isDark ? '#A8A29E' : '#78716C';
-        const dates = [...new Set(state.transactions.map(tx => tx.date))].sort().slice(-7);
-        const salesArr = dates.map(dt => state.transactions.filter(tx => tx.date === dt && (tx.type === 'sale' || tx.type === 'payment_in')).reduce((s, tx) => s + tx.paid, 0));
-        const purArr = dates.map(dt => state.transactions.filter(tx => tx.date === dt && (tx.type === 'purchase' || tx.type === 'payment_out')).reduce((s, tx) => s + tx.paid, 0));
+        const activeTx = state.transactions.filter(tx => tx.status !== 'void');
+        const dates = [...new Set(activeTx.map(tx => tx.date))].sort().slice(-7);
+        const salesArr = dates.map(dt => activeTx.filter(tx => tx.date === dt && (tx.type === 'sale' || tx.type === 'payment_in')).reduce((s, tx) => s + tx.paid, 0));
+        const purArr = dates.map(dt => activeTx.filter(tx => tx.date === dt && (tx.type === 'purchase' || tx.type === 'payment_out')).reduce((s, tx) => s + tx.paid, 0));
         const netArr = dates.map((_, i) => salesArr[i] - purArr[i]);
         const pnlCanvas = document.getElementById('pnlChart');
         if (pnlCanvas) {
@@ -1467,6 +1484,7 @@
             <div><div class="flex justify-between mb-1"><span>සැපයුම්කරුවන්ට ගෙවූ මුදල්</span><b class="text-indigo-600 tabular-nums">${fmtRs(m.paidSuppliers)}</b></div><div class="progress-track"><div class="progress-fill bg-indigo-500" style="width:${Math.round((m.paidSuppliers/maxBar)*100)}%"></div></div></div>
             <div><div class="flex justify-between mb-1"><span>වෙනත් වියදම්</span><b class="text-rose-600 tabular-nums">${fmtRs(m.totalExpenses)}</b></div><div class="progress-track"><div class="progress-fill bg-rose-500" style="width:${Math.round((m.totalExpenses/maxBar)*100)}%"></div></div></div>
           </div>
+          <div class="p-3 rounded-xl bg-teal-50 dark:bg-teal-950/30 border border-teal-200/70 flex justify-between"><span>සැබෑ විකුණුම් ලාභය (COGS)</span><b class="text-teal-700 dark:text-teal-300 tabular-nums">${m.trueGrossProfit > 0 ? '+' : ''}${fmtRs(m.trueGrossProfit)}</b></div>
           <div class="p-3 rounded-xl bg-stone-50 dark:bg-espresso-800 flex justify-between"><span>ලාභ ප්‍රතිශතය (Margin)</span><b class="tabular-nums">${m.margin.toFixed(1)}%</b></div>
           <button type="button" onclick="closeModal();switchTab('reports')" class="w-full py-2.5 rounded-xl btn-vivid-emerald font-bold">වාර්තා පිටුවට යන්න →</button>
         </div>`);
@@ -1597,7 +1615,65 @@
       document.getElementById('pos-item-count-pill').textContent = posCart.length;
       document.getElementById('pos-mobile-count').textContent = `${posCart.length} items`;
       document.getElementById('pos-mobile-total').textContent = fmtRs(total);
+      const heldBtn = document.getElementById('pos-held-bills-btn');
+      if (heldBtn) {
+        const cnt = (state.heldBills || []).length;
+        heldBtn.textContent = `Held (${cnt})`;
+        heldBtn.classList.toggle('hidden', cnt === 0);
+      }
     }
+    window.holdCurrentBill = function() {
+      if (!posCart.length) return toast('Hold කිරීමට පළමුව බිලට අයිතම එක් කරන්න.', 'warning');
+      const custSel = document.getElementById('pos-customer-select');
+      const cust = state.customers.find(c => c.id === custSel.value);
+      state.heldBills = state.heldBills || [];
+      state.heldBills.push({
+        id: 'HOLD-' + Date.now().toString().slice(-4),
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        customerId: custSel.value,
+        customerName: cust ? cust.name : 'Walk-in',
+        discount: document.getElementById('pos-discount-input').value || '0',
+        discountMode: document.getElementById('pos-discount-mode').value || 'rs',
+        cart: JSON.parse(JSON.stringify(posCart))
+      });
+      posCart = [];
+      document.getElementById('pos-discount-input').value = 0;
+      saveState(); renderPOS();
+      toast('⏸ බිල තාවකාලිකව Hold කළා!');
+    };
+    window.openHeldBillsModal = function() {
+      const bills = state.heldBills || [];
+      const rows = bills.length ? bills.map((b, idx) => {
+        const total = b.cart.reduce((s, i) => s + (i.qty * i.rate), 0);
+        return `<div class="p-3 rounded-xl bg-amber-50/70 dark:bg-espresso-800 border border-amber-200/80 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-bold truncate">${escapeHTML(b.customerName)} <span class="text-[10px] text-stone-400">• ${b.time}</span></div>
+            <div class="text-[11px] text-stone-500">${b.cart.length} items • <b>${fmtRs(total)}</b></div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="resumeHeldBill(${idx})" class="px-2.5 py-1 rounded-lg btn-vivid-emerald text-[11px] font-bold">Resume</button>
+            <button type="button" onclick="discardHeldBill(${idx})" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-[11px] font-bold">Del</button>
+          </div>
+        </div>`;
+      }).join('') : `<p class="text-center text-stone-400 py-6">Hold කළ බිල් නොමැත.</p>`;
+      openModal('⏸ Hold කළ බිල්පත් (Held Bills)', `<div class="space-y-2 text-xs">${rows}</div>`);
+    };
+    window.resumeHeldBill = function(idx) {
+      const b = (state.heldBills || [])[idx]; if (!b) return;
+      posCart = JSON.parse(JSON.stringify(b.cart));
+      document.getElementById('pos-discount-input').value = b.discount || 0;
+      document.getElementById('pos-discount-mode').value = b.discountMode || 'rs';
+      state.heldBills.splice(idx, 1);
+      saveState(); closeModal(); renderPOS();
+      const sel = document.getElementById('pos-customer-select');
+      if (sel && b.customerId && state.customers.some(c => c.id === b.customerId)) sel.value = b.customerId;
+      updatePosShopInfo();
+      toast('▶ බිල නැවත load කළා!');
+    };
+    window.discardHeldBill = function(idx) {
+      (state.heldBills || []).splice(idx, 1);
+      saveState(); openHeldBillsModal(); updateCartTotals(false);
+    };
     function completePOSSale() {
       const validItems = posCart.filter(i => i.qty > 0); if (!validItems.length) return toast('ප්‍රමාණයක් ඇතුළත් කරන්න', 'error');
       const customer = state.customers.find(c => c.id === document.getElementById('pos-customer-select').value); if (!customer) return toast('කරුණාකර කඩයක් තෝරන්න හෝ එක් කරන්න.', 'error');
@@ -1606,27 +1682,57 @@
       const discMode = document.getElementById('pos-discount-mode').value;
       const discount = discMode === 'pct' ? subtotal * (Math.min(100, rawDisc) / 100) : Math.min(subtotal, rawDisc);
       const total = Math.max(0, subtotal - discount), paid = Math.min(total, Math.max(0, Number(document.getElementById('pos-paid-input').value) || 0)), due = Math.max(0, total - paid);
-      validItems.forEach(item => { const p = state.products.find(x => x.id === item.productId); if (p) p.stock = Math.max(0, Number((p.stock - item.qty).toFixed(2))); });
+      const soldItems = validItems.map(item => {
+        const p = state.products.find(x => x.id === item.productId);
+        if (p) p.stock = Math.max(0, Number((p.stock - item.qty).toFixed(3)));
+        return { productId: item.productId, name: item.name, unit: item.unit, qty: item.qty, rate: item.rate, buyRate: p ? Number(p.buyRate) || 0 : 0 };
+      });
       customer.totalBought += total; customer.totalPaid += paid; customer.balance += due;
-      const tx = { id: 'INV-' + (100 + state.transactions.length + 1), date: todayISO(), type: 'sale', partyId: customer.id, partyName: customer.name, details: validItems.map(i => `${i.name} × ${fmtWeight(i.qty, i.unit)}`).join(', '), total, paid, due, mode: due > 0 ? 'credit' : posPayMode, status: due > 0 ? 'partial' : 'paid' };
+      const tx = { id: 'INV-' + (100 + state.transactions.length + 1), date: todayISO(), type: 'sale', partyId: customer.id, partyName: customer.name, items: soldItems, subtotal, discount, details: soldItems.map(i => `${i.name} × ${fmtWeight(i.qty, i.unit)}`).join(', '), total, paid, due, mode: due > 0 ? 'credit' : posPayMode, status: due > 0 ? 'partial' : 'paid' };
       state.transactions.push(tx); saveState();
       showReceiptModal({ tx, customer, items: validItems, subtotal, discount, total, paid, due });
       posCart = []; renderPOS(); updateSidebarSummary(); celebrate('normal'); toast('🎉 විකුණුම සාර්ථකයි!');
     }
     function showReceiptModal({ tx, customer, supplier, items, subtotal, discount = 0, total, paid, due, isPurchase = false, isCollection = false }) {
+      const party = isPurchase ? (supplier || state.suppliers.find(s => s.id === tx.partyId)) : (customer || state.customers.find(c => c.id === tx.partyId));
       document.getElementById('rec-brand').textContent = state.lang === 'si' ? (state.shop.nameSi || state.shop.name) : state.shop.name;
+      const addrEl = document.getElementById('rec-address');
+      const phoneEl = document.getElementById('rec-phone');
+      const footerEl = document.getElementById('rec-footer');
+      if (addrEl) { addrEl.textContent = state.shop.address || ''; addrEl.classList.toggle('hidden', !state.shop.address); }
+      if (phoneEl) { phoneEl.textContent = state.shop.phone ? `Tel: ${state.shop.phone}` : ''; phoneEl.classList.toggle('hidden', !state.shop.phone); }
+      if (footerEl) footerEl.textContent = state.shop.footer || 'ස්තූතියි! / Thank you for your business!';
       document.getElementById('rec-sub').textContent = isCollection ? 'ණය මුදල් අයකරගැනීමේ රිසිට්පත / CREDIT COLLECTION RECEIPT' : (isPurchase ? 'මිලදී ගැනීමේ බිල්පත' : 'තොග විකුණුම් බිල්පත');
       document.getElementById('rec-party-label').textContent = isCollection ? 'කඩය / මුදල් ගෙවූ අය:' : (isPurchase ? 'සැපයුම්කරු / ගොවියා:' : 'කඩය / ගනුදෙනුකරු:');
-      document.getElementById('rec-meta').textContent = `${tx.id} • ${tx.date}`;
-      document.getElementById('rec-shop').textContent = (isPurchase ? supplier : customer)?.name || tx.partyName || '-';
+      document.getElementById('rec-meta').textContent = `${tx.id} • ${tx.date}${tx.status === 'void' ? ' [VOID]' : ''}`;
+      document.getElementById('rec-shop').textContent = party?.name || tx.partyName || '-';
       document.getElementById('rec-mode').textContent = (tx.mode || 'CASH').toUpperCase();
-      document.getElementById('rec-items').innerHTML = items.map(i => `<div class="flex justify-between"><span>${i.name}</span><span class="font-semibold tabular-nums">${fmtRs(i.amount !== undefined ? i.amount : i.qty * i.rate)}</span></div>`).join('');
-      document.getElementById('rec-subtotal').textContent = fmtRs(subtotal); document.getElementById('rec-discount').textContent = fmtRs(discount);
-      document.getElementById('rec-total').textContent = fmtRs(total); document.getElementById('rec-paid').textContent = fmtRs(paid); document.getElementById('rec-due').textContent = fmtRs(due);
-      lastReceiptData = { tx, party: isPurchase ? supplier : customer, total, paid, due, isPurchase, isCollection };
+      document.getElementById('rec-items').innerHTML = items.map(i => `<div class="flex justify-between gap-2"><span>${escapeHTML(i.name)}${i.qty ? ` × ${fmtWeight(i.qty, i.unit || 'kg')}` : ''}</span><span class="font-semibold tabular-nums shrink-0">${fmtRs(i.amount !== undefined ? i.amount : i.qty * i.rate)}</span></div>`).join('');
+      document.getElementById('rec-subtotal').textContent = fmtRs(subtotal);
+      document.getElementById('rec-discount').textContent = fmtRs(discount);
+      document.getElementById('rec-total').textContent = fmtRs(total);
+      document.getElementById('rec-paid').textContent = fmtRs(paid);
+      document.getElementById('rec-due').textContent = fmtRs(due);
+      const sigEl = document.getElementById('rec-signatures');
+      if (sigEl) {
+        if (isPurchase || isCollection) {
+          sigEl.classList.remove('hidden');
+          sigEl.classList.add('grid');
+          sigEl.firstElementChild.textContent = isCollection ? 'මුදල් ගෙවූ අය / Customer' : 'සැපයුම්කරු / ගොවියා';
+        } else {
+          sigEl.classList.add('hidden');
+          sigEl.classList.remove('grid');
+        }
+      }
+      lastReceiptData = { tx, party, items, subtotal, discount, total, paid, due, isPurchase, isCollection };
       document.getElementById('receipt-overlay').classList.remove('hidden');
     }
-    window.printTransactionBill = function(txId) { const tx = state.transactions.find(x => x.id === txId); if (tx) showReceiptModal({ tx, items: [{ name: tx.details, amount: tx.total }], subtotal: tx.total, total: tx.total, paid: tx.paid, due: tx.due, isPurchase: tx.type === 'purchase' }); };
+    window.printTransactionBill = function(txId) {
+      const tx = state.transactions.find(x => x.id === txId);
+      if (!tx) return;
+      const items = (Array.isArray(tx.items) && tx.items.length) ? tx.items : [{ name: tx.details, amount: tx.total }];
+      showReceiptModal({ tx, items, subtotal: tx.subtotal || tx.total, discount: tx.discount || 0, total: tx.total, paid: tx.paid, due: tx.due, isPurchase: tx.type === 'purchase', isCollection: tx.type === 'payment_in' });
+    };
 
     function renderPurchaseForm() {
       document.getElementById('pur-supplier').innerHTML = state.suppliers.length ? state.suppliers.map(s => `<option value="${s.id}">${s.name} (${s.area})</option>`).join('') : `<option value="">-- සැපයුම්කරුවෙක් එක් කරන්න --</option>`;
@@ -1743,6 +1849,7 @@
           </div>
           <div class="flex items-center gap-1.5 pt-1">
             ${hasDue ? `<button type="button" onclick="openSettleModal('supplier','${s.id}')" class="flex-1 py-1.5 rounded-lg btn-vivid-blue text-[11px] font-bold">Pay</button>` : `<button type="button" onclick="switchTab('purchase');const sel=document.getElementById('pur-supplier');if(sel)sel.value='${s.id}';" class="flex-1 py-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 text-[11px] font-bold">Buy →</button>`}
+            <button type="button" onclick="openPartyStatement('supplier','${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold hover:bg-indigo-100">Stmt</button>
             <button type="button" onclick="openEditPartyModal('supplier','${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-stone-100 dark:bg-espresso-800 text-[11px] font-bold hover:bg-amber-100">Edit</button>
             <button type="button" onclick="deleteParty('supplier','${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-600 text-[11px] font-bold hover:bg-rose-100">Del</button>
           </div>
@@ -1769,6 +1876,7 @@
           </div>
           <div class="flex items-center gap-1.5 pt-1">
             ${hasDue ? `<button type="button" onclick="openSettleModal('customer','${c.id}')" class="flex-1 py-1.5 rounded-lg btn-vivid-emerald text-[11px] font-bold">Collect</button><button type="button" onclick="sendWaReminder('${c.id}')" class="p-1.5 rounded-lg bg-green-500 text-white" title="WhatsApp"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i></button>` : `<button type="button" onclick="switchTab('pos');const sel=document.getElementById('pos-customer-select');if(sel){sel.value='${c.id}';updatePosShopInfo();}" class="flex-1 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">New Bill →</button>`}
+            <button type="button" onclick="openPartyStatement('customer','${c.id}')" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold hover:bg-indigo-100">Stmt</button>
             <button type="button" onclick="openEditPartyModal('customer','${c.id}')" class="px-2.5 py-1.5 rounded-lg bg-stone-100 dark:bg-espresso-800 text-[11px] font-bold hover:bg-amber-100">Edit</button>
             <button type="button" onclick="deleteParty('customer','${c.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-600 text-[11px] font-bold hover:bg-rose-100">Del</button>
           </div>
@@ -1807,12 +1915,154 @@
     };
     function renderReportsView() {
       const m = computeMetrics();
-      document.getElementById('rep-total-sales').textContent = fmtRs(m.totalSalesBilled); document.getElementById('rep-total-purchases').textContent = fmtRs(m.totalPurchasesBilled);
-      document.getElementById('rep-net-profit').textContent = fmtRs(m.netCashProfit); document.getElementById('rep-stock-value').textContent = fmtRs(m.stockValue);
       const df = document.getElementById('rep-date-filter').value, tf = document.getElementById('rep-type-filter').value;
+      const dateFilteredTx = state.transactions.filter(tx => isWithinDateFilter(tx.date, df) && tx.status !== 'void');
+      const dateFilteredExp = (state.expenses || []).filter(e => isWithinDateFilter(e.date, df)).reduce((s, e) => s + (Number(e.amount) || 0), 0);
+      const salesSum = dateFilteredTx.filter(tx => tx.type === 'sale').reduce((s, tx) => s + (Number(tx.total) || 0), 0);
+      const purSum = dateFilteredTx.filter(tx => tx.type === 'purchase').reduce((s, tx) => s + (Number(tx.total) || 0), 0);
+      const cashInSum = dateFilteredTx.filter(tx => tx.type === 'sale' || tx.type === 'payment_in').reduce((s, tx) => s + (Number(tx.paid) || 0), 0);
+      const cashOutSum = dateFilteredTx.filter(tx => tx.type === 'purchase' || tx.type === 'payment_out').reduce((s, tx) => s + (Number(tx.paid) || 0), 0);
+      const netCashPeriod = cashInSum - cashOutSum - dateFilteredExp;
+      const cogsPeriod = dateFilteredTx.filter(tx => tx.type === 'sale').reduce((sum, tx) => {
+        if (Array.isArray(tx.items) && tx.items.length) return sum + tx.items.reduce((is, it) => is + ((Number(it.buyRate) || 0) * (Number(it.qty) || 0)), 0);
+        return sum + (Number(tx.total) || 0) * 0.78;
+      }, 0);
+      const trueProfitPeriod = salesSum - cogsPeriod - dateFilteredExp;
+
+      document.getElementById('rep-total-sales').textContent = fmtRs(salesSum);
+      document.getElementById('rep-total-purchases').textContent = fmtRs(purSum);
+      const netEl = document.getElementById('rep-net-profit');
+      netEl.textContent = (netCashPeriod > 0 ? '+' : '') + fmtRs(netCashPeriod);
+      netEl.className = netCashPeriod >= 0 ? 'text-xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1 tabular-nums' : 'text-xl font-extrabold text-rose-600 dark:text-rose-400 mt-1 tabular-nums';
+      const cogsEl = document.getElementById('rep-cogs-profit');
+      if (cogsEl) cogsEl.textContent = `සැබෑ ලාභය (COGS): ${trueProfitPeriod > 0 ? '+' : ''}${fmtRs(trueProfitPeriod)}`;
+      document.getElementById('rep-stock-value').textContent = fmtRs(m.stockValue);
+
       const rows = [...state.transactions].reverse().filter(tx => isWithinDateFilter(tx.date, df) && (tf === 'all' || tx.type === tf));
-      document.getElementById('reports-table-body').innerHTML = rows.length ? rows.map(tx => `<tr><td class="px-4 py-3">${tx.date}</td><td class="px-4 py-3">${tx.type}</td><td class="px-4 py-3 font-bold">${escapeHTML(tx.partyName)}</td><td class="px-4 py-3">${escapeHTML(tx.details)}</td><td class="px-4 py-3 text-right tabular-nums">${fmtRs(tx.total)}</td><td class="px-4 py-3 text-right text-emerald-600 tabular-nums">${fmtRs(tx.paid)}</td><td class="px-4 py-3 text-right text-rose-600 tabular-nums">${fmtRs(tx.due)}</td><td class="px-4 py-3 text-right"><button onclick="printTransactionBill('${tx.id}')" class="px-2 py-1 rounded bg-amber-100 text-[10px] font-bold">Bill</button></td></tr>`).join('') : `<tr><td colspan="8" class="px-4 py-8 text-center text-stone-400">තවම ගනුදෙනු වාර්තා නැත.</td></tr>`;
+      document.getElementById('reports-table-body').innerHTML = rows.length ? rows.map(tx => {
+        const isVoid = tx.status === 'void';
+        return `<tr class="${isVoid ? 'opacity-50 line-through bg-stone-50/70 dark:bg-espresso-800/30' : 'hover:bg-amber-50/40 dark:hover:bg-espresso-800/40'}">
+          <td class="px-4 py-3">${tx.date}</td>
+          <td class="px-4 py-3">${tx.type}${isVoid ? ' <span class="no-underline inline-block px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 text-[9px] font-bold">VOID</span>' : ''}</td>
+          <td class="px-4 py-3 font-bold">${escapeHTML(tx.partyName)}</td>
+          <td class="px-4 py-3">${escapeHTML(tx.details)}</td>
+          <td class="px-4 py-3 text-right tabular-nums">${fmtRs(tx.total)}</td>
+          <td class="px-4 py-3 text-right text-emerald-600 tabular-nums">${fmtRs(tx.paid)}</td>
+          <td class="px-4 py-3 text-right text-rose-600 tabular-nums">${fmtRs(tx.due)}</td>
+          <td class="px-4 py-3 text-right space-x-1 whitespace-nowrap">
+            <button type="button" onclick="printTransactionBill('${tx.id}')" class="px-2 py-1 rounded bg-amber-100 dark:bg-amber-900/40 text-amber-900 dark:text-amber-200 text-[10px] font-bold">Bill</button>
+            ${!isVoid ? `<button type="button" onclick="confirmVoidTransaction('${tx.id}')" class="px-2 py-1 rounded bg-rose-50 dark:bg-rose-950/40 text-rose-600 text-[10px] font-bold hover:bg-rose-100">Void</button>` : ''}
+          </td>
+        </tr>`;
+      }).join('') : `<tr><td colspan="8" class="px-4 py-8 text-center text-stone-400">තවම ගනුදෙනු වාර්තා නැත.</td></tr>`;
     }
+
+    window.confirmVoidTransaction = function(txId) {
+      const tx = state.transactions.find(x => x.id === txId);
+      if (!tx || tx.status === 'void') return;
+      openModal('⚠️ ගනුදෙනුව අවලංගු (Void) කරන්නද?', `<div class="space-y-4 text-xs">
+        <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800">
+          <b>${escapeHTML(tx.id)}</b> (${escapeHTML(tx.partyName)} — ${fmtRs(tx.total)}) අවලංගු කළ විට අදාළ <b>තොගය</b> සහ <b>ණය/ගෙවීම් ශේෂය</b> ස්වයංක්‍රීයව ආපසු හැරේ.
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border">අවලංගු</button>
+          <button type="button" id="do-void-tx-btn" class="btn-vivid-rose px-4 py-2 rounded-xl font-bold">ඔව්, Void කරන්න</button>
+        </div>
+      </div>`);
+      document.getElementById('do-void-tx-btn').addEventListener('click', () => {
+        if (tx.type === 'sale') {
+          if (Array.isArray(tx.items)) {
+            tx.items.forEach(it => {
+              const p = state.products.find(x => x.id === it.productId);
+              if (p) p.stock = Number((p.stock + (Number(it.qty) || 0)).toFixed(3));
+            });
+          }
+          const c = state.customers.find(x => x.id === tx.partyId);
+          if (c) {
+            c.totalBought = Math.max(0, (Number(c.totalBought) || 0) - (Number(tx.total) || 0));
+            c.totalPaid = Math.max(0, (Number(c.totalPaid) || 0) - (Number(tx.paid) || 0));
+            c.balance = Math.max(0, (Number(c.balance) || 0) - (Number(tx.due) || 0));
+          }
+        } else if (tx.type === 'purchase') {
+          if (Array.isArray(tx.items)) {
+            tx.items.forEach(it => {
+              const p = state.products.find(x => x.id === it.productId);
+              if (p) p.stock = Math.max(0, Number((p.stock - (Number(it.qty) || 0)).toFixed(3)));
+            });
+          }
+          const s = state.suppliers.find(x => x.id === tx.partyId);
+          if (s) {
+            s.totalSupplied = Math.max(0, (Number(s.totalSupplied) || 0) - (Number(tx.total) || 0));
+            s.totalPaid = Math.max(0, (Number(s.totalPaid) || 0) - (Number(tx.paid) || 0));
+            s.balance = Math.max(0, (Number(s.balance) || 0) - (Number(tx.due) || 0));
+          }
+        } else if (tx.type === 'payment_in') {
+          const c = state.customers.find(x => x.id === tx.partyId);
+          if (c) {
+            c.totalPaid = Math.max(0, (Number(c.totalPaid) || 0) - (Number(tx.paid) || 0));
+            c.balance = (Number(c.balance) || 0) + (Number(tx.paid) || 0);
+          }
+        } else if (tx.type === 'payment_out') {
+          const s = state.suppliers.find(x => x.id === tx.partyId);
+          if (s) {
+            s.totalPaid = Math.max(0, (Number(s.totalPaid) || 0) - (Number(tx.paid) || 0));
+            s.balance = (Number(s.balance) || 0) + (Number(tx.paid) || 0);
+          }
+        }
+        tx.status = 'void';
+        saveState(); closeModal(); renderCurrentView();
+        toast(`${tx.id} සාර්ථකව Void කළා. තොග සහ ශේෂ ආපසු හැරෙව්වා.`);
+      });
+    };
+
+    window.openPartyStatement = function(kind, id) {
+      const isCust = kind === 'customer';
+      const party = (isCust ? state.customers : state.suppliers).find(x => x.id === id);
+      if (!party) return;
+      const txs = state.transactions.filter(tx => tx.partyId === id).reverse();
+      const rowsHtml = txs.length ? txs.map(tx => {
+        const isVoid = tx.status === 'void';
+        return `<div class="p-2.5 rounded-xl bg-stone-50 dark:bg-espresso-800 border border-stone-200/70 dark:border-espresso-700 flex items-center justify-between gap-2 ${isVoid ? 'opacity-50 line-through' : ''}">
+          <div class="min-w-0">
+            <div class="font-bold truncate">${escapeHTML(tx.id)} • ${escapeHTML(tx.type)}</div>
+            <div class="text-[11px] text-stone-500 truncate">${tx.date} • ${escapeHTML(tx.details)}</div>
+          </div>
+          <div class="text-right shrink-0 tabular-nums">
+            <div class="font-extrabold">${fmtRs(tx.total)}</div>
+            <div class="text-[10px] text-emerald-600">Paid: ${fmtRs(tx.paid)}</div>
+          </div>
+        </div>`;
+      }).join('') : `<p class="text-center text-stone-400 py-6">තවම ගනුදෙනු ඉතිහාසයක් නැත.</p>`;
+      openModal(`📒 ${escapeHTML(party.name)} — Statement`, `<div class="space-y-3 text-xs">
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="p-2.5 rounded-xl bg-stone-100 dark:bg-espresso-800"><div class="text-[10px] text-stone-500">${isCust ? 'මුළු විකුණුම්' : 'මුළු සැපයුම්'}</div><div class="font-extrabold tabular-nums">${fmtRs(isCust ? party.totalBought : party.totalSupplied)}</div></div>
+          <div class="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/30"><div class="text-[10px] text-emerald-700">මුළු ගෙවූ</div><div class="font-extrabold text-emerald-700 tabular-nums">${fmtRs(party.totalPaid)}</div></div>
+          <div class="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/30"><div class="text-[10px] text-rose-700">හිඟ ශේෂය</div><div class="font-extrabold text-rose-600 tabular-nums">${fmtRs(party.balance)}</div></div>
+        </div>
+        <div class="space-y-1.5 max-h-60 overflow-y-auto pr-1">${rowsHtml}</div>
+        <div class="flex gap-2">
+          <button type="button" onclick="closeModal()" class="flex-1 py-2 rounded-xl border font-bold">වසන්න</button>
+          <button type="button" id="share-stmt-wa-btn" class="flex-1 py-2 rounded-xl bg-gradient-to-r from-green-500 to-emerald-600 text-white font-bold">💬 WhatsApp Statement</button>
+        </div>
+      </div>`);
+      document.getElementById('share-stmt-wa-btn').addEventListener('click', () => {
+        const shopTitle = state.lang === 'si' ? (state.shop.nameSi || state.shop.name) : state.shop.name;
+        const msgLines = [
+          `*${shopTitle}* — ගිණුම් ප්‍රකාශනය (Statement)`,
+          `👤 ${party.name} (${isCust ? party.town : party.area})`,
+          `📅 ${todayISO()}`,
+          `------------------------`,
+          `${isCust ? 'මුළු මිලදී ගැනීම්' : 'මුළු සැපයුම්'}: ${fmtRs(isCust ? party.totalBought : party.totalSupplied)}`,
+          `මුළු ගෙවීම්: ${fmtRs(party.totalPaid)}`,
+          `*දැනට හිඟ ශේෂය: ${fmtRs(party.balance)}*`,
+          '',
+          ...txs.filter(x => x.status !== 'void').slice(0, 6).map(x => `• ${x.date} (${x.id}): ${fmtRs(x.total)} | Paid ${fmtRs(x.paid)}`),
+          '',
+          state.shop.footer || 'ස්තූතියි!'
+        ].join('\n');
+        openExternalSafe(`https://wa.me/${formatWaPhone(party.phone)}?text=${encodeURIComponent(msgLines)}`, 'WhatsApp Statement', msgLines);
+      });
+    };
     function exportCSV() {
       const rows = [['ID', 'Date', 'Type', 'Party', 'Details', 'Total', 'Paid', 'Due'].join(',')];
       state.transactions.forEach(tx => rows.push([csvCell(tx.id), csvCell(tx.date), csvCell(tx.type), csvCell(tx.partyName), csvCell(tx.details), tx.total, tx.paid, tx.due].join(',')));
@@ -1911,8 +2161,48 @@
       document.getElementById('edit-prod-form').addEventListener('submit', e => { e.preventDefault(); p.stock = Number(document.getElementById('ep-stock').value) || 0; p.buyRate = Number(document.getElementById('ep-buy').value) || 0; p.sellRate = Number(document.getElementById('ep-sell').value) || 0; saveState(); closeModal(); renderCurrentView(); toast('Update කළා!'); });
     };
     function openShopSettingsModal() {
-      openModal('Shop Settings', `<form id="shop-settings-form" class="space-y-3 text-xs"><input id="set-shop-name" value="${state.shop.name || ''}" placeholder="Shop Name (EN)" class="w-full px-3 py-2 rounded-xl border" /><input id="set-shop-name-si" value="${state.shop.nameSi || ''}" placeholder="කඩයේ නම (සිංහල)" class="w-full px-3 py-2 rounded-xl border" /><input id="set-shop-address" value="${state.shop.address || ''}" placeholder="Address" class="w-full px-3 py-2 rounded-xl border" /><input id="set-shop-phone" value="${state.shop.phone || ''}" placeholder="Phone" class="w-full px-3 py-2 rounded-xl border" /><div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border">Cancel</button><button type="submit" class="btn-vivid-amber px-4 py-2 rounded-xl font-bold">Save</button></div></form>`);
-      document.getElementById('shop-settings-form').addEventListener('submit', e => { e.preventDefault(); state.shop.name = document.getElementById('set-shop-name').value.trim(); state.shop.nameSi = document.getElementById('set-shop-name-si').value.trim(); state.shop.address = document.getElementById('set-shop-address').value.trim(); state.shop.phone = document.getElementById('set-shop-phone').value.trim(); saveState(); closeModal(); toast('සුරැකුවා!'); });
+      openModal('⚙️ Shop Settings & Security', `<div class="space-y-4 text-xs">
+        <form id="shop-settings-form" class="space-y-2.5">
+          <div class="font-extrabold text-stone-700 dark:text-stone-200">බිල්පත් තොරතුරු (Receipt Details)</div>
+          <input id="set-shop-name" value="${escapeHTML(state.shop.name || '')}" placeholder="Shop Name (EN)" class="w-full px-3 py-2 rounded-xl border bg-white dark:bg-espresso-800" />
+          <input id="set-shop-name-si" value="${escapeHTML(state.shop.nameSi || '')}" placeholder="කඩයේ නම (සිංහල)" class="w-full px-3 py-2 rounded-xl border bg-white dark:bg-espresso-800" />
+          <input id="set-shop-address" value="${escapeHTML(state.shop.address || '')}" placeholder="ලිපිනය / Address" class="w-full px-3 py-2 rounded-xl border bg-white dark:bg-espresso-800" />
+          <input id="set-shop-phone" value="${escapeHTML(state.shop.phone || '')}" placeholder="දුරකථන / Phone" class="w-full px-3 py-2 rounded-xl border bg-white dark:bg-espresso-800" />
+          <input id="set-shop-footer" value="${escapeHTML(state.shop.footer || '')}" placeholder="බිලේ පහළ පණිවිඩය / Footer" class="w-full px-3 py-2 rounded-xl border bg-white dark:bg-espresso-800" />
+          <div class="flex justify-end gap-2 pt-1"><button type="submit" class="btn-vivid-amber px-4 py-2 rounded-xl font-bold">තොරතුරු සුරකින්න</button></div>
+        </form>
+        <form id="change-admin-pin-form" class="space-y-2.5 pt-3 border-t border-stone-200 dark:border-espresso-700">
+          <div class="font-extrabold text-rose-700 dark:text-rose-300">🔐 Admin PIN එක වෙනස් කරන්න</div>
+          <input id="old-admin-pin" type="password" inputmode="numeric" required placeholder="දැනට ඇති Admin PIN" class="w-full px-3 py-2 rounded-xl border bg-white dark:bg-espresso-800" />
+          <div class="grid grid-cols-2 gap-2">
+            <input id="new-admin-pin" type="password" inputmode="numeric" required minlength="4" maxlength="8" pattern="[0-9]{4,8}" placeholder="අලුත් PIN (4–8)" class="w-full px-3 py-2 rounded-xl border bg-white dark:bg-espresso-800" />
+            <input id="cfm-admin-pin" type="password" inputmode="numeric" required minlength="4" maxlength="8" pattern="[0-9]{4,8}" placeholder="නැවතත් PIN" class="w-full px-3 py-2 rounded-xl border bg-white dark:bg-espresso-800" />
+          </div>
+          <div class="flex justify-end"><button type="submit" class="btn-vivid-rose px-4 py-2 rounded-xl font-bold">PIN යාවත්කාලීන කරන්න</button></div>
+        </form>
+      </div>`);
+      document.getElementById('shop-settings-form').addEventListener('submit', e => {
+        e.preventDefault();
+        state.shop.name = document.getElementById('set-shop-name').value.trim();
+        state.shop.nameSi = document.getElementById('set-shop-name-si').value.trim();
+        state.shop.address = document.getElementById('set-shop-address').value.trim();
+        state.shop.phone = document.getElementById('set-shop-phone').value.trim();
+        state.shop.footer = document.getElementById('set-shop-footer').value.trim();
+        saveState(); closeModal(); toast('Shop Settings සුරැකුවා!');
+      });
+      document.getElementById('change-admin-pin-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const oldP = document.getElementById('old-admin-pin').value.trim();
+        const newP = document.getElementById('new-admin-pin').value.trim();
+        const cfmP = document.getElementById('cfm-admin-pin').value.trim();
+        if (typeof window.__kurudhuVerifyAdminPin !== 'function' || !window.__kurudhuVerifyAdminPin(oldP)) {
+          return toast('දැනට ඇති Admin PIN එක වැරදියි!', 'error');
+        }
+        if (!/^[0-9]{4,8}$/.test(newP)) return toast('PIN එක අංක 4–8 අතර විය යුතුයි.', 'error');
+        if (newP !== cfmP) return toast('අලුත් PIN දෙක එක සමාන නැහැ!', 'error');
+        if (window.__kurudhuSetAdminPin(newP)) { closeModal(); toast('🔐 Admin PIN එක සාර්ථකව වෙනස් කළා!'); }
+        else toast('PIN සුරැකීමට නොහැකි වුණා.', 'error');
+      });
     }
     function openDayClosingModal() {
       const today = todayISO();
@@ -2020,7 +2310,9 @@
       document.getElementById('pos-discount-input').addEventListener('input', () => updateCartTotals(true));
       document.getElementById('pos-discount-mode').addEventListener('change', () => updateCartTotals(true));
       document.getElementById('pos-paid-input').addEventListener('input', () => updateCartTotals(false));
-      document.getElementById('pos-clear-cart-btn').addEventListener('click', () => { posCart = []; renderCart(); });
+      document.getElementById('pos-clear-cart-btn').addEventListener('click', () => { posCart = []; renderPOS(); });
+      document.getElementById('pos-hold-btn')?.addEventListener('click', holdCurrentBill);
+      document.getElementById('pos-held-bills-btn')?.addEventListener('click', openHeldBillsModal);
       document.getElementById('pos-quick-add-shop-btn').addEventListener('click', openAddCustomerModal);
       document.getElementById('pos-checkout-btn').addEventListener('click', completePOSSale);
       document.getElementById('pos-back-dashboard-btn').addEventListener('click', () => switchTab('dashboard'));
@@ -2091,9 +2383,9 @@
         const sup = state.suppliers.find(s => s.id === document.getElementById('pur-supplier').value), p = state.products.find(x => x.id === document.getElementById('pur-product').value);
         if (!sup || !p) return toast('කරුණාකර සැපයුම්කරුවෙක් සහ කුරුඳු වර්ගයක් තෝරන්න.', 'error');
         const { net } = getPurchaseWeights(), rate = Number(document.getElementById('pur-rate').value) || 0, total = net * rate, paid = Math.min(total, Number(document.getElementById('pur-paid').value) || 0), due = Math.max(0, total - paid);
-        p.stock = Number((p.stock + net).toFixed(3)); sup.totalPaid += paid; sup.balance += due;
-        const tx = { id: 'PUR-' + (100 + state.transactions.length + 1), date: todayISO(), type: 'purchase', partyId: sup.id, partyName: sup.name, details: `${prodName(p)} × ${fmtWeight(net, p.unit)}`, total, paid, due, status: due > 0 ? 'partial' : 'paid' };
-        state.transactions.push(tx); saveState(); showReceiptModal({ tx, supplier: sup, items: [{ name: prodName(p), amount: total }], subtotal: total, total, paid, due, isPurchase: true });
+        p.stock = Number((p.stock + net).toFixed(3)); sup.totalSupplied = (Number(sup.totalSupplied) || 0) + total; sup.totalPaid += paid; sup.balance += due;
+        const tx = { id: 'PUR-' + (100 + state.transactions.length + 1), date: todayISO(), type: 'purchase', partyId: sup.id, partyName: sup.name, items: [{ productId: p.id, name: prodName(p), unit: p.unit, qty: net, rate }], details: `${prodName(p)} × ${fmtWeight(net, p.unit)}`, total, paid, due, status: due > 0 ? 'partial' : 'paid' };
+        state.transactions.push(tx); saveState(); showReceiptModal({ tx, supplier: sup, items: [{ name: `${prodName(p)} × ${fmtWeight(net, p.unit)}`, amount: total }], subtotal: total, total, paid, due, isPurchase: true });
         updateSidebarSummary(); toast('තොගයට එකතු කළා!');
       });
       document.getElementById('add-product-btn').addEventListener('click', openAddProductModal);
@@ -2129,7 +2421,34 @@
       document.getElementById('modal-overlay').addEventListener('click', e => { if (e.target.id === 'modal-overlay') closeModal(); });
       document.getElementById('rec-close-btn').addEventListener('click', () => document.getElementById('receipt-overlay').classList.add('hidden'));
       document.getElementById('rec-print-btn').addEventListener('click', () => window.print());
-      document.getElementById('rec-wa-btn').addEventListener('click', () => { if (!lastReceiptData) return; const { tx, total, paid, due } = lastReceiptData; openExternalSafe(`https://wa.me/?text=${encodeURIComponent(`${tx.id}: Total ${fmtRs(total)} | Paid ${fmtRs(paid)} | Due ${fmtRs(due)}`)}`, 'WhatsApp', ''); });
+      document.getElementById('rec-wa-btn').addEventListener('click', () => {
+        if (!lastReceiptData) return;
+        const { tx, party, items, subtotal, discount, total, paid, due, isPurchase, isCollection } = lastReceiptData;
+        const shopTitle = state.lang === 'si' ? (state.shop.nameSi || state.shop.name) : state.shop.name;
+        const itemLines = (items || []).map(i => `• ${i.name}${i.qty ? ' × ' + fmtWeight(i.qty, i.unit || 'kg') : ''}: ${fmtRs(i.amount !== undefined ? i.amount : i.qty * i.rate)}`).join('\n');
+        const heading = isCollection ? 'ණය ගෙවීමේ රිසිට්පත' : (isPurchase ? 'මිලදී ගැනීමේ බිල්පත' : 'විකුණුම් බිල්පත');
+        const lines = [
+          `*${shopTitle}*`,
+          state.shop.address ? state.shop.address : '',
+          state.shop.phone ? `Tel: ${state.shop.phone}` : '',
+          `------------------------`,
+          `📄 ${heading} (${tx.id})`,
+          `📅 දිනය: ${tx.date}`,
+          party?.name ? `👤 ${party.name}` : '',
+          `------------------------`,
+          itemLines,
+          `------------------------`,
+          discount > 0 ? `එකතුව: ${fmtRs(subtotal)}` : '',
+          discount > 0 ? `වට්ටම: -${fmtRs(discount)}` : '',
+          `*මුළු මුදල: ${fmtRs(total)}*`,
+          `ගෙවූ මුදල: ${fmtRs(paid)}`,
+          due > 0 ? `*හිඟ ශේෂය: ${fmtRs(due)}*` : `තත්ත්වය: සම්පූර්ණයෙන් ගෙවා ඇත ✅`,
+          '',
+          state.shop.footer || 'ස්තූතියි! / Thank you!'
+        ].filter(Boolean).join('\n');
+        const waPhone = formatWaPhone(party?.phone || '');
+        openExternalSafe(`https://wa.me/${waPhone}?text=${encodeURIComponent(lines)}`, 'WhatsApp බිල්පත', lines);
+      });
       const doBackup = () => { downloadTextFile(`kurudhu-pos-backup-${todayISO()}.json`, JSON.stringify(state, null, 2), 'application/json'); toast('Backup බාගත්තා!'); };
       document.getElementById('backup-export-btn').addEventListener('click', doBackup); document.getElementById('adv-backup-btn').addEventListener('click', doBackup);
       document.getElementById('backup-import-btn').addEventListener('click', () => document.getElementById('backup-file-input').click());
@@ -2222,8 +2541,24 @@
         h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
         return (4294967296*(2097151&h2)+(h1>>>0)).toString(16);
       }
-      function readUsers(){try{const v=JSON.parse(localStorage.getItem(USERS_KEY)||'null');if(Array.isArray(v))return v;}catch(e){} return [{name:'Admin',salt:'kurudhu-admin-v2',hash:hashPin(ADMIN_PIN,'kurudhu-admin-v2'),role:'admin'}];}
+      function readUsers(){try{const v=JSON.parse(localStorage.getItem(USERS_KEY)||'null');if(Array.isArray(v)&&v.length)return v;}catch(e){} return [{name:'Admin',salt:'kurudhu-admin-v2',hash:hashPin(ADMIN_PIN,'kurudhu-admin-v2'),role:'admin'}];}
       function saveUsers(users){try{localStorage.setItem(USERS_KEY,JSON.stringify(users));return true;}catch(e){return false;}}
+      function isValidAdminPin(pin){
+        const users=readUsers();
+        const admin=users.find(u=>u.role==='admin');
+        if(admin) return admin.hash===hashPin(pin,admin.salt);
+        return pin===ADMIN_PIN;
+      }
+      window.__kurudhuVerifyAdminPin = isValidAdminPin;
+      window.__kurudhuSetAdminPin = function(newPin){
+        const users=readUsers();
+        const salt='kurudhu-admin-'+Date.now();
+        const hash=hashPin(newPin,salt);
+        const idx=users.findIndex(u=>u.role==='admin');
+        if(idx>=0) users[idx]={...users[idx],salt,hash};
+        else users.unshift({name:'Admin',salt,hash,role:'admin'});
+        return saveUsers(users);
+      };
       function showError(msg){errEl.textContent=msg;errEl.classList.remove('hidden');pinEl.classList.remove('shake-x');void pinEl.offsetWidth;pinEl.classList.add('shake-x');}
 
       function unlockApp(user){
@@ -2262,7 +2597,7 @@
           const name = document.getElementById('staff-name-inp').value.trim();
           const pin = document.getElementById('staff-pin-inp').value.trim();
           if (!name || !/^[0-9]{4,8}$/.test(pin)) return toast('නිවැරදි නම සහ අංක 4–8 PIN එකක් දෙන්න.', 'error');
-          if (pin === ADMIN_PIN || users.some(u => u.hash === hashPin(pin, u.salt))) return toast('මෙම PIN එක දැනටමත් භාවිතා වෙනවා.', 'error');
+          if (isValidAdminPin(pin) || users.some(u => u.hash === hashPin(pin, u.salt))) return toast('මෙම PIN එක දැනටමත් භාවිතා වෙනවා.', 'error');
           const salt = 'kurudhu-user-' + Date.now() + '-' + Math.random().toString(36).slice(2);
           users.push({ name, salt, hash: hashPin(pin, salt), role: 'staff' });
           if (saveUsers(users)) { toast(`${name} සඳහා PIN එක සකස් කළා!`); renderPinStaffManager(); }
@@ -2282,7 +2617,7 @@
         document.getElementById('verify-admin-pin-form').addEventListener('submit', ev => {
           ev.preventDefault();
           const val = document.getElementById('admin-verify-inp').value.trim();
-          if (val !== ADMIN_PIN) { toast('වැරදි Admin PIN එකක්.', 'error'); return; }
+          if (!isValidAdminPin(val)) { toast('වැරදි Admin PIN එකක්.', 'error'); return; }
           renderPinStaffManager();
         });
         setTimeout(() => document.getElementById('admin-verify-inp')?.focus(), 60);
@@ -2338,7 +2673,7 @@
         }
 
         const users=readUsers(); let found=null;
-        if(pin===ADMIN_PIN)found=users.find(u=>u.role==='admin')||{name:'Admin',role:'admin'};
+        if(isValidAdminPin(pin))found=users.find(u=>u.role==='admin')||{name:'Admin',role:'admin'};
         else found=users.find(u=>u.role!=='admin'&&u.hash===hashPin(pin,u.salt));
 
         if(!found){
