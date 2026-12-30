@@ -1789,7 +1789,7 @@
           <td class="px-4 py-3 text-right tabular-nums">${fmtRs(p.buyRate)}</td>
           <td class="px-4 py-3 text-right tabular-nums font-semibold text-emerald-600">${fmtRs(p.sellRate)}</td>
           <td class="px-4 py-3 text-right tabular-nums font-bold">${fmtRs((p.stock || 0) * (p.buyRate || 0))}</td>
-          <td class="px-4 py-3 text-right"><button onclick="openEditProductModal('${p.id}')" class="px-2 py-1 rounded-lg bg-amber-100 text-amber-800 font-bold text-[11px]">Edit</button></td>
+          <td class="px-4 py-3 text-right whitespace-nowrap"><button onclick="printProductBarcode('${p.id}')" class="px-2 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-[11px] mr-1">Barcode</button><button onclick="openEditProductModal('${p.id}')" class="px-2 py-1 rounded-lg bg-amber-100 text-amber-800 font-bold text-[11px]">Edit</button></td>
         </tr>`;
       }).join('') : `<tr><td colspan="7" class="p-8 text-center text-stone-400">තොග අයිතම හමු නොවීය.</td></tr>`;
     }
