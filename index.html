@@ -10,6 +10,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -140,6 +141,42 @@
     @media (max-width:640px) { .premium-panel { padding:1rem; } }
     .premium-action:hover { transform:translateY(-1px); filter:brightness(1.03); box-shadow:0 10px 22px rgba(120,70,30,.16); }
     input:focus,select:focus,textarea:focus { outline:none; border-color:#b86228!important; box-shadow:0 0 0 3px rgba(184,98,40,.12); }
+    @keyframes viewFadeIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.995); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .view-enter { animation: viewFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    @keyframes modalPopIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-enter { animation: modalPopIn 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-7px); }
+      40%, 80% { transform: translateX(7px); }
+    }
+    .shake-x { animation: shakeX 0.38s ease; }
+
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+    .pulse-soft { animation: softPulse 1.8s ease-in-out infinite; }
+
+    .keypad-btn {
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.1s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .keypad-btn:active { transform: scale(0.93); }
+    .pos-card-selected { ring: 2px; box-shadow: 0 0 0 2.5px #10B981, 0 10px 24px rgba(16,185,129,0.2); }
+    .dark .pos-card-selected { box-shadow: 0 0 0 2.5px #34D399, 0 10px 24px rgba(16,185,129,0.28); }
+    .progress-track { height: 7px; border-radius: 999px; background: rgba(120, 113, 108, 0.15); overflow: hidden; }
+    .dark .progress-track { background: rgba(255, 255, 255, 0.1); }
+    .progress-fill { height: 100%; border-radius: 999px; transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
     @media print { .no-print, #sidebar, #main-header { display:none!important; } body { background:#fff!important; } }
   </style>
 </head>
@@ -187,7 +224,27 @@
           <form id="login-form" class="space-y-4">
             <div>
               <label for="login-pin" class="mb-2 block text-sm font-bold text-stone-700">ඔබගේ PIN අංකය ඇතුළත් කරන්න</label>
-              <input id="login-pin" type="password" inputmode="numeric" autocomplete="one-time-code" required minlength="4" maxlength="8" pattern="[0-9]{4,8}" class="w-full rounded-xl border border-amber-200 bg-white px-4 py-4 text-center text-2xl tracking-[.55em] font-extrabold text-stone-900 outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100" placeholder="••••" />
+              <div class="relative">
+                <input id="login-pin" type="password" inputmode="numeric" autocomplete="one-time-code" required minlength="4" maxlength="8" pattern="[0-9]{4,8}" class="w-full rounded-xl border border-amber-200 bg-white px-12 py-4 text-center text-2xl tracking-[.55em] font-extrabold text-stone-900 outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100" placeholder="••••" />
+                <button id="toggle-pin-vis-btn" type="button" aria-label="Show or hide PIN" class="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-lg text-stone-400 hover:text-stone-700 hover:bg-amber-50">
+                  <i id="pin-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <!-- Touch-friendly numeric keypad -->
+              <div id="login-keypad" class="mt-3 grid grid-cols-3 gap-2">
+                <button type="button" data-key="1" class="keypad-btn rounded-xl border border-amber-200/80 bg-white py-2.5 text-base font-extrabold text-stone-800 shadow-xs hover:bg-amber-50">1</button>
+                <button type="button" data-key="2" class="keypad-btn rounded-xl border border-amber-200/80 bg-white py-2.5 text-base font-extrabold text-stone-800 shadow-xs hover:bg-amber-50">2</button>
+                <button type="button" data-key="3" class="keypad-btn rounded-xl border border-amber-200/80 bg-white py-2.5 text-base font-extrabold text-stone-800 shadow-xs hover:bg-amber-50">3</button>
+                <button type="button" data-key="4" class="keypad-btn rounded-xl border border-amber-200/80 bg-white py-2.5 text-base font-extrabold text-stone-800 shadow-xs hover:bg-amber-50">4</button>
+                <button type="button" data-key="5" class="keypad-btn rounded-xl border border-amber-200/80 bg-white py-2.5 text-base font-extrabold text-stone-800 shadow-xs hover:bg-amber-50">5</button>
+                <button type="button" data-key="6" class="keypad-btn rounded-xl border border-amber-200/80 bg-white py-2.5 text-base font-extrabold text-stone-800 shadow-xs hover:bg-amber-50">6</button>
+                <button type="button" data-key="7" class="keypad-btn rounded-xl border border-amber-200/80 bg-white py-2.5 text-base font-extrabold text-stone-800 shadow-xs hover:bg-amber-50">7</button>
+                <button type="button" data-key="8" class="keypad-btn rounded-xl border border-amber-200/80 bg-white py-2.5 text-base font-extrabold text-stone-800 shadow-xs hover:bg-amber-50">8</button>
+                <button type="button" data-key="9" class="keypad-btn rounded-xl border border-amber-200/80 bg-white py-2.5 text-base font-extrabold text-stone-800 shadow-xs hover:bg-amber-50">9</button>
+                <button type="button" data-key="clear" class="keypad-btn rounded-xl border border-rose-200 bg-rose-50 py-2.5 text-xs font-extrabold text-rose-700 hover:bg-rose-100">C</button>
+                <button type="button" data-key="0" class="keypad-btn rounded-xl border border-amber-200/80 bg-white py-2.5 text-base font-extrabold text-stone-800 shadow-xs hover:bg-amber-50">0</button>
+                <button type="button" data-key="back" class="keypad-btn rounded-xl border border-amber-200 bg-amber-50 py-2.5 text-sm font-extrabold text-amber-800 hover:bg-amber-100" aria-label="Backspace">⌫</button>
+              </div>
               <p class="mt-2 text-xs text-stone-500">Username අවශ්‍ය නැහැ. සෑම තත්පර 5කට වරක් PIN උත්සාහ කළ හැක.</p>
             </div>
             <p id="login-cooldown-hint" class="hidden rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-xs font-bold text-amber-800 tabular-nums"></p>
@@ -335,6 +392,14 @@
           </div>
 
           <div class="flex items-center gap-2 shrink-0">
+            <button id="quick-search-btn" type="button" class="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-espresso-800 border border-amber-200/80 dark:border-espresso-700 text-stone-500 dark:text-stone-300 hover:bg-amber-50 dark:hover:bg-espresso-700 text-xs font-semibold shadow-xs" title="Quick Search (Ctrl+K)">
+              <i data-lucide="search" class="w-3.5 h-3.5"></i>
+              <span data-i18n="quickSearchLabel">සොයන්න...</span>
+              <kbd class="text-[10px] px-1.5 py-0.5 rounded bg-stone-100 dark:bg-espresso-900 border border-stone-200 dark:border-espresso-600 font-bold">Ctrl+K</kbd>
+            </button>
+            <button id="quick-search-btn-mobile" type="button" class="md:hidden p-2 rounded-xl bg-white dark:bg-espresso-800 border border-amber-200/80 dark:border-espresso-700 text-stone-600 dark:text-stone-300 shadow-xs" aria-label="Quick Search">
+              <i data-lucide="search" class="w-4 h-4"></i>
+            </button>
             <div class="inline-flex items-center bg-white dark:bg-espresso-800 border border-amber-200 dark:border-espresso-700 rounded-xl p-0.5 shadow-xs" role="group" aria-label="Language switch">
               <button id="lang-si-btn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all">සිංහල</button>
               <button id="lang-en-btn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all">EN</button>
@@ -372,6 +437,21 @@
               <button data-goto="pos" class="px-3.5 py-2 rounded-xl bg-white text-orange-700 hover:bg-amber-50 text-xs font-extrabold shadow-md">
                 ⚡ <span data-i18n="newSaleBtn">නව විකුණුමක්</span>
               </button>
+            </div>
+          </div>
+
+          <div id="dashboard-quickstart" class="hidden rounded-2xl p-4 sm:p-5 bg-white/90 dark:bg-espresso-900/90 border-2 border-dashed border-amber-300 dark:border-cinnamon-700/70 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-extrabold text-amber-700 dark:text-amber-300">👋 ආරම්භ කිරීමට සූදානම්!</div>
+                <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">පහත බොත්තම් වලින් ඔබගේ පළමු දත්ත එක් කරන්න — නැතිනම් පද්ධතිය අත්හදා බැලීමට නියැදි දත්ත පුරවන්න.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="openAddProductModal()" class="px-3 py-2 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-900 dark:text-amber-200 text-xs font-bold hover:bg-amber-200/80">+ කුරුඳු වර්ගයක්</button>
+                <button type="button" onclick="openAddCustomerModal()" class="px-3 py-2 rounded-xl bg-teal-100 dark:bg-teal-900/40 text-teal-900 dark:text-teal-200 text-xs font-bold hover:bg-teal-200/80">+ කඩයක්</button>
+                <button type="button" onclick="openAddSupplierModal()" class="px-3 py-2 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-900 dark:text-blue-200 text-xs font-bold hover:bg-blue-200/80">+ සැපයුම්කරුවෙක්</button>
+                <button type="button" onclick="loadInteractiveDemoData()" class="px-3.5 py-2 rounded-xl btn-vivid-amber text-xs font-extrabold shadow-sm">⚡ නියැදි දත්ත පුරවන්න (Demo)</button>
+              </div>
             </div>
           </div>
 
@@ -523,6 +603,7 @@
                     <button id="pos-quick-add-shop-btn" class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-gradient-to-r from-cinnamon-600 to-orange-500 text-white shadow-xs" data-i18n="quickAdd">+ එක් කරන්න</button>
                   </div>
                   <select id="pos-customer-select" class="w-full px-3 py-2.5 text-sm font-semibold rounded-xl border border-amber-200 dark:border-espresso-600 bg-white dark:bg-espresso-900"></select>
+                  <div id="pos-selected-shop-info" class="hidden mt-2 text-[11px] font-bold flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200/70 dark:border-rose-800/50"></div>
                 </div>
                 <div id="pos-cart-items" class="space-y-2.5 max-h-[340px] lg:max-h-[380px] overflow-y-auto pr-1"></div>
                 <div class="rounded-2xl p-4 bg-gradient-to-br from-emerald-50 via-teal-50/80 to-cyan-50/50 dark:from-emerald-950/40 dark:via-espresso-800 dark:to-teal-950/30 border border-emerald-200/80 dark:border-emerald-800/50 space-y-2 text-sm">
@@ -555,6 +636,12 @@
                       <span id="pos-balance-label" data-i18n="dueBalanceLabel">හිඟ ණය මුදල</span>
                       <span id="pos-balance-val" class="tabular-nums text-sm">රු. 0</span>
                     </div>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5" id="pos-quick-cash-btns">
+                    <button type="button" data-cash="exact" class="px-2.5 py-1 rounded-lg bg-emerald-100/80 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-300 text-[11px] font-bold hover:bg-emerald-200/80">හරි මුදල (Exact)</button>
+                    <button type="button" data-cash="500" class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-espresso-800 text-stone-700 dark:text-stone-300 text-[11px] font-bold hover:bg-amber-100">+500</button>
+                    <button type="button" data-cash="1000" class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-espresso-800 text-stone-700 dark:text-stone-300 text-[11px] font-bold hover:bg-amber-100">+1,000</button>
+                    <button type="button" data-cash="5000" class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-espresso-800 text-stone-700 dark:text-stone-300 text-[11px] font-bold hover:bg-amber-100">+5,000</button>
                   </div>
                 </div>
                 <button id="pos-checkout-btn" class="w-full py-3.5 rounded-2xl btn-vivid-emerald disabled:opacity-50 font-extrabold text-sm flex items-center justify-center gap-2">
@@ -663,11 +750,26 @@
         <!-- 4. STOCK -->
         <section id="view-stock" class="hidden space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
               <div class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-100 to-orange-50 dark:from-amber-950/40 dark:to-espresso-900 border border-amber-200 dark:border-amber-800/60 text-xs font-semibold"><span class="text-amber-800 dark:text-amber-300" data-i18n="totalKgLabel">මුළු KG:</span><span id="stock-summary-kg" class="ml-1 text-stone-900 dark:text-white font-extrabold tabular-nums">0 kg</span></div>
               <div class="px-4 py-2 rounded-xl bg-gradient-to-r from-teal-100 to-emerald-50 dark:from-teal-950/40 dark:to-espresso-900 border border-teal-200 dark:border-teal-800/60 text-xs font-semibold"><span class="text-teal-800 dark:text-teal-300" data-i18n="totalPktLabel">මුළු පැකට්:</span><span id="stock-summary-pkt" class="ml-1 text-stone-900 dark:text-white font-extrabold tabular-nums">0 pkt</span></div>
             </div>
-            <button id="add-product-btn" class="btn-vivid-amber px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="plus" class="w-4 h-4"></i><span data-i18n="addProductBtn">නව වර්ගයක් එක් කරන්න</span></button>
+            <div class="flex items-center gap-2 flex-wrap">
+              <button type="button" onclick="openStockAdjustmentModal()" class="px-3.5 py-2 rounded-xl bg-white dark:bg-espresso-800 border border-amber-300 dark:border-espresso-600 text-amber-800 dark:text-amber-300 text-xs font-bold hover:bg-amber-50">± තොග වෙනස්කම්</button>
+              <button id="add-product-btn" class="btn-vivid-amber px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="plus" class="w-4 h-4"></i><span data-i18n="addProductBtn">නව වර්ගයක් එක් කරන්න</span></button>
+            </div>
+          </div>
+          <div class="glass-panel rounded-2xl p-3 border border-amber-200/70 dark:border-espresso-700/70 flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex items-center gap-1.5 flex-wrap" id="stock-filter-pills">
+              <button type="button" data-sfilter="all" class="stock-filter px-3 py-1.5 rounded-xl text-[11px] font-bold bg-gradient-to-r from-cinnamon-600 to-amber-500 text-white shadow-xs">සියල්ල</button>
+              <button type="button" data-sfilter="kg" class="stock-filter px-3 py-1.5 rounded-xl text-[11px] font-bold bg-stone-100 dark:bg-espresso-800 text-stone-600 dark:text-stone-300">KG තොග</button>
+              <button type="button" data-sfilter="pkt" class="stock-filter px-3 py-1.5 rounded-xl text-[11px] font-bold bg-stone-100 dark:bg-espresso-800 text-stone-600 dark:text-stone-300">පැකට්</button>
+              <button type="button" data-sfilter="low" class="stock-filter px-3 py-1.5 rounded-xl text-[11px] font-bold bg-stone-100 dark:bg-espresso-800 text-rose-600 dark:text-rose-300">අඩු තොග</button>
+            </div>
+            <div class="relative flex-1 min-w-[180px] max-w-xs">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input id="stock-search-input" type="text" placeholder="තොග අයිතම සොයන්න..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-stone-200 dark:border-espresso-700 bg-white dark:bg-espresso-800" />
+            </div>
           </div>
           <div class="glass-panel rounded-2xl border border-amber-200/70 dark:border-espresso-700/70 overflow-hidden shadow-sm">
             <div class="overflow-x-auto">
@@ -903,12 +1005,12 @@
 
   <!-- MODALS -->
   <div id="modal-overlay" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
-    <div id="modal-box" class="bg-white dark:bg-espresso-900 rounded-2xl border border-amber-200/70 dark:border-espresso-700 shadow-2xl w-full max-w-lg overflow-hidden">
+    <div id="modal-box" class="modal-enter bg-white dark:bg-espresso-900 rounded-2xl border border-amber-200/70 dark:border-espresso-700 shadow-2xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
       <div class="px-5 py-4 bg-gradient-to-r from-amber-50 via-orange-50/70 to-teal-50/60 dark:from-espresso-800 dark:to-espresso-800 border-b border-amber-200/60 dark:border-espresso-700 flex items-center justify-between">
         <h3 id="modal-title" class="text-sm font-extrabold text-stone-900 dark:text-white">Modal</h3>
         <button id="modal-close-btn" class="p-1.5 rounded-lg text-stone-500 hover:bg-stone-200/60 dark:hover:bg-espresso-700"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
-      <div id="modal-body" class="p-5"></div>
+      <div id="modal-body" class="p-5 overflow-y-auto"></div>
     </div>
   </div>
 
@@ -959,7 +1061,7 @@
         kpiUnpaidCredit: 'Unpaid Shop Credit', chartPnLTitle: 'Cashflow & Profit Overview', chartPnLSub: 'Shop sales income vs supplier purchases',
         legendIncome: 'Shop Sales', legendExpense: 'Purchases', legendProfit: 'Net Profit', chartStockTitle: 'Stock Mix (KG & Packets)',
         chartStockSub: 'Current inventory by type', overdueTitle: 'Unpaid Credit (Collect Soon)', recentTxTitle: 'Recent Activity',
-        viewAll: 'View all', filterAll: 'All', filterKg: 'Bulk (KG)', filterPkt: 'Packets', posSearchPlaceholder: 'Search grade or packet...',
+        viewAll: 'View all', quickSearchLabel: 'Search...', filterAll: 'All', filterKg: 'Bulk (KG)', filterPkt: 'Packets', posSearchPlaceholder: 'Search grade or packet...',
         posCartTitle: 'Wholesale Invoice', clearBtn: 'Clear', selectShopLabel: 'Select Wholesale Shop', quickAdd: '+ Add',
         subtotalLabel: 'Subtotal', discountLabel: 'Discount (Rs.)', totalLabel: 'Total', paymentModeLabel: 'Payment Method',
         payCash: 'Cash', payBank: 'Bank', payCredit: 'Credit / Due', paidNowLabel: 'Paid Now (Rs.)', dueBalanceLabel: 'Credit Due',
@@ -999,7 +1101,7 @@
         kpiUnpaidCredit: 'ගෙවන්න තියෙන ණය', chartPnLTitle: 'ආදායම් හා ලාභ විශ්ලේෂණය', chartPnLSub: 'කඩවල් විකුණුම් සහ මිලදී ගැනීම්',
         legendIncome: 'විකුණුම් ආදායම', legendExpense: 'මිලදී ගැනීම්', legendProfit: 'ශුද්ධ ලාභය', chartStockTitle: 'තොග බෙදීයාම (KG / පැකට්)',
         chartStockSub: 'වර්ග අනුව දැනට ඇති තොග', overdueTitle: 'ණයට ගත් අය (අයකර ගත යුතු)', recentTxTitle: 'මෑත ගනුදෙනු',
-        viewAll: 'සියල්ල බලන්න', filterAll: 'සියල්ල', filterKg: 'තොග (KG)', filterPkt: 'පැකට්', posSearchPlaceholder: 'වර්ගය හෝ පැකට් සොයන්න...',
+        viewAll: 'සියල්ල බලන්න', quickSearchLabel: 'සොයන්න...', filterAll: 'සියල්ල', filterKg: 'තොග (KG)', filterPkt: 'පැකට්', posSearchPlaceholder: 'වර්ගය හෝ පැකට් සොයන්න...',
         posCartTitle: 'විකුණුම් බිල්පත', clearBtn: 'හිස් කරන්න', selectShopLabel: 'කඩය තෝරන්න', quickAdd: '+ එක් කරන්න',
         subtotalLabel: 'එකතුව', discountLabel: 'වට්ටම (රු.)', totalLabel: 'මුළු මුදල', paymentModeLabel: 'ගෙවීමේ ක්‍රමය',
         payCash: 'මුදල්', payBank: 'බැංකු', payCredit: 'ණයට', paidNowLabel: 'දැන් ගෙවූ මුදල (රු.)', dueBalanceLabel: 'හිඟ ණය මුදල',
@@ -1059,6 +1161,7 @@
     let posPayMode = 'cash';
     let posCart = [];
     let creditSubTab = 'shops';
+    let stockFilter = 'all';
     let pnlChartInstance = null;
     let stockChartInstance = null;
     let lastReceiptData = null;
@@ -1205,11 +1308,40 @@
       badge.textContent = m.shopsWithDue;
       badge.className = m.shopsWithDue > 0 ? 'sidebar-credit-badge text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300 tabular-nums' : 'sidebar-credit-badge text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 tabular-nums';
     }
+    function celebrate(intensity = 'normal') {
+      try {
+        if (typeof confetti === 'function') {
+          confetti({
+            particleCount: intensity === 'big' ? 75 : 42,
+            spread: intensity === 'big' ? 75 : 58,
+            origin: { y: 0.72 },
+            colors: ['#F59E0B', '#EA580C', '#10B981', '#06B6D4', '#EC4899']
+          });
+        }
+      } catch (e) {}
+    }
+
+    function animateValue(el, endValue, formatter) {
+      if (!el) return;
+      const start = 0;
+      const duration = 360;
+      const startTime = performance.now();
+      const step = (now) => {
+        const progress = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = start + (endValue - start) * eased;
+        el.textContent = formatter(current);
+        if (progress < 1) requestAnimationFrame(step);
+        else el.textContent = formatter(endValue);
+      };
+      requestAnimationFrame(step);
+    }
+
     function switchTab(tab) {
       currentTab = tab;
       document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
       const activeSec = document.getElementById(`view-${tab}`);
-      if (activeSec) activeSec.classList.remove('hidden');
+      if (activeSec) { activeSec.classList.remove('hidden'); activeSec.classList.remove('view-enter'); void activeSec.offsetWidth; activeSec.classList.add('view-enter'); }
       document.querySelectorAll('.nav-item').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
       const sidebar = document.getElementById('sidebar'), mainHeader = document.getElementById('main-header'), mainContainer = document.getElementById('main-container');
       if (tab === 'pos') { sidebar.classList.add('hidden'); mainHeader.classList.add('hidden'); mainContainer.className = 'flex-1 p-2.5 sm:p-4 max-w-none w-full mx-auto'; }
@@ -1237,16 +1369,20 @@
       document.getElementById('kpi-stock-kg').textContent = `${fmtNum(m.stockKg)} kg`;
       document.getElementById('kpi-stock-pkt').textContent = `${fmtNum(m.stockPkt, 0)} pkt`;
       document.getElementById('kpi-low-stock-note').textContent = m.lowStockCount > 0 ? `අඩු තොග අයිතම: ${m.lowStockCount}` : 'සියලු තොග සාමාන්‍යයි';
+      const qs = document.getElementById('dashboard-quickstart');
+      const isClean = !state.products.length && !state.customers.length && !state.suppliers.length && !state.transactions.length;
+      if (qs) qs.classList.toggle('hidden', !isClean);
+
       const profitEl = document.getElementById('kpi-profit-val'), profitWrap = document.getElementById('kpi-profit-icon-wrap');
-      profitEl.textContent = (m.netCashProfit > 0 ? '+' : '') + fmtRs(m.netCashProfit);
+      animateValue(profitEl, m.netCashProfit, v => (v > 0 ? '+' : '') + fmtRs(v));
       profitEl.className = m.netCashProfit >= 0 ? 'text-xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums' : 'text-xl font-extrabold text-rose-600 dark:text-rose-400 tabular-nums';
       profitWrap.className = m.netCashProfit >= 0 ? 'w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-md shadow-emerald-500/30' : 'w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 text-white flex items-center justify-center shadow-md shadow-rose-500/30';
       document.getElementById('kpi-profit-margin').textContent = `ලාභ ප්‍රතිශතය: ${m.margin.toFixed(1)}%`;
-      document.getElementById('kpi-paid-suppliers').textContent = fmtRs(m.paidSuppliers);
+      animateValue(document.getElementById('kpi-paid-suppliers'), m.paidSuppliers, fmtRs);
       document.getElementById('kpi-supplier-owed-note').textContent = `ගෙවීමට ඇත: ${fmtRs(m.pendingSupplierPay)}`;
-      document.getElementById('kpi-received-shops').textContent = fmtRs(m.receivedShops);
+      animateValue(document.getElementById('kpi-received-shops'), m.receivedShops, fmtRs);
       document.getElementById('kpi-sales-total-note').textContent = `මුළු බිල්: ${fmtRs(m.totalSalesBilled)}`;
-      document.getElementById('kpi-unpaid-credit').textContent = fmtRs(m.unpaidShopCredit);
+      animateValue(document.getElementById('kpi-unpaid-credit'), m.unpaidShopCredit, fmtRs);
       document.getElementById('kpi-overdue-count').textContent = `කඩවල් ${m.shopsWithDue} කින් අයකරගත යුතුයි`;
 
       const creditList = document.getElementById('dashboard-credit-list');
@@ -1278,7 +1414,7 @@
           pnlChartInstance = new Chart(pnlCanvas.getContext('2d'), {
             type: 'bar',
             data: { labels: dates.length ? dates.map(d => d.slice(5)) : ['No Data'], datasets: [{ label: t('legendIncome'), data: salesArr.length ? salesArr : [0], backgroundColor: '#EA580C', borderRadius: 8 }, { label: t('legendExpense'), data: purArr.length ? purArr : [0], backgroundColor: '#6366F1', borderRadius: 8 }, { type: 'line', label: t('legendProfit'), data: netArr.length ? netArr : [0], borderColor: '#10B981', tension: 0.35, pointRadius: 4, borderWidth: 2.5 }] },
-            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { color: textColor } }, y: { grid: { color: gridColor }, ticks: { color: textColor }, beginAtZero: true } } }
+            options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { display: false }, tooltip: { backgroundColor: isDark ? '#1A1512' : '#292524', padding: 10, cornerRadius: 10, callbacks: { label: (ctx) => `${ctx.dataset.label}: ${fmtRs(ctx.parsed.y)}` } } }, scales: { x: { grid: { display: false }, ticks: { color: textColor } }, y: { grid: { color: gridColor }, ticks: { color: textColor, callback: (v) => v >= 1000 ? (v/1000)+'k' : v }, beginAtZero: true } } }
           });
         }
         const stockCanvas = document.getElementById('stockChart');
@@ -1287,7 +1423,7 @@
           stockChartInstance = new Chart(stockCanvas.getContext('2d'), {
             type: 'doughnut',
             data: { labels: state.products.length ? state.products.map(p => prodName(p)) : ['Empty'], datasets: [{ data: state.products.length ? state.products.map(p => p.stock * p.buyRate) : [1], backgroundColor: state.products.length ? ['#F59E0B', '#EA580C', '#10B981', '#06B6D4', '#6366F1', '#EC4899', '#8B5CF6'] : [isDark ? '#322923' : '#e7e5e4'], borderWidth: 0 }] },
-            options: { responsive: true, maintainAspectRatio: false, cutout: '65%', plugins: { legend: { display: false } } }
+            options: { responsive: true, maintainAspectRatio: false, cutout: '65%', plugins: { legend: { display: false }, tooltip: { callbacks: { label: (ctx) => `${ctx.label}: ${state.products.length ? fmtRs(ctx.parsed) : '0'}` } } } }
           });
         }
       } catch (e) {}
@@ -1295,7 +1431,63 @@
 
     window.openKpiBreakdown = function(type) {
       const m = computeMetrics();
-      openModal('KPI විස්තර', `<div class="space-y-3 text-xs"><div class="flex justify-between"><span>Stock Value</span><b>${fmtRs(m.stockValue)}</b></div><div class="flex justify-between"><span>Net Cash Profit</span><b>${fmtRs(m.netCashProfit)}</b></div><div class="flex justify-between"><span>Unpaid Credit</span><b>${fmtRs(m.unpaidShopCredit)}</b></div></div>`);
+      if (type === 'stock') {
+        const rows = state.products.length ? state.products.map(p => {
+          const pct = Math.min(100, Math.round((p.stock / Math.max(1, (p.minStock || 10) * 3)) * 100));
+          const isLow = p.stock <= p.minStock;
+          return `<div class="p-3 rounded-xl border ${isLow ? 'border-rose-200 bg-rose-50/50 dark:bg-rose-950/20' : 'border-stone-200 dark:border-espresso-700 bg-stone-50/70 dark:bg-espresso-800/60'} space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold truncate">${escapeHTML(prodName(p))}</span>
+              <span class="font-extrabold tabular-nums ${isLow ? 'text-rose-600' : 'text-emerald-700 dark:text-emerald-300'}">${fmtWeight(p.stock, p.unit)}</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill ${isLow ? 'bg-rose-500' : 'bg-gradient-to-r from-amber-500 to-emerald-500'}" style="width:${pct}%"></div></div>
+            <div class="flex items-center justify-between text-[11px] text-stone-500">
+              <span>වටිනාකම: <b>${fmtRs(p.stock * p.buyRate)}</b></span>
+              <button type="button" onclick="closeModal();switchTab('purchase');const sel=document.getElementById('pur-product');if(sel){sel.value='${p.id}';syncPurchaseRate();}" class="font-bold text-indigo-600 dark:text-indigo-300 hover:underline">Restock →</button>
+            </div>
+          </div>`;
+        }).join('') : `<p class="text-center text-stone-400 py-6">තවම තොග අයිතම එක් කර නැත.</p>`;
+        openModal('📦 මුළු තොග විස්තර (Stock Breakdown)', `<div class="space-y-3 text-xs">
+          <div class="grid grid-cols-2 gap-2">
+            <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/70"><div class="text-stone-500">මුළු වටිනාකම</div><div class="text-lg font-extrabold text-amber-800 dark:text-amber-300 tabular-nums">${fmtRs(m.stockValue)}</div></div>
+            <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200/70"><div class="text-stone-500">අඩු තොග අයිතම</div><div class="text-lg font-extrabold text-rose-700 dark:text-rose-300 tabular-nums">${m.lowStockCount}</div></div>
+          </div>
+          <div class="space-y-2 max-h-64 overflow-y-auto pr-1">${rows}</div>
+          <button type="button" onclick="closeModal();switchTab('stock')" class="w-full py-2.5 rounded-xl btn-vivid-amber font-bold">තොග පිටුවට යන්න →</button>
+        </div>`);
+      } else if (type === 'profit') {
+        const maxBar = Math.max(1, m.receivedShops, m.paidSuppliers, m.totalExpenses);
+        openModal('📈 ලාභ / අලාභ විස්තර (P&L Breakdown)', `<div class="space-y-3 text-xs">
+          <div class="p-4 rounded-xl ${m.netCashProfit >= 0 ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-rose-50 border-rose-200 text-rose-800'} border flex items-center justify-between">
+            <span class="font-bold">ශුද්ධ මුදල් ලාභය</span>
+            <span class="text-xl font-extrabold tabular-nums">${m.netCashProfit > 0 ? '+' : ''}${fmtRs(m.netCashProfit)}</span>
+          </div>
+          <div class="space-y-2.5">
+            <div><div class="flex justify-between mb-1"><span>කඩවල් වලින් ලැබුණු මුදල්</span><b class="text-emerald-600 tabular-nums">${fmtRs(m.receivedShops)}</b></div><div class="progress-track"><div class="progress-fill bg-emerald-500" style="width:${Math.round((m.receivedShops/maxBar)*100)}%"></div></div></div>
+            <div><div class="flex justify-between mb-1"><span>සැපයුම්කරුවන්ට ගෙවූ මුදල්</span><b class="text-indigo-600 tabular-nums">${fmtRs(m.paidSuppliers)}</b></div><div class="progress-track"><div class="progress-fill bg-indigo-500" style="width:${Math.round((m.paidSuppliers/maxBar)*100)}%"></div></div></div>
+            <div><div class="flex justify-between mb-1"><span>වෙනත් වියදම්</span><b class="text-rose-600 tabular-nums">${fmtRs(m.totalExpenses)}</b></div><div class="progress-track"><div class="progress-fill bg-rose-500" style="width:${Math.round((m.totalExpenses/maxBar)*100)}%"></div></div></div>
+          </div>
+          <div class="p-3 rounded-xl bg-stone-50 dark:bg-espresso-800 flex justify-between"><span>ලාභ ප්‍රතිශතය (Margin)</span><b class="tabular-nums">${m.margin.toFixed(1)}%</b></div>
+          <button type="button" onclick="closeModal();switchTab('reports')" class="w-full py-2.5 rounded-xl btn-vivid-emerald font-bold">වාර්තා පිටුවට යන්න →</button>
+        </div>`);
+      } else if (type === 'paid_suppliers') {
+        const list = state.suppliers.length ? state.suppliers.map(s => `<div class="p-3 rounded-xl border border-stone-200 dark:border-espresso-700 flex items-center justify-between gap-2">
+          <div class="min-w-0"><div class="font-bold truncate">${escapeHTML(s.name)}</div><div class="text-[11px] text-stone-500">ගෙවූ: ${fmtRs(s.totalPaid)}</div></div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="font-extrabold ${s.balance > 0 ? 'text-amber-600' : 'text-emerald-600'} tabular-nums">${s.balance > 0 ? fmtRs(s.balance) : 'Settled'}</span>
+            ${s.balance > 0 ? `<button type="button" onclick="closeModal();openSettleModal('supplier','${s.id}')" class="px-2.5 py-1 rounded-lg btn-vivid-blue text-[11px] font-bold">Pay</button>` : ''}
+          </div>
+        </div>`).join('') : `<p class="text-center text-stone-400 py-6">තවම සැපයුම්කරුවන් නැත.</p>`;
+        openModal('🚚 සැපයුම්කරු ගෙවීම් විස්තර', `<div class="space-y-3 text-xs"><div class="grid grid-cols-2 gap-2"><div class="p-3 rounded-xl bg-blue-50 border border-blue-200"><div class="text-stone-500">මුළු ගෙවූ මුදල</div><div class="text-lg font-extrabold text-blue-700 tabular-nums">${fmtRs(m.paidSuppliers)}</div></div><div class="p-3 rounded-xl bg-amber-50 border border-amber-200"><div class="text-stone-500">ගෙවීමට ඇති ශේෂය</div><div class="text-lg font-extrabold text-amber-700 tabular-nums">${fmtRs(m.pendingSupplierPay)}</div></div></div><div class="space-y-2 max-h-64 overflow-y-auto">${list}</div></div>`);
+      } else if (type === 'received_shops') {
+        const list = [...state.transactions].reverse().filter(tx => tx.type === 'sale' || tx.type === 'payment_in').slice(0, 8);
+        const rows = list.length ? list.map(tx => `<div class="p-2.5 rounded-xl bg-stone-50 dark:bg-espresso-800 flex items-center justify-between gap-2"><div class="min-w-0"><div class="font-bold truncate">${escapeHTML(tx.partyName)}</div><div class="text-[11px] text-stone-500">${tx.date} • ${tx.id}</div></div><div class="flex items-center gap-2 shrink-0"><b class="text-emerald-600 tabular-nums">+${fmtRs(tx.paid)}</b><button type="button" onclick="closeModal();printTransactionBill('${tx.id}')" class="px-2 py-1 rounded bg-amber-100 text-[10px] font-bold">Bill</button></div></div>`).join('') : `<p class="text-center text-stone-400 py-6">තවම මුදල් ලැබීම් නැත.</p>`;
+        openModal('💰 කඩවල් වලින් ලැබුණු මුදල්', `<div class="space-y-3 text-xs"><div class="p-3 rounded-xl bg-teal-50 border border-teal-200 flex justify-between items-center"><span class="font-bold text-teal-800">මුළු ලැබීම්</span><span class="text-xl font-extrabold text-teal-700 tabular-nums">${fmtRs(m.receivedShops)}</span></div><div class="space-y-2 max-h-64 overflow-y-auto">${rows}</div></div>`);
+      } else {
+        const owing = state.customers.filter(c => c.balance > 0).sort((a, b) => b.balance - a.balance);
+        const rows = owing.length ? owing.map(c => `<div class="p-3 rounded-xl border border-rose-200/80 bg-rose-50/40 dark:bg-rose-950/20 flex items-center justify-between gap-2"><div class="min-w-0"><div class="font-bold truncate">${escapeHTML(c.name)}</div><div class="text-[11px] text-stone-500">${escapeHTML(c.town)} • ${escapeHTML(c.phone)}</div></div><div class="flex items-center gap-1.5 shrink-0"><b class="text-rose-600 tabular-nums mr-1">${fmtRs(c.balance)}</b><button type="button" onclick="sendWaReminder('${c.id}')" class="p-1.5 rounded-lg bg-green-500 text-white" title="WhatsApp"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i></button><button type="button" onclick="closeModal();openSettleModal('customer','${c.id}')" class="px-2.5 py-1.5 rounded-lg btn-vivid-emerald text-[11px] font-bold">Collect</button></div></div>`).join('') : `<p class="text-center text-stone-400 py-6">${t('noDueMsg')}</p>`;
+        openModal('⏰ අයකරගත යුතු ණය විස්තර', `<div class="space-y-3 text-xs"><div class="p-3 rounded-xl bg-rose-50 border border-rose-200 flex justify-between items-center"><span class="font-bold text-rose-800">මුළු හිඟ ණය (${m.shopsWithDue} කඩ)</span><span class="text-xl font-extrabold text-rose-600 tabular-nums">${fmtRs(m.unpaidShopCredit)}</span></div><div class="space-y-2 max-h-64 overflow-y-auto">${rows}</div></div>`);
+      }
     };
 
     const CARD_PALETTES = [
@@ -1309,27 +1501,81 @@
       if (prevVal && state.customers.some(c => c.id === prevVal)) sel.value = prevVal;
       const q = document.getElementById('pos-search-input').value.trim().toLowerCase();
       const filtered = state.products.filter(p => (posFilter === 'all' || p.unit === posFilter) && (!q || p.name.toLowerCase().includes(q) || (p.nameSi || '').toLowerCase().includes(q)));
+      updatePosShopInfo();
       document.getElementById('pos-product-grid').innerHTML = filtered.length ? filtered.map((p, idx) => {
         const pal = CARD_PALETTES[idx % CARD_PALETTES.length];
-        return `<button onclick="addToCart('${p.id}')" ${p.stock <= 0 ? 'disabled' : ''} class="group text-left ${pal.bg} rounded-xl border ${pal.ring} overflow-hidden flex flex-col justify-between disabled:opacity-40"><div class="h-1.5 w-full bg-gradient-to-r ${pal.bar}"></div><div class="p-2.5 space-y-2 w-full"><div class="flex justify-between text-[10px] font-bold"><span>${p.unit.toUpperCase()}</span><span>${fmtNum(p.stock)} ${p.unit}</span></div><div class="font-bold text-xs truncate">${prodName(p)}</div><div class="text-xs font-extrabold ${pal.price} tabular-nums">${fmtRs(p.sellRate)}</div></div></button>`;
-      }).join('') : `<div class="col-span-full py-10 text-center text-xs text-stone-400 border border-dashed rounded-xl">තවම කුරුඳු වර්ග එක් කර නැත.</div>`;
+        const inCart = posCart.find(i => i.productId === p.id);
+        const isLow = p.stock > 0 && p.stock <= p.minStock;
+        return `<button type="button" onclick="addToCart('${p.id}')" ${p.stock <= 0 ? 'disabled' : ''} class="relative group text-left ${pal.bg} rounded-xl border border-stone-200/80 dark:border-espresso-700 ${pal.ring} ${inCart ? 'pos-card-selected' : ''} overflow-hidden flex flex-col justify-between disabled:opacity-40 transition-all hover:-translate-y-0.5 active:scale-95"><div class="h-1.5 w-full bg-gradient-to-r ${pal.bar}"></div>${inCart ? `<span class="absolute top-2.5 right-2 px-1.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold shadow-sm tabular-nums">×${fmtNum(inCart.qty, 2)}</span>` : ''}<div class="p-2.5 space-y-2 w-full"><div class="flex justify-between text-[10px] font-bold"><span class="px-1.5 py-0.5 rounded ${pal.badge}">${p.unit.toUpperCase()}</span><span class="${isLow ? 'text-rose-600 pulse-soft' : 'text-stone-500 dark:text-stone-400'}">${fmtNum(p.stock)} ${p.unit}</span></div><div class="font-bold text-xs truncate text-stone-900 dark:text-white">${escapeHTML(prodName(p))}</div><div class="flex items-center justify-between"><span class="text-xs font-extrabold ${pal.price} tabular-nums">${fmtRs(p.sellRate)}</span><span class="text-[10px] font-bold text-stone-400 group-hover:text-emerald-600">+ Add</span></div></div></button>`;
+      }).join('') : `<div class="col-span-full py-10 text-center text-xs text-stone-400 border border-dashed rounded-xl">කුරුඳු වර්ග හමු නොවීය.</div>`;
       renderCart();
     }
+    function updatePosShopInfo() {
+      const box = document.getElementById('pos-selected-shop-info');
+      const sel = document.getElementById('pos-customer-select');
+      if (!box || !sel) return;
+      const cust = state.customers.find(c => c.id === sel.value);
+      if (cust && cust.balance > 0) {
+        box.classList.remove('hidden');
+        box.innerHTML = `<span>⚠️ පෙර හිඟ ණය: <b>${fmtRs(cust.balance)}</b></span><button type="button" onclick="openSettleModal('customer','${cust.id}')" class="underline font-extrabold">අයකරන්න</button>`;
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+    window.stepCartQty = function(productId, delta) {
+      const p = state.products.find(x => x.id === productId), item = posCart.find(i => i.productId === productId);
+      if (!p || !item) return;
+      const next = Number((item.qty + delta).toFixed(3));
+      if (next <= 0) { posCart = posCart.filter(i => i.productId !== productId); }
+      else { item.qty = Math.min(p.stock, next); }
+      renderPOS();
+    };
     window.addToCart = function(productId) {
       const p = state.products.find(x => x.id === productId); if (!p || p.stock <= 0) return;
       const existing = posCart.find(i => i.productId === productId), step = p.unit === 'kg' ? 1 : 5;
-      if (existing) existing.qty = Math.min(p.stock, Number((existing.qty + step).toFixed(2)));
+      if (existing) existing.qty = Math.min(p.stock, Number((existing.qty + step).toFixed(3)));
       else posCart.push({ productId, name: prodName(p), unit: p.unit, qty: Math.min(step, p.stock), rate: p.sellRate });
-      renderCart();
+      renderPOS();
     };
-    window.updateCartQty = function(productId, val) { const p = state.products.find(x => x.id === productId), item = posCart.find(i => i.productId === productId); if (!p || !item) return; item.qty = Math.max(0, Math.min(p.stock, Number(val) || 0)); updateCartTotals(true); };
-    window.updateCartRate = function(productId, val) { const item = posCart.find(i => i.productId === productId); if (!item) return; item.rate = Math.max(0, Number(val) || 0); updateCartTotals(true); };
+    window.updateCartQty = function(productId, val) { const p = state.products.find(x => x.id === productId), item = posCart.find(i => i.productId === productId); if (!p || !item) return; item.qty = Math.max(0, Math.min(p.stock, Number(val) || 0)); const lineEl = document.getElementById(`cart-line-${productId}`); if (lineEl) lineEl.textContent = fmtRs(item.qty * item.rate); updateCartTotals(true); };
+    window.updateCartRate = function(productId, val) { const item = posCart.find(i => i.productId === productId); if (!item) return; item.rate = Math.max(0, Number(val) || 0); const lineEl = document.getElementById(`cart-line-${productId}`); if (lineEl) lineEl.textContent = fmtRs(item.qty * item.rate); updateCartTotals(true); };
     window.removeCartItem = function(productId) { posCart = posCart.filter(i => i.productId !== productId); renderCart(); };
     function renderCart() {
       const container = document.getElementById('pos-cart-items');
       if (!posCart.length) { container.innerHTML = `<div class="py-8 text-center text-xs text-stone-400 border border-dashed rounded-xl px-4">${t('emptyCart')}</div>`; }
       else {
-        container.innerHTML = posCart.map(item => `<div class="p-3 rounded-xl bg-amber-50/60 dark:bg-espresso-800 border flex items-center justify-between gap-2 text-xs"><div class="min-w-0 flex-1"><div class="font-bold truncate">${item.name}</div><div class="text-[11px] text-stone-500 tabular-nums">${fmtRs(item.rate)} / ${item.unit}</div></div><div class="flex items-center gap-1.5"><input type="number" step="0.5" min="0" value="${item.qty}" oninput="updateCartQty('${item.productId}', this.value)" class="w-16 text-center px-1.5 py-1 rounded-lg border bg-white dark:bg-espresso-900 font-bold tabular-nums" /><button onclick="removeCartItem('${item.productId}')" class="p-1 text-rose-500"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></div></div>`).join('');
+        container.innerHTML = posCart.map(item => {
+          const isKg = item.unit === 'kg';
+          const totalG = Math.round(item.qty * 1000);
+          const kgVal = Math.floor(totalG / 1000);
+          const gVal = totalG % 1000;
+          return `<div class="p-3 rounded-xl bg-amber-50/60 dark:bg-espresso-800 border border-amber-200/70 dark:border-espresso-700 space-y-2 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-extrabold truncate text-stone-900 dark:text-white">${escapeHTML(item.name)}</div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span id="cart-line-${item.productId}" class="font-extrabold text-emerald-700 dark:text-emerald-300 tabular-nums">${fmtRs(item.qty * item.rate)}</span>
+                <button type="button" onclick="removeCartItem('${item.productId}')" class="p-1 rounded-lg text-rose-500 hover:bg-rose-100 dark:hover:bg-rose-900/40"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              ${isKg ? `<div class="flex items-center gap-1">
+                <button type="button" onclick="stepCartQty('${item.productId}', -0.5)" class="w-6 h-6 rounded-md bg-white dark:bg-espresso-900 border font-bold hover:bg-amber-100">−</button>
+                <div class="relative"><input id="cart-kg-${item.productId}" type="number" min="0" value="${kgVal}" oninput="updateCartKgG('${item.productId}')" class="w-12 text-center pr-4 pl-1 py-1 rounded-lg border bg-white dark:bg-espresso-900 font-bold tabular-nums" /><span class="absolute right-1 top-1/2 -translate-y-1/2 text-[9px] text-stone-400 font-bold">kg</span></div>
+                <div class="relative"><input id="cart-g-${item.productId}" type="number" min="0" max="999" value="${gVal}" oninput="updateCartKgG('${item.productId}')" class="w-14 text-center pr-3 pl-1 py-1 rounded-lg border bg-white dark:bg-espresso-900 font-bold tabular-nums" /><span class="absolute right-1 top-1/2 -translate-y-1/2 text-[9px] text-stone-400 font-bold">g</span></div>
+                <button type="button" onclick="stepCartQty('${item.productId}', 0.5)" class="w-6 h-6 rounded-md bg-white dark:bg-espresso-900 border font-bold hover:bg-amber-100">+</button>
+              </div>` : `<div class="flex items-center gap-1">
+                <button type="button" onclick="stepCartQty('${item.productId}', -1)" class="w-6 h-6 rounded-md bg-white dark:bg-espresso-900 border font-bold hover:bg-amber-100">−</button>
+                <input type="number" step="1" min="0" value="${item.qty}" oninput="updateCartQty('${item.productId}', this.value)" class="w-14 text-center px-1.5 py-1 rounded-lg border bg-white dark:bg-espresso-900 font-bold tabular-nums" />
+                <button type="button" onclick="stepCartQty('${item.productId}', 1)" class="w-6 h-6 rounded-md bg-white dark:bg-espresso-900 border font-bold hover:bg-amber-100">+</button>
+                <span class="text-[10px] font-bold text-stone-400">${item.unit}</span>
+              </div>`}
+              <div class="flex items-center gap-1 text-[11px]">
+                <span class="text-stone-400">@</span>
+                <input type="number" min="0" value="${item.rate}" oninput="updateCartRate('${item.productId}', this.value)" class="w-20 text-right px-2 py-1 rounded-lg border bg-white dark:bg-espresso-900 font-bold tabular-nums" />
+              </div>
+            </div>
+          </div>`;
+        }).join('');
         if (window.lucide) lucide.createIcons();
       }
       updateCartTotals(true);
@@ -1365,7 +1611,7 @@
       const tx = { id: 'INV-' + (100 + state.transactions.length + 1), date: todayISO(), type: 'sale', partyId: customer.id, partyName: customer.name, details: validItems.map(i => `${i.name} × ${fmtWeight(i.qty, i.unit)}`).join(', '), total, paid, due, mode: due > 0 ? 'credit' : posPayMode, status: due > 0 ? 'partial' : 'paid' };
       state.transactions.push(tx); saveState();
       showReceiptModal({ tx, customer, items: validItems, subtotal, discount, total, paid, due });
-      posCart = []; renderPOS(); updateSidebarSummary(); toast('විකුණුම සාර්ථකයි!');
+      posCart = []; renderPOS(); updateSidebarSummary(); celebrate('normal'); toast('🎉 විකුණුම සාර්ථකයි!');
     }
     function showReceiptModal({ tx, customer, supplier, items, subtotal, discount = 0, total, paid, due, isPurchase = false, isCollection = false }) {
       document.getElementById('rec-brand').textContent = state.lang === 'si' ? (state.shop.nameSi || state.shop.name) : state.shop.name;
@@ -1411,9 +1657,37 @@
     }
     function renderStockTable() {
       const m = computeMetrics();
-      document.getElementById('stock-summary-kg').textContent = `${fmtNum(m.stockKg)} kg`; document.getElementById('stock-summary-pkt').textContent = `${fmtNum(m.stockPkt, 0)} pkt`;
-      document.getElementById('stock-table-body').innerHTML = state.products.length ? state.products.map(p => `<tr class="hover:bg-amber-50/40 dark:hover:bg-espresso-800/40"><td class="px-4 py-3 font-bold">${prodName(p)}</td><td class="px-4 py-3 uppercase">${p.unit}</td><td class="px-4 py-3 text-right font-extrabold tabular-nums">${fmtNum(p.stock)} ${p.unit}</td><td class="px-4 py-3 text-right tabular-nums">${fmtRs(p.buyRate)}</td><td class="px-4 py-3 text-right tabular-nums">${fmtRs(p.sellRate)}</td><td class="px-4 py-3 text-right tabular-nums">${fmtRs(p.stock * p.buyRate)}</td><td class="px-4 py-3 text-right space-x-1"><button onclick="openEditProductModal('${p.id}')" class="px-2.5 py-1 rounded-lg bg-amber-100 font-bold text-[11px]">Edit</button><button onclick="deleteProduct('${p.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 font-bold text-[11px]">Del</button></td></tr>`).join('') : `<tr><td colspan="7" class="px-4 py-8 text-center text-stone-400">තවම තොග අයිතම එක් කර නැත. ඉහත බොත්තමෙන් එක් කරන්න.</td></tr>`;
+      document.getElementById('stock-summary-kg').textContent = `${fmtNum(m.stockKg)} kg`;
+      document.getElementById('stock-summary-pkt').textContent = `${fmtNum(m.stockPkt, 0)} pkt`;
+      const q = (document.getElementById('stock-search-input')?.value || '').trim().toLowerCase();
+      const filtered = state.products.filter(p => {
+        if (stockFilter === 'kg' && p.unit !== 'kg') return false;
+        if (stockFilter === 'pkt' && p.unit !== 'pkt') return false;
+        if (stockFilter === 'low' && p.stock > p.minStock) return false;
+        if (q && !p.name.toLowerCase().includes(q) && !(p.nameSi || '').toLowerCase().includes(q)) return false;
+        return true;
+      });
+      document.getElementById('stock-table-body').innerHTML = filtered.length ? filtered.map(p => {
+        const isLow = p.stock <= p.minStock;
+        const pct = Math.min(100, Math.round((p.stock / Math.max(1, (p.minStock || 10) * 3)) * 100));
+        return `<tr class="hover:bg-amber-50/50 dark:hover:bg-espresso-800/40 transition-colors">
+          <td class="px-4 py-3"><div class="font-bold text-stone-900 dark:text-white">${escapeHTML(prodName(p))}</div><div class="progress-track mt-1 w-28"><div class="progress-fill ${isLow ? 'bg-rose-500' : 'bg-emerald-500'}" style="width:${pct}%"></div></div></td>
+          <td class="px-4 py-3 uppercase"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300">${p.unit}</span></td>
+          <td class="px-4 py-3 text-right font-extrabold tabular-nums ${isLow ? 'text-rose-600' : ''}">${fmtWeight(p.stock, p.unit)}${isLow ? ' <span class="text-[9px] px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-700 pulse-soft">LOW</span>' : ''}</td>
+          <td class="px-4 py-3 text-right tabular-nums">${fmtRs(p.buyRate)}</td>
+          <td class="px-4 py-3 text-right tabular-nums font-bold text-emerald-700 dark:text-emerald-300">${fmtRs(p.sellRate)}</td>
+          <td class="px-4 py-3 text-right tabular-nums font-semibold">${fmtRs(p.stock * p.buyRate)}</td>
+          <td class="px-4 py-3 text-right space-x-1 whitespace-nowrap">
+            <button type="button" onclick="openEditProductModal('${p.id}')" class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-900/40 text-amber-900 dark:text-amber-200 font-bold text-[11px] hover:bg-amber-200">Edit</button>
+            <button type="button" onclick="confirmDeleteProduct('${p.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-300 font-bold text-[11px] hover:bg-rose-100">Del</button>
+          </td>
+        </tr>`;
+      }).join('') : `<tr><td colspan="7" class="px-4 py-8 text-center text-stone-400">ගැළපෙන තොග අයිතම හමු නොවීය.</td></tr>`;
     }
+    window.confirmDeleteProduct = function(pid) {
+      const p = state.products.find(x => x.id === pid); if (!p) return;
+      openModal('තොග අයිතමය මකන්නද?', `<div class="space-y-4 text-xs"><p><b>${escapeHTML(prodName(p))}</b> තොග ලැයිස්තුවෙන් මකා දැමීමට ඔබට විශ්වාසද?</p><div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border">අවලංගු</button><button type="button" onclick="deleteProduct('${pid}');closeModal();" class="btn-vivid-rose px-4 py-2 rounded-xl font-bold">මකන්න</button></div></div>`);
+    };
     window.deleteProduct = function(pid) { state.products = state.products.filter(x => x.id !== pid); saveState(); renderCurrentView(); toast('මකා දැමුවා.'); };
     function openAddSupplierModal() {
       openModal(t('addSupplierBtn'), `<form id="add-sup-form" class="space-y-3 text-xs"><input id="sup-name" required placeholder="නම" class="w-full px-3 py-2 rounded-xl border" /><input id="sup-phone" required placeholder="දුරකථන" class="w-full px-3 py-2 rounded-xl border" /><input id="sup-area" required placeholder="ප්‍රදේශය" class="w-full px-3 py-2 rounded-xl border" /><div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border">Cancel</button><button type="submit" class="btn-vivid-blue px-4 py-2 rounded-xl font-bold">Save</button></div></form>`);
@@ -1439,7 +1713,7 @@
         const tx = { id: (isCust ? 'COL-' : 'OUT-') + (100 + state.transactions.length + 1), date: todayISO(), type: isCust ? 'payment_in' : 'payment_out', partyId: party.id, partyName: party.name, details: isCust ? 'ණය මුදල් අයකරගැනීම' : 'සැපයුම්කරුට ගෙවීම', total: amt, paid: amt, due: 0, mode: 'CASH', status: 'paid' };
         state.transactions.push(tx); saveState(); closeModal(); renderCurrentView();
         if (isCust) showReceiptModal({ tx, customer: party, items: [{ name: 'අද අයකරගත් ණය මුදල', amount: amt }], subtotal: amt, discount: 0, total: amt, paid: amt, due: party.balance, isCollection: true });
-        toast(isCust ? 'මුදල් අයකරගැනීම සාර්ථකයි!' : 'ගෙවීම සාර්ථකයි!');
+        celebrate('normal'); toast(isCust ? '🎉 මුදල් අයකරගැනීම සාර්ථකයි!' : 'ගෙවීම සාර්ථකයි!');
       });
     };
     function renderCreditsView() {
@@ -1451,14 +1725,86 @@
     }
     function renderSuppliersView() {
       const q = (document.getElementById('supplier-search')?.value || '').trim().toLowerCase();
-      const filtered = state.suppliers.filter(s => !q || s.name.toLowerCase().includes(q));
-      document.getElementById('suppliers-grid').innerHTML = filtered.length ? filtered.map(s => `<div class="glass-panel rounded-2xl p-4 border space-y-2"><div class="font-extrabold text-sm">${escapeHTML(s.name)}</div><div class="text-xs text-stone-500">${escapeHTML(s.area)} • ${escapeHTML(s.phone)}</div><div class="text-xs font-bold text-amber-600 tabular-nums">Balance: ${fmtRs(s.balance)}</div></div>`).join('') : `<div class="col-span-full py-10 text-center text-xs text-stone-400 glass-panel rounded-2xl border border-dashed">තවම සැපයුම්කරුවන් එක් කර නැත.</div>`;
+      const filtered = state.suppliers.filter(s => !q || s.name.toLowerCase().includes(q) || (s.area || '').toLowerCase().includes(q));
+      document.getElementById('suppliers-grid').innerHTML = filtered.length ? filtered.map(s => {
+        const initials = (s.name || 'S').slice(0, 2).toUpperCase();
+        const hasDue = (Number(s.balance) || 0) > 0;
+        return `<div class="glass-panel rounded-2xl p-4 border border-blue-200/70 dark:border-espresso-700 hover:shadow-lg transition-all space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0 shadow-sm">${escapeHTML(initials)}</div>
+              <div class="min-w-0"><div class="font-extrabold text-sm truncate text-stone-900 dark:text-white">${escapeHTML(s.name)}</div><div class="text-[11px] text-stone-500 truncate">${escapeHTML(s.area)} • ${escapeHTML(s.phone)}</div></div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${hasDue ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-700'}">${hasDue ? 'හිඟයි' : 'ගෙවා ඇත'}</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-[11px] bg-stone-50/80 dark:bg-espresso-800/70 rounded-xl p-2.5">
+            <div><span class="text-stone-400 block">ගෙවූ මුදල</span><b class="text-emerald-700 dark:text-emerald-300 tabular-nums">${fmtRs(s.totalPaid)}</b></div>
+            <div><span class="text-stone-400 block">ගෙවීමට ඇත</span><b class="${hasDue ? 'text-amber-600' : 'text-stone-500'} tabular-nums">${fmtRs(s.balance)}</b></div>
+          </div>
+          <div class="flex items-center gap-1.5 pt-1">
+            ${hasDue ? `<button type="button" onclick="openSettleModal('supplier','${s.id}')" class="flex-1 py-1.5 rounded-lg btn-vivid-blue text-[11px] font-bold">Pay</button>` : `<button type="button" onclick="switchTab('purchase');const sel=document.getElementById('pur-supplier');if(sel)sel.value='${s.id}';" class="flex-1 py-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 text-[11px] font-bold">Buy →</button>`}
+            <button type="button" onclick="openEditPartyModal('supplier','${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-stone-100 dark:bg-espresso-800 text-[11px] font-bold hover:bg-amber-100">Edit</button>
+            <button type="button" onclick="deleteParty('supplier','${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-600 text-[11px] font-bold hover:bg-rose-100">Del</button>
+          </div>
+        </div>`;
+      }).join('') : `<div class="col-span-full py-10 text-center text-xs text-stone-400 glass-panel rounded-2xl border border-dashed">තවම සැපයුම්කරුවන් එක් කර නැත.</div>`;
     }
     function renderCustomersView() {
       const q = (document.getElementById('customer-search')?.value || '').trim().toLowerCase();
-      const filtered = state.customers.filter(c => !q || c.name.toLowerCase().includes(q));
-      document.getElementById('customers-grid').innerHTML = filtered.length ? filtered.map(c => `<div class="glass-panel rounded-2xl p-4 border space-y-2"><div class="font-extrabold text-sm">${escapeHTML(c.name)}</div><div class="text-xs text-stone-500">${escapeHTML(c.town)} • ${escapeHTML(c.phone)}</div><div class="text-xs font-bold text-rose-600 tabular-nums">Due: ${fmtRs(c.balance)}</div></div>`).join('') : `<div class="col-span-full py-10 text-center text-xs text-stone-400 glass-panel rounded-2xl border border-dashed">තවම කඩවල් එක් කර නැත.</div>`;
+      const filtered = state.customers.filter(c => !q || c.name.toLowerCase().includes(q) || (c.town || '').toLowerCase().includes(q));
+      document.getElementById('customers-grid').innerHTML = filtered.length ? filtered.map(c => {
+        const initials = (c.name || 'C').slice(0, 2).toUpperCase();
+        const hasDue = (Number(c.balance) || 0) > 0;
+        return `<div class="glass-panel rounded-2xl p-4 border border-teal-200/70 dark:border-espresso-700 hover:shadow-lg transition-all space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0 shadow-sm">${escapeHTML(initials)}</div>
+              <div class="min-w-0"><div class="font-extrabold text-sm truncate text-stone-900 dark:text-white">${escapeHTML(c.name)}</div><div class="text-[11px] text-stone-500 truncate">${escapeHTML(c.town)} • ${escapeHTML(c.phone)}</div></div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${hasDue ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${hasDue ? 'ණයයි' : 'Clear'}</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-[11px] bg-stone-50/80 dark:bg-espresso-800/70 rounded-xl p-2.5">
+            <div><span class="text-stone-400 block">මුළු විකුණුම්</span><b class="text-stone-800 dark:text-stone-200 tabular-nums">${fmtRs(c.totalBought)}</b></div>
+            <div><span class="text-stone-400 block">හිඟ ණය</span><b class="${hasDue ? 'text-rose-600' : 'text-emerald-600'} tabular-nums">${fmtRs(c.balance)}</b></div>
+          </div>
+          <div class="flex items-center gap-1.5 pt-1">
+            ${hasDue ? `<button type="button" onclick="openSettleModal('customer','${c.id}')" class="flex-1 py-1.5 rounded-lg btn-vivid-emerald text-[11px] font-bold">Collect</button><button type="button" onclick="sendWaReminder('${c.id}')" class="p-1.5 rounded-lg bg-green-500 text-white" title="WhatsApp"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i></button>` : `<button type="button" onclick="switchTab('pos');const sel=document.getElementById('pos-customer-select');if(sel){sel.value='${c.id}';updatePosShopInfo();}" class="flex-1 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">New Bill →</button>`}
+            <button type="button" onclick="openEditPartyModal('customer','${c.id}')" class="px-2.5 py-1.5 rounded-lg bg-stone-100 dark:bg-espresso-800 text-[11px] font-bold hover:bg-amber-100">Edit</button>
+            <button type="button" onclick="deleteParty('customer','${c.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-600 text-[11px] font-bold hover:bg-rose-100">Del</button>
+          </div>
+        </div>`;
+      }).join('') : `<div class="col-span-full py-10 text-center text-xs text-stone-400 glass-panel rounded-2xl border border-dashed">තවම කඩවල් එක් කර නැත.</div>`;
     }
+    window.openEditPartyModal = function(kind, id) {
+      const isCust = kind === 'customer';
+      const arr = isCust ? state.customers : state.suppliers;
+      const party = arr.find(x => x.id === id); if (!party) return;
+      openModal(isCust ? 'කඩය සංස්කරණය කරන්න' : 'සැපයුම්කරු සංස්කරණය කරන්න', `<form id="edit-party-form" class="space-y-3 text-xs">
+        <input id="ep-name" required value="${escapeHTML(party.name)}" placeholder="නම" class="w-full px-3 py-2 rounded-xl border" />
+        <input id="ep-phone" required value="${escapeHTML(party.phone)}" placeholder="දුරකථන" class="w-full px-3 py-2 rounded-xl border" />
+        <input id="ep-loc" required value="${escapeHTML(isCust ? party.town : party.area)}" placeholder="${isCust ? 'නගරය' : 'ප්‍රදේශය'}" class="w-full px-3 py-2 rounded-xl border" />
+        <div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border">Cancel</button><button type="submit" class="btn-vivid-amber px-4 py-2 rounded-xl font-bold">Update</button></div>
+      </form>`);
+      document.getElementById('edit-party-form').addEventListener('submit', e => {
+        e.preventDefault();
+        party.name = document.getElementById('ep-name').value.trim();
+        party.phone = document.getElementById('ep-phone').value.trim();
+        if (isCust) party.town = document.getElementById('ep-loc').value.trim();
+        else party.area = document.getElementById('ep-loc').value.trim();
+        saveState(); closeModal(); renderCurrentView(); toast('තොරතුරු යාවත්කාලීන කළා!');
+      });
+    };
+    window.deleteParty = function(kind, id) {
+      const isCust = kind === 'customer';
+      const arr = isCust ? state.customers : state.suppliers;
+      const party = arr.find(x => x.id === id); if (!party) return;
+      openModal('මකා දමන්නද?', `<div class="space-y-4 text-xs"><p><b>${escapeHTML(party.name)}</b> ඉවත් කිරීමට ඔබට විශ්වාසද?</p><div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border">අවලංගු</button><button type="button" id="confirm-del-party-btn" class="btn-vivid-rose px-4 py-2 rounded-xl font-bold">මකන්න</button></div></div>`);
+      document.getElementById('confirm-del-party-btn').addEventListener('click', () => {
+        if (isCust) state.customers = state.customers.filter(x => x.id !== id);
+        else state.suppliers = state.suppliers.filter(x => x.id !== id);
+        saveState(); closeModal(); renderCurrentView(); toast('මකා දැමුවා.');
+      });
+    };
     function renderReportsView() {
       const m = computeMetrics();
       document.getElementById('rep-total-sales').textContent = fmtRs(m.totalSalesBilled); document.getElementById('rep-total-purchases').textContent = fmtRs(m.totalPurchasesBilled);
@@ -1480,8 +1826,54 @@
     }
     function renderAdvancedView() {
       const m = computeMetrics();
-      document.getElementById('adv-sales-paid').textContent = fmtRs(m.receivedShops); document.getElementById('adv-purchase-paid').textContent = fmtRs(m.paidSuppliers);
-      document.getElementById('adv-customer-due').textContent = fmtRs(m.unpaidShopCredit); document.getElementById('adv-supplier-due').textContent = fmtRs(m.pendingSupplierPay);
+      document.getElementById('adv-sales-paid').textContent = fmtRs(m.receivedShops);
+      document.getElementById('adv-purchase-paid').textContent = fmtRs(m.paidSuppliers);
+      document.getElementById('adv-customer-due').textContent = fmtRs(m.unpaidShopCredit);
+      document.getElementById('adv-supplier-due').textContent = fmtRs(m.pendingSupplierPay);
+
+      // 1. Low Stock Health Monitor
+      const lowItems = state.products.filter(p => p.stock <= p.minStock);
+      const lowBadge = document.getElementById('adv-low-count');
+      if (lowBadge) lowBadge.textContent = `${lowItems.length} alert${lowItems.length === 1 ? '' : 's'}`;
+      const lowEl = document.getElementById('adv-low-list');
+      if (lowEl) {
+        lowEl.innerHTML = lowItems.length ? lowItems.map(p => `<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/70 text-xs">
+          <div class="min-w-0"><div class="font-bold truncate">${escapeHTML(prodName(p))}</div><div class="text-[11px] text-rose-600 font-semibold">ඉතිරි: ${fmtWeight(p.stock, p.unit)} (අවම: ${p.minStock})</div></div>
+          <button type="button" onclick="switchTab('purchase');const sel=document.getElementById('pur-product');if(sel){sel.value='${p.id}';syncPurchaseRate();}" class="px-2.5 py-1 rounded-lg btn-vivid-amber text-[10px] font-bold shrink-0">Restock</button>
+        </div>`).join('') : `<p class="text-xs text-emerald-600 font-semibold">✅ සියලුම තොග සෞඛ්‍ය සම්පන්නයි!</p>`;
+      }
+
+      // 2. Combined Outstanding Balances
+      const duesEl = document.getElementById('adv-dues-list');
+      if (duesEl) {
+        const combined = [
+          ...state.customers.filter(c => c.balance > 0).map(c => ({ kind: 'customer', id: c.id, name: c.name, bal: c.balance })),
+          ...state.suppliers.filter(s => s.balance > 0).map(s => ({ kind: 'supplier', id: s.id, name: s.name, bal: s.balance }))
+        ].sort((a, b) => b.bal - a.bal).slice(0, 6);
+        duesEl.innerHTML = combined.length ? combined.map(x => `<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-stone-50 dark:bg-espresso-800 text-xs">
+          <div class="min-w-0"><div class="font-bold truncate">${escapeHTML(x.name)}</div><div class="text-[10px] ${x.kind === 'customer' ? 'text-rose-600' : 'text-amber-600'}">${x.kind === 'customer' ? 'අයකරගත යුතු' : 'ගෙවිය යුතු'}</div></div>
+          <div class="flex items-center gap-2 shrink-0"><b class="tabular-nums">${fmtRs(x.bal)}</b><button type="button" onclick="openSettleModal('${x.kind}','${x.id}')" class="px-2 py-1 rounded-lg ${x.kind === 'customer' ? 'bg-emerald-600' : 'bg-blue-600'} text-white text-[10px] font-bold">${x.kind === 'customer' ? 'Collect' : 'Pay'}</button></div>
+        </div>`).join('') : `<p class="text-xs text-stone-400">හිඟ ශේෂ නොමැත.</p>`;
+      }
+
+      // 3. Top Selling Grades (by sale value parsed from products or stock value)
+      const topProdEl = document.getElementById('adv-top-products');
+      if (topProdEl) {
+        const ranked = [...state.products].sort((a, b) => (b.stock * b.sellRate) - (a.stock * a.sellRate)).slice(0, 5);
+        const maxVal = Math.max(1, ...ranked.map(p => p.stock * p.sellRate));
+        topProdEl.innerHTML = ranked.length ? ranked.map((p, i) => {
+          const val = p.stock * p.sellRate;
+          return `<div class="space-y-1 text-xs"><div class="flex justify-between"><span class="font-bold">${i + 1}. ${escapeHTML(prodName(p))}</span><span class="tabular-nums font-semibold">${fmtRs(val)}</span></div><div class="progress-track"><div class="progress-fill bg-gradient-to-r from-emerald-500 to-teal-500" style="width:${Math.round((val/maxVal)*100)}%"></div></div></div>`;
+        }).join('') : `<p class="text-xs text-stone-400">තවම නිෂ්පාදන දත්ත නැත.</p>`;
+      }
+
+      // 4. Top Wholesale Shops
+      const topShopsEl = document.getElementById('adv-top-shops');
+      if (topShopsEl) {
+        const rankedShops = [...state.customers].sort((a, b) => (b.totalBought || 0) - (a.totalBought || 0)).slice(0, 5);
+        const maxShop = Math.max(1, ...rankedShops.map(c => c.totalBought || 0));
+        topShopsEl.innerHTML = rankedShops.length ? rankedShops.map((c, i) => `<div class="space-y-1 text-xs"><div class="flex justify-between"><span class="font-bold">${i + 1}. ${escapeHTML(c.name)}</span><span class="tabular-nums font-semibold">${fmtRs(c.totalBought)}</span></div><div class="progress-track"><div class="progress-fill bg-gradient-to-r from-teal-500 to-cyan-500" style="width:${Math.round(((c.totalBought||0)/maxShop)*100)}%"></div></div></div>`).join('') : `<p class="text-xs text-stone-400">තවම කඩවල් දත්ත නැත.</p>`;
+      }
       renderUltimateTools();
     }
     function renderUltimateTools() {
@@ -1522,7 +1914,95 @@
       openModal('Shop Settings', `<form id="shop-settings-form" class="space-y-3 text-xs"><input id="set-shop-name" value="${state.shop.name || ''}" placeholder="Shop Name (EN)" class="w-full px-3 py-2 rounded-xl border" /><input id="set-shop-name-si" value="${state.shop.nameSi || ''}" placeholder="කඩයේ නම (සිංහල)" class="w-full px-3 py-2 rounded-xl border" /><input id="set-shop-address" value="${state.shop.address || ''}" placeholder="Address" class="w-full px-3 py-2 rounded-xl border" /><input id="set-shop-phone" value="${state.shop.phone || ''}" placeholder="Phone" class="w-full px-3 py-2 rounded-xl border" /><div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border">Cancel</button><button type="submit" class="btn-vivid-amber px-4 py-2 rounded-xl font-bold">Save</button></div></form>`);
       document.getElementById('shop-settings-form').addEventListener('submit', e => { e.preventDefault(); state.shop.name = document.getElementById('set-shop-name').value.trim(); state.shop.nameSi = document.getElementById('set-shop-name-si').value.trim(); state.shop.address = document.getElementById('set-shop-address').value.trim(); state.shop.phone = document.getElementById('set-shop-phone').value.trim(); saveState(); closeModal(); toast('සුරැකුවා!'); });
     }
-    function openDayClosingModal() { const m = computeMetrics(); openModal('දින අවසාන ගණනය', `<div class="space-y-2 text-xs"><div class="flex justify-between"><span>Sales</span><b>${fmtRs(m.totalSalesBilled)}</b></div><div class="flex justify-between"><span>Expenses</span><b>${fmtRs(m.totalExpenses)}</b></div><div class="flex justify-between"><span>Net Cash</span><b>${fmtRs(m.netCashProfit)}</b></div></div>`); }
+    function openDayClosingModal() {
+      const today = todayISO();
+      const todayTx = state.transactions.filter(tx => tx.date === today);
+      const cashIn = todayTx.filter(tx => ['sale','payment_in'].includes(tx.type)).reduce((s, tx) => s + (Number(tx.paid) || 0), 0);
+      const cashOut = todayTx.filter(tx => ['purchase','payment_out'].includes(tx.type)).reduce((s, tx) => s + (Number(tx.paid) || 0), 0);
+      const todayExp = (state.expenses || []).filter(e => e.date === today).reduce((s, e) => s + (Number(e.amount) || 0), 0);
+      const net = cashIn - cashOut - todayExp;
+      openModal('🧾 දින අවසාන ගණනය (Today Z-Report)', `<div class="space-y-3 text-xs">
+        <div class="text-center p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/70"><div class="text-stone-500">දිනය</div><div class="text-sm font-extrabold">${today} • ගනුදෙනු ${todayTx.length}</div></div>
+        <div class="space-y-2 p-3 rounded-xl bg-stone-50 dark:bg-espresso-800">
+          <div class="flex justify-between"><span>අද මුදල් ලැබීම්</span><b class="text-emerald-600 tabular-nums">+${fmtRs(cashIn)}</b></div>
+          <div class="flex justify-between"><span>අද සැපයුම් ගෙවීම්</span><b class="text-indigo-600 tabular-nums">-${fmtRs(cashOut)}</b></div>
+          <div class="flex justify-between"><span>අද වියදම්</span><b class="text-rose-600 tabular-nums">-${fmtRs(todayExp)}</b></div>
+          <div class="flex justify-between pt-2 border-t text-sm font-extrabold"><span>ශුද්ධ අද මුදල්</span><span class="${net >= 0 ? 'text-emerald-600' : 'text-rose-600'} tabular-nums">${fmtRs(net)}</span></div>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-xl border font-bold">වසන්න</button>
+          <button type="button" onclick="closeModal();printUltimateSummary()" class="flex-1 py-2.5 rounded-xl btn-vivid-emerald font-bold">🖨️ Print Z-Report</button>
+        </div>
+      </div>`);
+    }
+
+    window.openQuickSearchModal = function() {
+      openModal('🔍 ඉක්මන් සෙවීම (Quick Jump)', `<div class="space-y-3 text-xs">
+        <input id="qs-input" type="text" autofocus placeholder="කුරුඳු වර්ගය, කඩය, සැපයුම්කරු හෝ INV අංකය..." class="w-full px-3.5 py-2.5 rounded-xl border border-amber-300 bg-amber-50/40 dark:bg-espresso-800 font-semibold" />
+        <div id="qs-results" class="space-y-1.5 max-h-72 overflow-y-auto"></div>
+      </div>`);
+      const inp = document.getElementById('qs-input');
+      const res = document.getElementById('qs-results');
+      const render = () => {
+        const q = (inp.value || '').trim().toLowerCase();
+        const items = [];
+        state.products.filter(p => !q || p.name.toLowerCase().includes(q) || (p.nameSi || '').toLowerCase().includes(q)).slice(0, 4).forEach(p => {
+          items.push({ label: prodName(p), sub: `Stock • ${fmtWeight(p.stock, p.unit)}`, act: `closeModal();switchTab('stock');` });
+        });
+        state.customers.filter(c => !q || c.name.toLowerCase().includes(q) || (c.town || '').toLowerCase().includes(q)).slice(0, 4).forEach(c => {
+          items.push({ label: c.name, sub: `Shop • Due: ${fmtRs(c.balance)}`, act: `closeModal();switchTab('customers');` });
+        });
+        state.suppliers.filter(s => !q || s.name.toLowerCase().includes(q) || (s.area || '').toLowerCase().includes(q)).slice(0, 4).forEach(s => {
+          items.push({ label: s.name, sub: `Supplier • Bal: ${fmtRs(s.balance)}`, act: `closeModal();switchTab('suppliers');` });
+        });
+        state.transactions.filter(t => q && (t.id.toLowerCase().includes(q) || t.partyName.toLowerCase().includes(q))).slice(-4).reverse().forEach(t => {
+          items.push({ label: `${t.id} — ${t.partyName}`, sub: `${t.date} • ${fmtRs(t.total)}`, act: `closeModal();printTransactionBill('${t.id}');` });
+        });
+        res.innerHTML = items.length ? items.map(it => `<button type="button" onclick="${it.act}" class="w-full text-left px-3 py-2 rounded-xl hover:bg-amber-50 dark:hover:bg-espresso-800 border border-transparent hover:border-amber-200 flex items-center justify-between"><span class="font-bold truncate">${escapeHTML(it.label)}</span><span class="text-[11px] text-stone-500 shrink-0 ml-2">${escapeHTML(it.sub)}</span></button>`).join('') : `<p class="text-center text-stone-400 py-5">ප්‍රතිඵල හමු නොවීය.</p>`;
+      };
+      inp.addEventListener('input', render);
+      render();
+      setTimeout(() => inp.focus(), 60);
+    };
+
+    window.loadInteractiveDemoData = function() {
+      const today = todayISO();
+      const dayAgo = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return d.toISOString().slice(0, 10); };
+      state.products = [
+        { id: 'p1', name: 'Alba Quills', nameSi: 'ඇල්බා කුරුඳු (Alba)', unit: 'kg', stock: 42.5, buyRate: 3400, sellRate: 4100, minStock: 10 },
+        { id: 'p2', name: 'C5 Special', nameSi: 'C5 විශේෂ කුරුඳු', unit: 'kg', stock: 28, buyRate: 2850, sellRate: 3450, minStock: 12 },
+        { id: 'p3', name: 'H1 Grade', nameSi: 'H1 කුරුඳු', unit: 'kg', stock: 6, buyRate: 2100, sellRate: 2650, minStock: 10 },
+        { id: 'p4', name: '100g Retail Packet', nameSi: 'ග්‍රෑම් 100 පැකට්', unit: 'pkt', stock: 120, buyRate: 320, sellRate: 480, minStock: 25 },
+        { id: 'p5', name: '50g Powder Pack', nameSi: 'ග්‍රෑම් 50 කුඩු පැකට්', unit: 'pkt', stock: 18, buyRate: 180, sellRate: 290, minStock: 20 }
+      ];
+      state.suppliers = [
+        { id: 's1', name: 'Kamal Silva', phone: '0771234567', area: 'Matara', totalSupplied: 145000, totalPaid: 120000, balance: 25000 },
+        { id: 's2', name: 'Nimal Perera', phone: '0712345678', area: 'Galle', totalSupplied: 98000, totalPaid: 98000, balance: 0 }
+      ];
+      state.customers = [
+        { id: 'c1', name: 'Saman Stores', owner: 'Saman', phone: '0778889900', town: 'Panadura', totalBought: 164000, totalPaid: 124000, balance: 40000 },
+        { id: 'c2', name: 'Lanka Spice Mart', owner: 'Ruwan', phone: '0764445566', town: 'Colombo', totalBought: 92000, totalPaid: 77000, balance: 15000 },
+        { id: 'c3', name: 'Southern Traders', owner: 'Priya', phone: '0701122334', town: 'Kalutara', totalBought: 54000, totalPaid: 54000, balance: 0 }
+      ];
+      state.transactions = [
+        { id: 'PUR-101', date: dayAgo(3), type: 'purchase', partyId: 's1', partyName: 'Kamal Silva', details: 'ඇල්බා කුරුඳු × 30 kg', total: 102000, paid: 77000, due: 25000, mode: 'CASH', status: 'partial' },
+        { id: 'INV-102', date: dayAgo(2), type: 'sale', partyId: 'c1', partyName: 'Saman Stores', details: 'ඇල්බා කුරුඳු × 20 kg', total: 82000, paid: 42000, due: 40000, mode: 'credit', status: 'partial' },
+        { id: 'PUR-103', date: dayAgo(1), type: 'purchase', partyId: 's2', partyName: 'Nimal Perera', details: 'C5 විශේෂ කුරුඳු × 20 kg', total: 57000, paid: 57000, due: 0, mode: 'CASH', status: 'paid' },
+        { id: 'INV-104', date: today, type: 'sale', partyId: 'c2', partyName: 'Lanka Spice Mart', details: 'C5 විශේෂ × 15 kg', total: 51750, paid: 36750, due: 15000, mode: 'credit', status: 'partial' },
+        { id: 'INV-105', date: today, type: 'sale', partyId: 'c3', partyName: 'Southern Traders', details: 'ග්‍රෑම් 100 පැකට් × 50 pkt', total: 24000, paid: 24000, due: 0, mode: 'cash', status: 'paid' }
+      ];
+      state.expenses = [
+        { id: 'EXP-1', date: dayAgo(1), category: 'Transport / Fuel', note: 'ඩීසල්', amount: 4500 },
+        { id: 'EXP-2', date: today, category: 'Packing Bags', note: 'පැකින් බෑග්', amount: 2200 }
+      ];
+      state.stockMovements = [
+        { id: 'SM-1', date: today, productId: 'p1', productName: 'ඇල්බා කුරුඳු (Alba)', unit: 'kg', change: 12.5, reason: 'උදෑසන තොග එකතු කිරීම' }
+      ];
+      saveState();
+      renderCurrentView();
+      celebrate('big');
+      toast('⚡ නියැදි දත්ත පිරවූවා! Reset බොත්තමෙන් ඕනෑම වෙලාවක හිස් කළ හැක.');
+    };
 
     document.addEventListener('DOMContentLoaded', () => {
       document.querySelectorAll('.nav-item').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
@@ -1547,7 +2027,61 @@
       document.getElementById('pos-lang-toggle-btn').addEventListener('click', () => { state.lang = state.lang === 'si' ? 'en' : 'si'; saveState(); applyLanguage(); renderCurrentView(); });
       document.getElementById('pos-theme-toggle-btn').addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; saveState(); applyTheme(); });
       document.getElementById('pos-jump-bill-btn').addEventListener('click', () => { document.getElementById('pos-invoice-card').scrollIntoView({ behavior: 'smooth' }); });
-      document.querySelectorAll('.pos-pay-mode').forEach(btn => btn.addEventListener('click', () => { posPayMode = btn.dataset.mode; updateCartTotals(true); }));
+      document.querySelectorAll('.pos-pay-mode').forEach(btn => btn.addEventListener('click', () => {
+        posPayMode = btn.dataset.mode;
+        document.querySelectorAll('.pos-pay-mode').forEach(b => {
+          const active = b.dataset.mode === posPayMode;
+          b.className = active
+            ? 'pos-pay-mode px-2 py-2.5 rounded-xl text-xs font-bold border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 shadow-xs'
+            : 'pos-pay-mode px-2 py-2.5 rounded-xl text-xs font-bold border border-stone-200 dark:border-espresso-700 text-stone-600 dark:text-stone-300 hover:bg-stone-50 dark:hover:bg-espresso-800';
+        });
+        updateCartTotals(true);
+      }));
+      document.querySelectorAll('.pos-filter').forEach(btn => btn.addEventListener('click', () => {
+        posFilter = btn.dataset.filter;
+        document.querySelectorAll('.pos-filter').forEach(b => {
+          const active = b.dataset.filter === posFilter;
+          b.className = active
+            ? 'pos-filter px-3 py-1.5 rounded-xl text-[11px] font-bold bg-gradient-to-r from-cinnamon-600 to-amber-500 text-white shadow-xs'
+            : 'pos-filter px-3 py-1.5 rounded-xl text-[11px] font-bold bg-stone-100 dark:bg-espresso-800 text-stone-600 dark:text-stone-300 hover:bg-amber-50';
+        });
+        renderPOS();
+      }));
+      document.querySelectorAll('#pos-quick-cash-btns button').forEach(btn => btn.addEventListener('click', () => {
+        const subtotal = posCart.reduce((s, i) => s + (i.qty * i.rate), 0);
+        const rawDisc = Math.max(0, Number(document.getElementById('pos-discount-input').value) || 0);
+        const discMode = document.getElementById('pos-discount-mode').value;
+        const discount = discMode === 'pct' ? subtotal * (Math.min(100, rawDisc) / 100) : Math.min(subtotal, rawDisc);
+        const total = Math.max(0, subtotal - discount);
+        const paidEl = document.getElementById('pos-paid-input');
+        if (btn.dataset.cash === 'exact') paidEl.value = Math.round(total);
+        else paidEl.value = Math.round((Number(paidEl.value) || 0) + Number(btn.dataset.cash));
+        updateCartTotals(false);
+      }));
+      document.getElementById('pos-customer-select').addEventListener('change', updatePosShopInfo);
+      document.querySelectorAll('.stock-filter').forEach(btn => btn.addEventListener('click', () => {
+        stockFilter = btn.dataset.sfilter;
+        document.querySelectorAll('.stock-filter').forEach(b => {
+          const active = b.dataset.sfilter === stockFilter;
+          b.className = active
+            ? 'stock-filter px-3 py-1.5 rounded-xl text-[11px] font-bold bg-gradient-to-r from-cinnamon-600 to-amber-500 text-white shadow-xs'
+            : 'stock-filter px-3 py-1.5 rounded-xl text-[11px] font-bold bg-stone-100 dark:bg-espresso-800 text-stone-600 dark:text-stone-300';
+        });
+        renderStockTable();
+      }));
+      document.getElementById('stock-search-input')?.addEventListener('input', renderStockTable);
+      document.getElementById('quick-search-btn')?.addEventListener('click', openQuickSearchModal);
+      document.getElementById('quick-search-btn-mobile')?.addEventListener('click', openQuickSearchModal);
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          const shell = document.getElementById('app-shell');
+          if (shell && !shell.classList.contains('hidden')) { e.preventDefault(); openQuickSearchModal(); }
+        }
+        if (e.key === 'Escape') {
+          closeModal();
+          document.getElementById('receipt-overlay')?.classList.add('hidden');
+        }
+      });
       document.getElementById('pur-product').addEventListener('change', syncPurchaseRate);
       ['pur-kg', 'pur-g', 'pur-qty', 'pur-deduct-val', 'pur-deduct-mode', 'pur-rate', 'pur-paid'].forEach(id => document.getElementById(id).addEventListener('input', updatePurchasePreview));
       document.getElementById('pur-fill-full-btn').addEventListener('click', () => { const { net } = getPurchaseWeights(), rate = Number(document.getElementById('pur-rate').value) || 0; document.getElementById('pur-paid').value = Math.round(net * rate); updatePurchasePreview(); });
@@ -1581,7 +2115,16 @@
       document.getElementById('day-closing-btn').addEventListener('click', openDayClosingModal);
       document.getElementById('shop-settings-btn').addEventListener('click', openShopSettingsModal);
       document.getElementById('expense-form').addEventListener('submit', e => { e.preventDefault(); state.expenses.push({ id: 'EXP-' + Date.now(), date: todayISO(), category: document.getElementById('exp-cat').value, note: document.getElementById('exp-note').value.trim(), amount: Number(document.getElementById('exp-amount').value) || 0 }); saveState(); document.getElementById('exp-amount').value = ''; document.getElementById('exp-note').value = ''; renderExpensesView(); toast('වියදම සුරැකුවා!'); });
-      document.querySelectorAll('.credit-subtab').forEach(btn => btn.addEventListener('click', () => { creditSubTab = btn.dataset.creditTab; renderCreditsView(); }));
+      document.querySelectorAll('.credit-subtab').forEach(btn => btn.addEventListener('click', () => {
+        creditSubTab = btn.dataset.creditTab;
+        document.querySelectorAll('.credit-subtab').forEach(b => {
+          const active = b.dataset.creditTab === creditSubTab;
+          b.className = active
+            ? 'credit-subtab px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-rose-600 to-pink-600 text-white shadow-sm'
+            : 'credit-subtab px-4 py-2 rounded-xl text-xs font-bold bg-white dark:bg-espresso-800 border border-stone-200 dark:border-espresso-700 text-stone-600 dark:text-stone-300';
+        });
+        renderCreditsView();
+      }));
       document.getElementById('modal-close-btn').addEventListener('click', closeModal);
       document.getElementById('modal-overlay').addEventListener('click', e => { if (e.target.id === 'modal-overlay') closeModal(); });
       document.getElementById('rec-close-btn').addEventListener('click', () => document.getElementById('receipt-overlay').classList.add('hidden'));
@@ -1681,7 +2224,7 @@
       }
       function readUsers(){try{const v=JSON.parse(localStorage.getItem(USERS_KEY)||'null');if(Array.isArray(v))return v;}catch(e){} return [{name:'Admin',salt:'kurudhu-admin-v2',hash:hashPin(ADMIN_PIN,'kurudhu-admin-v2'),role:'admin'}];}
       function saveUsers(users){try{localStorage.setItem(USERS_KEY,JSON.stringify(users));return true;}catch(e){return false;}}
-      function showError(msg){errEl.textContent=msg;errEl.classList.remove('hidden');}
+      function showError(msg){errEl.textContent=msg;errEl.classList.remove('hidden');pinEl.classList.remove('shake-x');void pinEl.offsetWidth;pinEl.classList.add('shake-x');}
 
       function unlockApp(user){
         errEl.classList.add('hidden');
@@ -1692,25 +2235,82 @@
         if(window.lucide)window.lucide.createIcons();
       }
 
+      function renderPinStaffManager() {
+        const users = readUsers();
+        const staff = users.filter(u => u.role !== 'admin');
+        const listHtml = staff.length ? staff.map((u, idx) => `<div class="flex items-center justify-between px-3 py-2 rounded-xl bg-stone-50 dark:bg-espresso-800 border border-stone-200 dark:border-espresso-700">
+          <span class="font-bold">${escapeHTML(u.name)} <small class="text-stone-400">••••</small></span>
+          <button type="button" data-del-staff="${idx}" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 font-bold text-[11px] hover:bg-rose-100">ඉවත් කරන්න</button>
+        </div>`).join('') : `<p class="text-center text-stone-400 py-2">තවම සේවක PIN අංක සාදා නැත.</p>`;
+        openModal('🔐 Admin – සේවක PIN කළමනාකරණය', `<div class="space-y-4 text-xs">
+          <div class="space-y-1.5">${listHtml}</div>
+          <form id="add-staff-pin-form" class="p-3 rounded-xl bg-amber-50/70 dark:bg-espresso-800 border border-amber-200/80 space-y-2.5">
+            <div class="font-extrabold text-amber-900 dark:text-amber-300">+ අලුත් සේවක PIN එකක්</div>
+            <input id="staff-name-inp" required placeholder="සේවකයාගේ නම" class="w-full px-3 py-2 rounded-xl border bg-white dark:bg-espresso-900" />
+            <input id="staff-pin-inp" type="password" inputmode="numeric" required minlength="4" maxlength="8" pattern="[0-9]{4,8}" placeholder="අලුත් PIN (අංක 4–8)" class="w-full px-3 py-2 rounded-xl border bg-white dark:bg-espresso-900" />
+            <button type="submit" class="w-full py-2.5 rounded-xl btn-vivid-emerald font-bold">PIN සුරකින්න</button>
+          </form>
+        </div>`);
+        document.querySelectorAll('[data-del-staff]').forEach(btn => btn.addEventListener('click', () => {
+          const targetName = staff[Number(btn.dataset.delStaff)]?.name;
+          saveUsers(users.filter(u => u.role === 'admin' || u.name !== targetName));
+          toast(`${targetName} ඉවත් කළා.`);
+          renderPinStaffManager();
+        }));
+        document.getElementById('add-staff-pin-form').addEventListener('submit', ev => {
+          ev.preventDefault();
+          const name = document.getElementById('staff-name-inp').value.trim();
+          const pin = document.getElementById('staff-pin-inp').value.trim();
+          if (!name || !/^[0-9]{4,8}$/.test(pin)) return toast('නිවැරදි නම සහ අංක 4–8 PIN එකක් දෙන්න.', 'error');
+          if (pin === ADMIN_PIN || users.some(u => u.hash === hashPin(pin, u.salt))) return toast('මෙම PIN එක දැනටමත් භාවිතා වෙනවා.', 'error');
+          const salt = 'kurudhu-user-' + Date.now() + '-' + Math.random().toString(36).slice(2);
+          users.push({ name, salt, hash: hashPin(pin, salt), role: 'staff' });
+          if (saveUsers(users)) { toast(`${name} සඳහා PIN එක සකස් කළා!`); renderPinStaffManager(); }
+          else toast('PIN සුරැකීමට නොහැකි වුණා.', 'error');
+        });
+      }
+
       function openPinManager(){
-        const adminPin=window.prompt('Admin PIN එක ඇතුළත් කරන්න');
-        if(adminPin===null)return;
-        if(adminPin!==ADMIN_PIN){window.alert('වැරදි Admin PIN එකක්.');return;}
-        const users=readUsers();
-        const list=users.filter(u=>u.role!=='admin').map(u=>`${u.name} — PIN: ••••`).join('\n')||'තව PIN එකක් සාදා නැත.';
-        const name=window.prompt('දැනට ඇති සාමාජිකයන්:\n'+list+'\n\nඅලුත් සේවකයාගේ නම ඇතුළත් කරන්න (ඉවත් කිරීමට නම ඉදිරියේ - යොදන්න).');
-        if(name===null||!name.trim())return;
-        if(name.trim().startsWith('-')){const target=name.trim().slice(1).trim().toLowerCase();const next=users.filter(u=>u.role==='admin'||u.name.toLowerCase()!==target);saveUsers(next);window.alert('එම පරිශීලකයා ඉවත් කළා.');return;}
-        const pin=window.prompt(name.trim()+' සඳහා අලුත් PIN එකක් (අංක 4–8) ඇතුළත් කරන්න.');
-        if(pin===null)return;
-        if(!/^[0-9]{4,8}$/.test(pin)){window.alert('PIN එක අංක 4–8 අතර විය යුතුයි.');return;}
-        if(pin===ADMIN_PIN||users.some(u=>u.hash===hashPin(pin,u.salt))){window.alert('මෙම PIN එක දැනටමත් භාවිතා වෙනවා. වෙනත් PIN එකක් දෙන්න.');return;}
-        const salt='kurudhu-user-'+Date.now()+'-'+Math.random().toString(36).slice(2);
-        users.push({name:name.trim(),salt,hash:hashPin(pin,salt),role:'staff'});
-        if(saveUsers(users))window.alert(name.trim()+' සඳහා PIN එක සාර්ථකව සකස් කළා.');else window.alert('PIN සුරැකීමට නොහැකි වුණා.');
+        openModal('🔐 Admin සත්‍යාපනය', `<form id="verify-admin-pin-form" class="space-y-3 text-xs">
+          <p class="text-stone-500">සේවක PIN කළමනාකරණයට Admin PIN එක ඇතුළත් කරන්න.</p>
+          <input id="admin-verify-inp" type="password" inputmode="numeric" required placeholder="Admin PIN" class="w-full px-3 py-2.5 rounded-xl border text-center text-lg tracking-widest font-extrabold" />
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border">අවලංගු</button>
+            <button type="submit" class="btn-vivid-amber px-4 py-2 rounded-xl font-bold">තහවුරු කරන්න</button>
+          </div>
+        </form>`);
+        document.getElementById('verify-admin-pin-form').addEventListener('submit', ev => {
+          ev.preventDefault();
+          const val = document.getElementById('admin-verify-inp').value.trim();
+          if (val !== ADMIN_PIN) { toast('වැරදි Admin PIN එකක්.', 'error'); return; }
+          renderPinStaffManager();
+        });
+        setTimeout(() => document.getElementById('admin-verify-inp')?.focus(), 60);
       }
 
       manageBtn.addEventListener('click',openPinManager);
+
+      // Interactive Numeric Keypad & Show/Hide toggle
+      const toggleVisBtn = document.getElementById('toggle-pin-vis-btn');
+      if (toggleVisBtn) {
+        toggleVisBtn.addEventListener('click', () => {
+          const isPwd = pinEl.type === 'password';
+          pinEl.type = isPwd ? 'text' : 'password';
+          const eye = document.getElementById('pin-eye-icon');
+          if (eye) eye.setAttribute('data-lucide', isPwd ? 'eye-off' : 'eye');
+          if (window.lucide) lucide.createIcons();
+        });
+      }
+      document.querySelectorAll('#login-keypad button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (pinEl.disabled) return;
+          const k = btn.dataset.key;
+          if (k === 'clear') pinEl.value = '';
+          else if (k === 'back') pinEl.value = pinEl.value.slice(0, -1);
+          else if (pinEl.value.length < 8) pinEl.value += k;
+          pinEl.focus();
+        });
+      });
 
       form.addEventListener('submit',e=>{
         e.preventDefault();
