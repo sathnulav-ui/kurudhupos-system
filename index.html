@@ -2175,18 +2175,20 @@
         kurudhuAiAppend('user', question); input.value = ''; const btn = document.getElementById('kurudhu-ai-send'); btn.disabled = true; btn.textContent = 'සිතමින්...';
         try {
           const context = kurudhuAiBusinessContext();
-          const prompt = `ඔබ KURUDHU POS PRO MAX හි සිංහල ව්‍යාපාරික AI සහායකයාය. අනිවාර්ය භාෂා නියමය: ඔබගේ සම්පූර්ණ පිළිතුර සිංහල අක්ෂර (අ-෴) භාවිතයෙන් ලියන්න. ඉංග්‍රීසි වාක්‍ය හෝ ඉංග්‍රීසි භාෂාවෙන් පිළිතුරු නොදෙන්න. පරිශීලකයා English හෝ Singlish (ඉංග්‍රීසි අකුරින් සිංහල) භාවිතා කළත්, ඔහුගේ අදහස තේරුම්ගෙන සිංහල අක්ෂරයෙන් පිළිතුරු දෙන්න. අවශ්‍ය නිෂ්පාදන/තාක්ෂණික නාම පමණක් English වලින් තැබිය හැක. හඬින් කියවීමට පහසු කෙටි වාක්‍ය භාවිතා කරන්න. POS දත්ත මත පමණක් සංඛ්‍යාත්මක නිගමන දෙන්න. දත්ත නොමැති නම් එය පැහැදිලි කරන්න.\n\nPOS දත්ත: ${JSON.stringify(context)}\n\nපරිශීලක ප්‍රශ්නය: ${question}`;
-          const requestBody = {systemInstruction:{parts:[{text:'ඔබ සිංහලෙන් පමණක් පිළිතුරු දෙන සහායකයෙකි. සෑම පිළිතුරක්ම සිංහල අක්ෂරයෙන් ලියන්න. English වලින් පිළිතුරු නොදෙන්න.'}]},contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.2,maxOutputTokens:1200}};
+          const prompt = `You are the Sinhala-only business assistant inside KURUDHU POS PRO MAX. LANGUAGE IS MANDATORY: Write every user-facing sentence in natural Sinhala using Sinhala script only. Never answer in English, even when the user asks in English or Singlish. Understand English/Singlish input, but reply in Sinhala script. Keep only unavoidable product names, technical terms, and standard abbreviations in English. Use short, clear sentences suitable for text-to-speech. Use only the supplied POS data for numerical business claims; say clearly when data is unavailable.\n\nඔබ සිංහලෙන් පමණක් පිළිතුරු දිය යුතුය. ඉංග්‍රීසි වාක්‍ය ලියන්න එපා.\n\nPOS දත්ත: ${JSON.stringify(context)}\n\nපරිශීලක ප්‍රශ්නය: ${question}`;
+          const requestBody = {systemInstruction:{parts:[{text:'MANDATORY: Respond only in natural Sinhala written in Sinhala script. Do not use English sentences. Translate the meaning of English or Singlish user questions into a Sinhala answer. Keep only necessary technical names in English. ඔබ සෑම විටම සිංහල අක්ෂරයෙන් පමණක් පිළිතුරු දෙන්න.'}]},contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.15,maxOutputTokens:1200}};
           const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=' + encodeURIComponent(key);
           const response = await fetch(endpoint, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(requestBody)});
           const data = await response.json(); if (!response.ok) throw new Error(data?.error?.message || 'Gemini API request failed');
-          let answer = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('\n').trim() || 'පිළිතුරක් ලැබුණේ නැහැ.';
-          // If Gemini unexpectedly replies in English, ask it once more to convert the full answer into Sinhala.
-          const sinhalaChars = (answer.match(/[\u0D80-\u0DFF]/g) || []).length;
-          if (sinhalaChars < 8) {
-            const fixResponse = await fetch(endpoint, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({systemInstruction:{parts:[{text:'ඔබගේ කාර්යය වන්නේ දී ඇති පිළිතුරේ සියලු අදහස් රැකගෙන ස්වාභාවික සිංහල අක්ෂරයෙන් පමණක් නැවත ලිවීමයි. English වාක්‍ය නොතබන්න.'}]},contents:[{parts:[{text:'පහත පිළිතුර සම්පූර්ණයෙන් සිංහලට පරිවර්තනය කරන්න. වෙනත් කිසිවක් නොලියන්න:\n'+answer}]}],generationConfig:{temperature:0.1,maxOutputTokens:1200}})});
+          let answer = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('\n').trim() || 'කණගාටුයි, මේ ප්‍රශ්නයට පිළිතුරක් ලබාගැනීමට නොහැකි වුණා. නැවත උත්සාහ කරන්න.';
+          // Detect English-dominant replies, including answers containing only a few Sinhala words.
+          const countSinhala = s => (s.match(/[\u0D80-\u0DFF]/g) || []).length;
+          const countLatin = s => (s.match(/[A-Za-z]/g) || []).length;
+          if (countSinhala(answer) < Math.max(20, countLatin(answer) * 0.55)) {
+            const fixResponse = await fetch(endpoint, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({systemInstruction:{parts:[{text:'Translate the complete text into fluent, natural Sinhala written in Sinhala script. Preserve all facts and numbers. Output Sinhala only, no English sentences.'}]},contents:[{parts:[{text:'පහත පිළිතුරේ සියලු තොරතුරු සහ සංඛ්‍යා නොවෙනස්ව තබාගෙන සම්පූර්ණයෙන්ම ස්වාභාවික සිංහල අක්ෂරයට පරිවර්තනය කරන්න. වෙනත් කිසිවක් නොලියන්න:\n'+answer}]}],generationConfig:{temperature:0.1,maxOutputTokens:1200}})});
             const fixData = await fixResponse.json();
-            if (fixResponse.ok) { const fixed = fixData?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('\n').trim(); if (fixed && (fixed.match(/[\u0D80-\u0DFF]/g) || []).length >= 8) answer = fixed; }
+            if (fixResponse.ok) { const fixed = fixData?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('\n').trim(); if (fixed && countSinhala(fixed) >= Math.max(20, countLatin(fixed) * 0.55)) answer = fixed; else answer = 'කණගාටුයි, සිංහල පිළිතුරක් නිවැරදිව සකස් කරගැනීමට නොහැකි වුණා. කරුණාකර ප්‍රශ්නය නැවත යොමු කරන්න.'; }
+            else answer = 'කණගාටුයි, සිංහල පිළිතුරක් සකස් කිරීමේදී ගැටලුවක් ඇතිවුණා. කරුණාකර නැවත උත්සාහ කරන්න.';
           }
           kurudhuAiLastAnswer = answer; kurudhuAiAppend('ai', answer); if (speakToggle.checked) kurudhuAiSpeak(answer);
         } catch (err) { kurudhuAiAppend('ai', 'දෝෂයක් ඇතිවුණා: ' + (err.message || 'නැවත උත්සාහ කරන්න.')); }
