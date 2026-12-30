@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <script>
@@ -351,6 +352,24 @@
             </div>
           </div>
 
+          <section id="dashboard-analytics" class="premium-panel p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div><h3 class="text-sm font-extrabold text-stone-900 dark:text-white">📈 කාලසීමා අනුව ව්‍යාපාර විශ්ලේෂණය</h3><p class="mt-1 text-[11px] text-stone-500 dark:text-stone-400">දෛනික, සතිපතා සහ මාසික විකුණුම් හා වියදම්</p></div>
+              <div class="flex gap-1.5 rounded-xl bg-stone-100 dark:bg-espresso-800 p-1">
+                <button type="button" data-dashboard-period="day" class="dashboard-period px-3 py-1.5 rounded-lg text-[11px] font-bold">අද</button>
+                <button type="button" data-dashboard-period="week" class="dashboard-period px-3 py-1.5 rounded-lg text-[11px] font-bold">දින 7</button>
+                <button type="button" data-dashboard-period="month" class="dashboard-period px-3 py-1.5 rounded-lg text-[11px] font-bold">දින 30</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-5 gap-2.5">
+              <div class="rounded-xl bg-emerald-50 dark:bg-emerald-950/30 p-3"><div class="text-[10px] font-bold text-emerald-700 dark:text-emerald-300">විකුණුම්</div><div id="dash-period-sales" class="mt-1 text-sm font-extrabold tabular-nums">රු. 0</div></div>
+              <div class="rounded-xl bg-blue-50 dark:bg-blue-950/30 p-3"><div class="text-[10px] font-bold text-blue-700 dark:text-blue-300">මිලදී ගැනීම්</div><div id="dash-period-purchases" class="mt-1 text-sm font-extrabold tabular-nums">රු. 0</div></div>
+              <div class="rounded-xl bg-rose-50 dark:bg-rose-950/30 p-3"><div class="text-[10px] font-bold text-rose-700 dark:text-rose-300">වියදම්</div><div id="dash-period-expenses" class="mt-1 text-sm font-extrabold tabular-nums">රු. 0</div></div>
+              <div class="rounded-xl bg-amber-50 dark:bg-amber-950/30 p-3"><div class="text-[10px] font-bold text-amber-700 dark:text-amber-300">ශුද්ධ වෙනස</div><div id="dash-period-net" class="mt-1 text-sm font-extrabold tabular-nums">රු. 0</div></div>
+              <div class="rounded-xl bg-violet-50 dark:bg-violet-950/30 p-3 col-span-2 lg:col-span-1"><div class="text-[10px] font-bold text-violet-700 dark:text-violet-300">ගනුදෙනු ගණන</div><div id="dash-period-count" class="mt-1 text-sm font-extrabold tabular-nums">0</div></div>
+            </div>
+          </section>
+
           <div id="dashboard-quickstart" class="hidden rounded-2xl p-4 sm:p-5 bg-white/90 dark:bg-espresso-900/90 border-2 border-dashed border-amber-300 dark:border-cinnamon-700/70 shadow-sm">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -572,6 +591,7 @@
             </div>
             <div class="flex items-center gap-2 flex-wrap">
               <button type="button" onclick="openStockAdjustmentModal()" class="px-3.5 py-2 rounded-xl bg-white dark:bg-espresso-800 border border-amber-300 dark:border-espresso-600 text-amber-800 dark:text-amber-300 text-xs font-bold">± තොග වෙනස්කම්</button>
+              <button type="button" onclick="printBarcodeLabels()" class="px-3.5 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs font-bold">▥ Barcode ලේබල්</button>
               <button id="add-product-btn" class="btn-vivid-amber px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="plus" class="w-4 h-4"></i><span data-i18n="addProductBtn">නව වර්ගයක් එක් කරන්න</span></button>
             </div>
           </div>
@@ -1286,8 +1306,27 @@
     /* ============================================================
      *  DASHBOARD & CHARTS (FIX #3: SUBTRACT EXPENSES IN PNL CHART)
      * ============================================================ */
+    let dashboardPeriod = 'day';
+    function renderDashboardPeriod() {
+      const days = dashboardPeriod === 'day' ? 1 : dashboardPeriod === 'week' ? 7 : 30;
+      const cutoff = new Date(); cutoff.setHours(0,0,0,0); cutoff.setDate(cutoff.getDate() - (days - 1));
+      const cutoffISO = cutoff.getFullYear() + '-' + String(cutoff.getMonth()+1).padStart(2,'0') + '-' + String(cutoff.getDate()).padStart(2,'0');
+      const txs = state.transactions.filter(t => t.status !== 'void' && t.date >= cutoffISO);
+      const sales = txs.filter(t => t.type === 'sale').reduce((n,t) => n + (Number(t.total)||0),0);
+      const purchases = txs.filter(t => t.type === 'purchase').reduce((n,t) => n + (Number(t.total)||0),0);
+      const expenses = (state.expenses || []).filter(e => e.date >= cutoffISO).reduce((n,e) => n + (Number(e.amount)||0),0);
+      document.getElementById('dash-period-sales').textContent = fmtRs(sales);
+      document.getElementById('dash-period-purchases').textContent = fmtRs(purchases);
+      document.getElementById('dash-period-expenses').textContent = fmtRs(expenses);
+      const net = sales - purchases - expenses;
+      const netEl = document.getElementById('dash-period-net'); netEl.textContent = fmtRs(net);
+      netEl.className = 'mt-1 text-sm font-extrabold tabular-nums ' + (net >= 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300');
+      document.getElementById('dash-period-count').textContent = txs.length;
+      document.querySelectorAll('.dashboard-period').forEach(b => { const active = b.dataset.dashboardPeriod === dashboardPeriod; b.className = 'dashboard-period px-3 py-1.5 rounded-lg text-[11px] font-bold ' + (active ? 'bg-white dark:bg-espresso-700 text-amber-700 dark:text-amber-300 shadow-sm' : 'text-stone-500'); });
+    }
+
     function renderDashboard() {
-      const isEmpty = state.products.length === 0 && state.customers.length === 0 && state.suppliers.length === 0;
+      renderDashboardPeriod();      const isEmpty = state.products.length === 0 && state.customers.length === 0 && state.suppliers.length === 0;
       document.getElementById('dashboard-quickstart').classList.toggle('hidden', !isEmpty);
 
       const totalKg = state.products.filter(p => p.unit === 'kg').reduce((s, p) => s + (Number(p.stock) || 0), 0);
@@ -2089,8 +2128,17 @@
       a.href = URL.createObjectURL(new Blob([content], { type }));
       a.download = name; a.click();
     }
-    function exportBackupJSON() {
-      downloadFile(`kurudhu-backup-${todayISO()}.json`, JSON.stringify(state, null, 2), 'application/json');
+    window.printBarcodeLabels = () => {
+      const items = state.products.filter(p => String(p.barcode || '').trim());
+      if (!items.length) { showToast('Barcode අංකයක් ඇතුළත් කළ භාණ්ඩ නැත. භාණ්ඩය Edit කර Barcode එකක් එක් කරන්න.', 'warn'); return; }
+      const labels = items.map(p => '<div class="label"><div class="name">' + escapeHTML(prodName(p)) + '</div><svg class="barcode" data-code="' + escapeHTML(String(p.barcode).trim()) + '"></svg><div class="code">' + escapeHTML(String(p.barcode).trim()) + '</div><div class="price">' + fmtRs(p.sellRate) + '</div></div>').join('');
+      const win = window.open('', '_blank', 'width=900,height=700');
+      if (!win) { showToast('Print window අවහිර වී ඇත. Pop-up අවසර දෙන්න.', 'warn'); return; }
+      const page = '<!doctype html><html><head><meta charset="utf-8"><title>Kurudhu POS Barcode Labels</title><script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"><\/script><style>body{font-family:Arial,sans-serif;margin:12mm;color:#111}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8mm}.label{border:1px dashed #aaa;padding:5mm;text-align:center;break-inside:avoid;min-height:32mm}.name{font-size:12px;font-weight:bold;margin-bottom:3mm}.barcode{width:100%;height:15mm}.code{font-size:10px;letter-spacing:1px}.price{font-weight:bold;font-size:12px;margin-top:2mm}</style></head><body><div class="grid">' + labels + '</div><script>window.onload=function(){document.querySelectorAll("svg.barcode").forEach(function(el){try{JsBarcode(el,el.dataset.code,{format:"CODE128",displayValue:false,margin:0,height:42})}catch(e){el.outerHTML="<div>Invalid barcode</div>"}});setTimeout(function(){window.print()},600)};<\/script></body></html>';
+      win.document.write(page); win.document.close();
+    };
+
+    function exportBackupJSON() {      downloadFile(`kurudhu-backup-${todayISO()}.json`, JSON.stringify(state, null, 2), 'application/json');
       localStorage.setItem(BACKUP_REMINDER_KEY, String(Date.now()));
       showToast('Backup බාගන්නා ලදී!');
     }
@@ -2245,6 +2293,7 @@
         document.getElementById('sidebar').classList.toggle('is-collapsed');
       });
 
+      document.querySelectorAll('.dashboard-period').forEach(btn => btn.addEventListener('click', () => { dashboardPeriod = btn.dataset.dashboardPeriod; renderDashboardPeriod(); }));
       document.getElementById('lang-si-btn').addEventListener('click', () => applyLang('si'));
       document.getElementById('lang-en-btn').addEventListener('click', () => applyLang('en'));
       document.getElementById('pos-lang-toggle-btn').addEventListener('click', () => applyLang(state.lang === 'si' ? 'en' : 'si'));
