@@ -978,8 +978,31 @@
     let stockChartInst = null;
 
     function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* ignore quota */ }
+      try {
+        const snapshot = JSON.stringify(state);
+        localStorage.setItem(STORAGE_KEY, snapshot);
+        localStorage.setItem(STORAGE_KEY + '_recovery', snapshot);
+        localStorage.setItem(STORAGE_KEY + '_recovery_at', String(Date.now()));
+      } catch (e) { console.warn('Local backup could not be saved:', e); }
     }
+
+    function generateProductBarcode() {
+      let code;
+      do { code = '200' + String(Date.now()).slice(-9) + String(Math.floor(Math.random() * 10)); }
+      while (state.products.some(p => String(p.barcode || '') === code));
+      return code;
+    }
+
+    window.printProductBarcode = (id) => {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      if (!p.barcode) { p.barcode = generateProductBarcode(); saveState(); renderStock(); }
+      const win = window.open('', '_blank', 'width=520,height=420');
+      if (!win) { showToast('Barcode print කිරීමට popup අවසරය ලබා දෙන්න.', 'warn'); return; }
+      const name = escapeHTML(prodName(p)); const code = escapeHTML(p.barcode);
+      win.document.write('<!doctype html><html><head><title>Barcode - ' + name + '</title><style>body{font-family:Arial,sans-serif;text-align:center;padding:22px}.label{display:inline-block;border:1px dashed #999;padding:14px;min-width:230px}h3{font-size:15px;margin:0 0 8px}svg{max-width:100%}p{font-size:12px;margin:6px 0}@media print{body{padding:0}.label{border:0}}</style></head><body><div class="label"><h3>' + name + '</h3><svg id="barcode"></svg><p>' + code + '</p><p>Kurudhu POS PRO MAX</p></div><script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"><\\/script><script>JsBarcode("#barcode","' + code + '",{format:"CODE128",displayValue:false,height:55,margin:5});window.onload=()=>setTimeout(()=>window.print(),300);<\\/script></body></html>');
+      win.document.close();
+    };
 
     /* ============================================================
      *  HELPERS
@@ -1793,7 +1816,7 @@
           id: 'p' + Date.now(),
           nameSi: document.getElementById('p-name-si').value.trim(),
           nameEn: document.getElementById('p-name-en').value.trim() || document.getElementById('p-name-si').value.trim(),
-          barcode: document.getElementById('p-barcode').value.trim(),
+          barcode: document.getElementById('p-barcode').value.trim() || generateProductBarcode(),
           unit: document.getElementById('p-unit').value,
           stock: Number(document.getElementById('p-stock').value) || 0,
           buyRate: Number(document.getElementById('p-buy').value) || 0,
